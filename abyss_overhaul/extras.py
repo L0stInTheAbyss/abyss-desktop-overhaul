@@ -383,9 +383,20 @@ def sounds(theme: dict, log=None):
         "disconnect.wav": ([(G6, 0, .14, .42, "down"), (C6, .07, .24, .42, "down")], 0.34),
     }
     for name, (notes, total) in defs.items():
-        with wave.open(str(out / name), "wb") as w:
+        frames = _wav(notes, total)
+        target = out / name
+        tmp = out / (name + ".tmp")
+        with wave.open(str(tmp), "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(44100)
-            w.writeframes(_wav(notes, total))
+            w.writeframes(frames)
+        try:
+            os.replace(tmp, target)
+        except OSError:
+            # target may be memory-mapped by Windows (truncate via O_TRUNC fails) -> overwrite in place
+            raw = tmp.read_bytes()
+            with open(target, "r+b") as f:
+                f.seek(0); f.write(raw); f.truncate()
+            tmp.unlink(missing_ok=True)
     base = r"AppEvents\Schemes\Apps\.Default"
     assign = {"WindowsLogon": "logon.wav", "WindowsUnlock": "unlock.wav", "Notification.Default": "notify.wav", "Notification.IM": "notify.wav",
               "Minimize": "minimize.wav", "Maximize": "maximize.wav", "RestoreUp": "restore_up.wav", "RestoreDown": "restore_down.wav",
