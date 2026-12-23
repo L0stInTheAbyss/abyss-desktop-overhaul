@@ -5,6 +5,8 @@
 - Promo trailer rebuilt in **English** (1:21 min, new thumbnail); `docs/youtube.md` and
   `scripts/upload_youtube.py` now use English title/description/tags/chapters
 - Release assets refreshed (ZIP + English trailer + thumbnail)
+- Windhawk: `xamlDiagnosticsHandling` preset to `block` for the Taskbar and File Explorer stylers –
+  prevents the XAML diagnostics prompt/conflict with TranslucentTB, ExplorerBlurMica & similar tools
 
 ## 1.1.1 - 2026-12-23
 

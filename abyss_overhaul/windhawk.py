@@ -91,6 +91,9 @@ def build_payload(theme: dict) -> dict:
             consts = []
         ctrl = start_menu_styles(theme) if mod_id == "windows-11-start-menu-styler" else []
         extra = border_settings(theme) if kind == "border" else []
+        if mod_id in ("windows-11-taskbar-styler", "windows-11-file-explorer-styler"):
+            # block other XAML diagnostics consumers (TranslucentTB, ExplorerBlurMica, ...) instead of prompting
+            extra = extra + [{"name": "xamlDiagnosticsHandling", "value": "block", "type": "sz"}]
         mods.append({
             "id": mod_id,
             "source_url": f"{RAW}/{mod_id}.wh.cpp",
