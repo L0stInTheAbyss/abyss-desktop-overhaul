@@ -249,7 +249,7 @@ def slide_components():
     d.text((70, 124), "7 components – toggle each one on or off", font=F(28), fill=CYAN)
     cards = [
         ("accent", "Windows accent + 8-shade palette, dark/light mode, transparency", PINK),
-        ("windhawk", "6 official mods: taskbar, Start menu gradient, Explorer, window borders, notifications, Settings", CYAN),
+        ("windhawk", "10 official mods: taskbar, Start menu gradient, Explorer, window borders, Task Manager, Brave tabs, notifications, Settings", CYAN),
         ("yasb", "Custom top bar: clock, weather, media, CPU/RAM/disk, traffic, volume, search, power", (155, 140, 255)),
         ("files", "Files manager: theme colors, details view, filter bar, sort toolbar, Alt+1…0", (255, 179, 92)),
         ("sortier", "Sortier-Tools: type/date sorting, top files, duplicates, empty folders, undo – in the context menu", (124, 243, 255)),
@@ -274,22 +274,26 @@ def slide_components():
 def slide_windhawk():
     im = base()
     d = ImageDraw.Draw(im)
-    d.text((70, 50), "Windhawk styling", font=FB(56), fill=(255, 255, 255))
-    d.text((70, 124), "6 official mods · compiled locally with Windhawk's clang · nothing in C:\\Windows patched", font=F(26), fill=CYAN)
+    d.text((70, 40), "Windhawk styling", font=FB(52), fill=(255, 255, 255))
+    d.text((70, 106), "10 official mods · compiled locally with Windhawk's clang · nothing in C:\\Windows patched", font=F(25), fill=CYAN)
     mods = [
         ("Windows 11 Taskbar Styler", "Glassy taskbar with theme tint, blur & saturation"),
         ("Windows 11 Start Menu Styler", "Start menu with a diagonal glass → accent2 → accent gradient & rounded corners"),
         ("Windows 11 File Explorer Styler", "Explorer windows in theme glass"),
+        ("Window Border Customizer", "Thin rounded theme-colored window borders – normal, maximized, unfocused, menus & tooltips"),
+        ("Translucent Task Manager", "Acrylic Task Manager on all pages + XAML row font"),
+        ("Task Manager Tab Slide Animation", "Smooth slide transition between Processes, Performance, …"),
+        ("Brave Acrylic", "Glassy tab strip, toolbar & address bar in Brave + blurred native menus"),
+        ("Translucent Windows", "Supplies the blur behind Brave – scoped to brave.exe only"),
         ("Windows 11 Notification Center Styler", "Notifications & calendar in the theme look"),
         ("Windows 11 Settings Styler", "Settings app with translucency"),
-        ("Window Border Customizer", "Thin, rounded, theme-colored window borders – also maximized, subtle when unfocused"),
     ]
     for i, (name, desc) in enumerate(mods):
-        y = 200 + i * 128
-        d.rounded_rectangle((70, y, W - 70, y + 106), radius=20, fill=(30, 24, 92), outline=(255, 91, 208, 110), width=2)
-        d.text((104, y + 16), f"{i + 1:02d}", font=FS(36), fill=PINK)
-        d.text((252, y + 14), name, font=FB(30), fill=(255, 255, 255))
-        d.text((252, y + 58), desc, font=FR(24), fill=(208, 202, 244))
+        y = 164 + i * 84
+        d.rounded_rectangle((70, y, W - 70, y + 74), radius=16, fill=(30, 24, 92), outline=(255, 91, 208, 110), width=2)
+        d.text((100, y + 16), f"{i + 1:02d}", font=FS(30), fill=PINK)
+        d.text((196, y + 8), name, font=FB(26), fill=(255, 255, 255))
+        d.text((196, y + 40), desc, font=FR(21), fill=(208, 202, 244))
     brand_footer(im)
     return im
 
@@ -342,7 +346,7 @@ def slide_safe():
         ("HKCU + per-user apps only", "No system files patched, no driver, no service besides Windhawk itself."),
         ("Automatic backup", "Registry, Files, YASB and cursors are saved before the first change."),
         ("One-command rollback", "python installer.py --restore removes the styling and restores everything."),
-        ("UAC only for Windhawk", "6 mods from a pinned commit, compiled locally – no third-party binaries in the repo."),
+        ("UAC only for Windhawk", "10 mods from a pinned commit, compiled locally – no third-party binaries in the repo."),
         ("12 themes, 7 components", "Accent, Windhawk, YASB, Files, Sortier-Tools, cursors, Steelar – mix as you like."),
         ("GUI + CLI", "Tkinter interface or --theme 08 --components all --yes for automation."),
     ]
@@ -366,7 +370,7 @@ def slide_outro():
     d.text((W // 2, 250), "Ready for your desktop upgrade?", font=FB(64), fill=(255, 255, 255), anchor="mm")
     d.text((W // 2, 380), REPO, font=FB(46), fill=CYAN, anchor="mm")
     d.text((W // 2, 480), "git clone  ·  python installer.py  ·  pick a theme  ·  done", font=F(34), fill=(255, 255, 255), anchor="mm")
-    d.text((W // 2, 590), "Release v1.1.2  ·  ZIP download  ·  MIT license  ·  Open source", font=FR(28), fill=MUTED, anchor="mm")
+    d.text((W // 2, 590), "Release v1.1.3  ·  ZIP download  ·  MIT license  ·  Open source", font=FR(28), fill=MUTED, anchor="mm")
     d.text((W // 2, 680), "If you like it: star on GitHub  ·  issues & ideas welcome", font=F(30), fill=PINK, anchor="mm")
     brand_footer(im)
     return im

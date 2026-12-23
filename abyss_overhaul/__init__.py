@@ -1,2 +1,2 @@
 """Vaporwave/anime Windows overhaul - shared library."""
-__version__ = "1.1.2"
+__version__ = "1.1.3"

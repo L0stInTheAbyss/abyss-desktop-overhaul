@@ -29,7 +29,7 @@ from abyss_overhaul import __version__, cursors, files_app, fonts, registry, sor
 
 COMPONENTS = [
     ("accent", "Windows-Akzent & Modus (Akzentfarbe, Dunkel/Hell, Palette)"),
-    ("windhawk", "Windhawk-Styling (Taskbar, Start-Menü mit Theme-Verlauf, Explorer, saubere Fenster-Ränder, Benachrichtigungen, Settings) – UAC"),
+    ("windhawk", "Windhawk-Styling (Taskbar, Start-Menü mit Verlauf, Explorer, Fenster-Ränder, Task-Manager, Brave-Tabs, Benachrichtigungen, Settings) – UAC"),
     ("yasb", "YASB Top-Bar (custom Leiste oben, Widgets, Autostart)"),
     ("files", "Files Datei-Manager (Theme-Farben, Sortier-Shortcuts, Toolbar)"),
     ("sortier", "Sortier-Tools + Kontextmenü (auch in Files unter 'Weitere Optionen')"),

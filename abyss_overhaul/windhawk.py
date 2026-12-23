@@ -1,8 +1,12 @@
-"""Windhawk (https://windhawk.net) + five official styler mods, compiled from pinned sources.
+"""Windhawk (https://windhawk.net) + official mods, compiled from pinned sources.
 
 The mod sources are fetched from ramensoftware/windhawk-mods (pinned commit) and compiled
 locally with Windhawk's bundled clang during the elevated phase. Nothing is patched in
 Windows system files - everything is reversible by deleting the mod keys.
+
+Mods: Taskbar / Start Menu / File Explorer / Notification Center / Settings stylers,
+Window Border Customizer, Translucent Task Manager, Task Manager Tab Slide Animation,
+Brave Acrylic + Translucent Windows (scoped to brave.exe).
 """
 from __future__ import annotations
 
@@ -21,11 +25,51 @@ MODS = [
     ("windows-11-notification-center-styler", "TintedGlass", "notification"),
     ("windows-11-settings-styler", "Translucent_Settings11", "plain"),
     ("window-border-customizer", "", "border"),
+    ("translucent-taskmgr", "", "taskmgr"),
+    ("taskmgr-tab-slide-animation", "", "tabs_anim"),
+    ("brave-acrylic", "", "brave"),
+    ("translucent-windows", "", "brave_backdrop"),
 ]
 
 
 def _argb(alpha, rgb):
     return "#%02X%02X%02X%02X" % (alpha, rgb[0], rgb[1], rgb[2])
+
+
+def _dw(name, value):
+    return {"name": name, "value": int(value), "type": "dword"}
+
+
+def _sz(name, value):
+    return {"name": name, "value": str(value), "type": "sz"}
+
+
+def taskmgr_settings():
+    # Translucent Task Manager: acrylic backdrop for all pages, XAML row font
+    return [_dw("backgroundOpacity", 32), _dw("rowFont", 1)]
+
+
+def tab_anim_settings():
+    # Task Manager Tab Slide Animation: smooth slide between Processes/Performance/...
+    return [_sz("animation_type", "slide"), _dw("duration_ms", 280), _dw("capture_delay_ms", 140),
+            _dw("change_threshold", 2), _dw("slide_vertical", 0)]
+
+
+def brave_settings():
+    # Brave Acrylic: glassy tab strip, toolbar, address bar and native menus; websites keep their own background
+    return [_dw("transparentBackground", 1), _dw("transparentToolbar", 1), _dw("transparentAddressBar", 1),
+            _dw("transparentPageBackground", 0), _dw("blurMenus", 1), _dw("blurPopups", 1),
+            _dw("blurSuggestions", 1), _dw("popupOpacity", 62), _dw("hideNativeCaptionButtons", 1),
+            _dw("useOnlineSymbolCache", 1), _dw("allowBraveSymbolServerFallback", 0)]
+
+
+def backdrop_settings(theme: dict):
+    # Translucent Windows (scoped to brave.exe): supplies the blur behind Brave's exposed backgrounds
+    g = themes.glass_rgb(theme)
+    return [_dw("RenderingMod.ThemeBackground", 0), _dw("RenderingMod.SysColors", 0),
+            _dw("RenderingMod.AccentColorControls", 0), _dw("FlyoutsEffects", 0),
+            _sz("BackgroundEffects.type", "acrylicblur"),
+            _sz("BackgroundEffects.AccentBlurBehind", "CC" + _hex(g))]
 
 
 def border_settings(theme: dict):
@@ -90,18 +134,32 @@ def build_payload(theme: dict) -> dict:
         else:
             consts = []
         ctrl = start_menu_styles(theme) if mod_id == "windows-11-start-menu-styler" else []
-        extra = border_settings(theme) if kind == "border" else []
+        extra = []
+        if kind == "border":
+            extra = border_settings(theme)
+        elif kind == "taskmgr":
+            extra = taskmgr_settings()
+        elif kind == "tabs_anim":
+            extra = tab_anim_settings()
+        elif kind == "brave":
+            extra = brave_settings()
+        elif kind == "brave_backdrop":
+            extra = backdrop_settings(theme)
         if mod_id in ("windows-11-taskbar-styler", "windows-11-file-explorer-styler"):
             # block other XAML diagnostics consumers (TranslucentTB, ExplorerBlurMica, ...) instead of prompting
             extra = extra + [{"name": "xamlDiagnosticsHandling", "value": "block", "type": "sz"}]
-        mods.append({
+        entry = {
             "id": mod_id,
             "source_url": f"{RAW}/{mod_id}.wh.cpp",
             "theme": th,
             "constants": consts,
             "controlStyles": ctrl,
             "extra": extra,
-        })
+        }
+        if kind == "brave_backdrop":
+            # Translucent Windows would otherwise inject into every process - scope it to brave.exe only
+            entry["include"] = ["brave.exe"]
+        mods.append(entry)
     return {"mods": mods, "theme": theme["name"]}
 
 
@@ -113,7 +171,7 @@ def install(theme: dict, log=None) -> bool:
     shutil.copy2(util.ASSETS / "scripts" / "elevated_windhawk.ps1", script_path)
     util.save_json(cfg_path, build_payload(theme))
     if log:
-        log(f"Windhawk: {len(MODS)} Mods (Styler + Fenster-Ränder) werden aus offiziellen Quellen kompiliert (Theme-Tint {themes.glass_rgb(theme)}).")
+        log(f"Windhawk: {len(MODS)} Mods (Styler, Fenster-Ränder, Task-Manager, Brave) werden aus offiziellen Quellen kompiliert (Theme-Tint {themes.glass_rgb(theme)}).")
     ok = util.run_elevated_ps(script_path, args=f'-ConfigPath "{cfg_path}" -LogPath "{log_path}"',
                               log_path=log_path, log=log, timeout=600)
     if log:
@@ -127,7 +185,7 @@ def remove_script(log=None) -> bool:
 param([string]$LogPath)
 $marker = '__PHASE_DONE__'
 function Log([string]$m) { Add-Content -Path $LogPath -Value $m -Encoding UTF8 }
-$ids = @('windows-11-taskbar-styler','windows-11-start-menu-styler','windows-11-file-explorer-styler','windows-11-notification-center-styler','windows-11-settings-styler','window-border-customizer')
+$ids = @('windows-11-taskbar-styler','windows-11-start-menu-styler','windows-11-file-explorer-styler','windows-11-notification-center-styler','windows-11-settings-styler','window-border-customizer','translucent-taskmgr','taskmgr-tab-slide-animation','brave-acrylic','translucent-windows')
 $appData = 'C:\ProgramData\Windhawk'
 foreach ($id in $ids) {
     Remove-Item ("HKLM:\SOFTWARE\Windhawk\Engine\Mods\" + $id) -Recurse -Force -ErrorAction SilentlyContinue

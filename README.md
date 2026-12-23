@@ -22,7 +22,7 @@ per-user apps, so it is fully reversible.
 
 ## 🎬 Video
 
-[![Watch the trailer](https://img.shields.io/badge/▶%20Watch%20trailer-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.1.2/abyss-desktop-overhaul-trailer.mp4)
+[![Watch the trailer](https://img.shields.io/badge/▶%20Watch%20trailer-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.1.3/abyss-desktop-overhaul-trailer.mp4)
 
 A 1:21 min promo trailer in **English** (1920×1080, built from the 12 theme previews and feature
 slides, with a synthesized synthwave loop) is available as
@@ -63,7 +63,7 @@ Open [`docs/gallery.html`](docs/gallery.html) for the interactive live gallery.*
 | Component | What it does |
 |---|---|
 | **accent** | Windows accent colour + 8-shade accent palette, dark/light mode, transparency, DWM colourisation, centred taskbar |
-| **windhawk** | Installs [Windhawk](https://windhawk.net) and compiles 6 official mods from pinned sources: **Taskbar Styler**, **Start Menu Styler**, **File Explorer Styler**, **Notification Center Styler**, **Settings Styler** (glassy theme tint) + **Window Border Customizer** (clean rounded borders in your theme colour for normal, maximized, unfocused windows, context menus & tooltips). The Start menu gets a diagonal glass → accent2 → accent gradient. |
+| **windhawk** | Installs [Windhawk](https://windhawk.net) and compiles **10 official mods** from pinned sources: **Taskbar Styler**, **Start Menu Styler** (diagonal glass → accent2 → accent gradient), **File Explorer Styler**, **Notification Center Styler**, **Settings Styler**, **Window Border Customizer** (clean rounded theme-coloured borders for normal, maximized & unfocused windows, menus & tooltips), **Translucent Task Manager** (acrylic Task Manager on all pages, XAML row font), **Task Manager Tab Slide Animation**, **Brave Acrylic** + **Translucent Windows** (scoped to `brave.exe`: glassy Brave tab strip, toolbar & address bar, blurred native menus; web pages stay opaque). |
 | **yasb** | [YASB](https://github.com/amnweb/yasb) top bar with generated stylesheet: logo/home menu (Files, Brave, Steam, Terminal, Sortier-Tools, Wallpaper Engine, folders, Settings), quick launcher (`Alt+Space`), active window, weather (Open-Meteo), media controls, clock/calendar, CPU, RAM, disk, traffic, volume, systray, power menu + autostart |
 | **files** | [Files](https://files.community) (files.community): Acrylic backdrop, theme surface colours, Segoe UI Variable, **Details view**, folders first, filter bar, sort toolbar, **Alt+1…0 shortcuts** for Name / Date / Size / Type / direction / folders-first / files-first / mixed / dual-pane / filter |
 | **sortier** | **Sortier-Tools**: sort a folder by file type or date (YYYY-MM), top 25 biggest files, duplicate finder (MD5 → `_Duplikate`), remove empty folders, undo – with preview & confirmation. Desktop shortcut + context menu for folders and folder backgrounds (**also visible in Files → “Show more options”**) |
@@ -74,6 +74,8 @@ Open [`docs/gallery.html`](docs/gallery.html) for the interactive live gallery.*
 
 - **Start menu:** glass tint + diagonal theme gradient, rounded corners, theme accent on buttons/highlights – no more default blue.
 - **Windows:** clean, thin, rounded **theme-coloured borders** (also when maximized, subtle when unfocused), tinted context-menu and tooltip borders.
+- **Task Manager:** translucent acrylic backdrop on every page (Processes, Performance, App history, Startup apps, Users, Details, Services) plus a smooth slide animation when switching tabs – and the same themed window border as everything else.
+- **Brave tabs:** acrylic backdrop behind the tab strip, toolbar and address bar, blurred native menus/popups/suggestions; the window keeps the theme-coloured border. (Turn on *Webpage background* in Windhawk → Brave Acrylic if you also want transparent pages.)
 - **Explorer:** glassy indigo/theme surfaces for tabs, address bar, command bar, navigation pane and content.
 
 ### Requirements

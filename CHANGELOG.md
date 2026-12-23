@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.3 - 2026-12-24
+
+- **Task Manager:** Translucent Task Manager (acrylic backdrop on all pages, XAML row font, opacity 32 %)
+  + Task Manager Tab Slide Animation (slide, 280 ms)
+- **Brave tabs:** Brave Acrylic (transparent tab strip, toolbar, address bar; blurred menus, popups &
+  suggestions; web pages stay opaque) + Translucent Windows scoped to `brave.exe` only (indigo blur,
+  no injection into other processes). Restart Brave once after installing.
+- Windhawk payload now covers 10 mods; English trailer slides and YouTube metadata updated (v1.1.3)
+
 ## 1.1.2 - 2026-12-23
 
 - Promo trailer rebuilt in **English** (1:21 min, new thumbnail); `docs/youtube.md` and

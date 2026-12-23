@@ -121,9 +121,13 @@ try {
             New-Item -Path $key -Force | Out-Null
             New-ItemProperty -Path $key -Name LibraryFileName -Value $dllName -PropertyType String -Force | Out-Null
             New-ItemProperty -Path $key -Name Version -Value $version -PropertyType String -Force | Out-Null
+            $incList = @($meta['include'])
+            if ($m.include) { $incList = @($m.include) }
+            $excList = @($meta['exclude'])
+            if ($m.exclude) { $excList = @($m.exclude) }
             New-ItemProperty -Path $key -Name Architecture -Value (($meta['architecture'] -join '|')) -PropertyType String -Force | Out-Null
-            New-ItemProperty -Path $key -Name Include -Value (($meta['include'] -join '|')) -PropertyType String -Force | Out-Null
-            New-ItemProperty -Path $key -Name Exclude -Value (($meta['exclude'] -join '|')) -PropertyType String -Force | Out-Null
+            New-ItemProperty -Path $key -Name Include -Value (($incList -join '|')) -PropertyType String -Force | Out-Null
+            New-ItemProperty -Path $key -Name Exclude -Value (($excList -join '|')) -PropertyType String -Force | Out-Null
             New-ItemProperty -Path $key -Name Disabled -Value 0 -PropertyType DWord -Force | Out-Null
             New-ItemProperty -Path $key -Name LoggingEnabled -Value 0 -PropertyType DWord -Force | Out-Null
             New-ItemProperty -Path $key -Name SettingsChangeTime -Value ([int][double]::Parse((Get-Date -UFormat %s))) -PropertyType DWord -Force | Out-Null
