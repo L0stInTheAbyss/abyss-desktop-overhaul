@@ -190,21 +190,73 @@ def _install_fastfetch(theme: dict, log=None):
     return True
 
 
-# =========================================================================== Wallpaper Engine web wallpaper
+# =========================================================================== Wallpaper Engine web wallpapers
 def wallpaper(theme: dict, log=None):
-    src = util.ASSETS / "wallpaper_engine"
-    bases = [Path(r"C:\Program Files (x86)\Steam\steamapps\common\wallpaper_engine\projects\myprojects"),
-             Path(r"C:\Program Files\Steam\steamapps\common\wallpaper_engine\projects\myprojects")]
-    base = next((p for p in bases if p.is_dir()), None)
-    if not base:
-        if log:
-            log("Wallpaper Engine nicht gefunden – Web-Wallpaper übersprungen.")
+    from . import wallpapers
+    ok = wallpapers.install_all(log)
+    if not ok and log:
+        log("Wallpaper Engine nicht gefunden – Web-Wallpapers übersprungen.")
+    return ok
+
+
+# =========================================================================== Theme switcher shortcut + screensaver
+def switcher_shortcut(log=None):
+    rootp = Path(__file__).resolve().parent.parent
+    target = rootp / "switcher.pyw"
+    if not target.is_file():
         return False
-    dst = util.ensure_dir(base / "VaporwaveSapphire")
-    for f in ("index.html", "project.json", "preview.jpg"):
-        shutil.copy2(src / f, dst / f)
+    import sys as _sys
+    pythonw = Path(_sys.executable).with_name("pythonw.exe")
+    target_exe = pythonw if pythonw.exists() else Path(_sys.executable)
+    lnk = Path.home() / "Desktop" / "Abyss Theme Switcher.lnk"
+    ps = ("$ws = New-Object -ComObject WScript.Shell; "
+          f"$l = $ws.CreateShortcut('{lnk}'); "
+          f"$l.TargetPath = '{target_exe}'; "
+          "$l.Arguments = '\"" + str(target) + "\"'; "
+          f"$l.WorkingDirectory = '{rootp}'; "
+          "$l.IconLocation = \"$env:SystemRoot\\System32\\shell32.dll,238\"; "
+          "$l.Description = 'Abyss Theme Switcher - 12 Themes live wechseln'; $l.Save()")
+    rc, out = util.run_ps(ps, timeout=30)
     if log:
-        log(f"Wallpaper-Engine-Web-Wallpaper installiert: {dst} (in Wallpaper Engine unter 'Eigene Projekte' auswählen).")
+        log("Desktop-Verknüpfung 'Abyss Theme Switcher': " + ("OK" if rc == 0 else out.strip()[:120]))
+    return rc == 0
+
+
+def screensaver(log=None):
+    cs = util.ASSETS / "screensaver" / "AbyssVaporwave.cs"
+    if not cs.is_file():
+        return False
+    out_dir = util.ensure_dir(util.DATA_DIR)
+    scr = out_dir / "AbyssVaporwave.scr"
+    csc = Path(os.environ.get("WINDIR", r"C:\Windows")) / "Microsoft.NET" / "Framework64" / "v4.0.30319" / "csc.exe"
+    r = subprocess.run([str(csc), "/nologo", "/target:winexe", "/optimize+", f"/out:{scr}", "/r:System.dll", "/r:System.Drawing.dll", "/r:System.Windows.Forms.dll", str(cs)],
+                       capture_output=True, text=True, timeout=120)
+    if r.returncode != 0 or not scr.is_file():
+        if log:
+            log("Screensaver-Kompilierung fehlgeschlagen: " + (r.stdout + r.stderr)[-200:])
+        return False
+    key = r"Control Panel\Desktop"
+    names = ["SCRNSAVE.EXE", "ScreenSaveActive", "ScreenSaveTimeOut", "ScreenSaverIsSecure"]
+    bf = util.BACKUP_DIR / "screensaver.json"
+    if not bf.exists():
+        old = {}
+        try:
+            with winreg.OpenKey(HKCU, key) as k:
+                for n in names:
+                    try:
+                        v, t = winreg.QueryValueEx(k, n); old[n] = {"value": v, "type": t}
+                    except Exception:
+                        old[n] = {"missing": True}
+        except Exception:
+            pass
+        util.save_json(bf, old)
+    with winreg.CreateKeyEx(HKCU, key, 0, winreg.KEY_SET_VALUE) as k:
+        winreg.SetValueEx(k, "SCRNSAVE.EXE", 0, winreg.REG_SZ, str(scr))
+        winreg.SetValueEx(k, "ScreenSaveActive", 0, winreg.REG_SZ, "1")
+        winreg.SetValueEx(k, "ScreenSaveTimeOut", 0, winreg.REG_SZ, "600")
+        winreg.SetValueEx(k, "ScreenSaverIsSecure", 0, winreg.REG_SZ, "0")
+    if log:
+        log("Vaporwave-Screensaver installiert (10 Min Inaktivität, Esc/Maus beendet).")
     return True
 
 
@@ -252,7 +304,7 @@ def files_integration(log=None):
 def system_cleanup(log=None):
     adv = r"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
     clean = {"Start_IrisRecommendations": 0, "ShowRecommendedFilesInStart": 0, "ShowSyncProviderNotifications": 0,
-             "ShowRecent": 0, "ShowFrequent": 0, "LaunchTo": 1}
+             "ShowRecent": 0, "ShowFrequent": 0, "LaunchTo": 1, "ShowSecondsInSystemClock": 1}
     bf = util.BACKUP_DIR / "cleanup.json"
     if not bf.exists():
         old = {}

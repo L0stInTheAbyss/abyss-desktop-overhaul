@@ -15,7 +15,7 @@ gerundete **Fenster-Ränder** in der Theme-Farbe und passende Windows-Akzentpale
 
 ## 🎬 Video
 
-[![Trailer ansehen](https://img.shields.io/badge/▶%20Trailer%20ansehen-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.3.0/abyss-desktop-overhaul-trailer.mp4)
+[![Trailer ansehen](https://img.shields.io/badge/▶%20Trailer%20ansehen-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.4.0/abyss-desktop-overhaul-trailer.mp4)
 
 1:21-min-Trailer auf **Englisch** (1920×1080, alle 12 Theme-Vorschaukarten + Feature-Slides, synthetischer Synthwave-Loop):
 [`docs/promo/abyss-desktop-overhaul-trailer.mp4`](docs/promo/abyss-desktop-overhaul-trailer.mp4) ·
@@ -57,7 +57,9 @@ interaktive Galerie: [`docs/gallery.html`](docs/gallery.html).
 | **sounds** | Synthetisiertes Vaporwave-Sound-Scheme nur für Anmelden, Entsperren, Minimieren und Maximieren (keine Hintergrund-Blips) |
 | **spotify** | [Spicetify](https://spicetify.app)-Theme `VaporwaveSapphire` für Spotify (Farben + CSS) |
 | **discord** | Vencord-Theme (Indigo-Glas, Pink/Cyan-Akzente) in `%APPDATA%\Vencord\themes`, automatisch aktiviert |
-| **wallpaper** | Animiertes Wallpaper-Engine-Web-Wallpaper „Vaporwave Sapphire“ (Sonne, bewegtes Neon-Grid, Sterne, Sakura) – kopiert nach `projects\myprojects\VaporwaveSapphire` |
+| **wallpaper** | **12 animierte Wallpaper-Engine-Web-Wallpapers** – eine Variante pro Theme-Palette (Sonne, bewegtes Neon-Grid, Sterne, Sakura) in `projects\myprojects\Abyss_XX_*` |
+| **switcher** | **Abyss Theme Switcher** als Desktop-Verknüpfung (GUI + CLI): alle 12 Themes live wechseln – Akzent, YASB-Bar, Files, Terminal, Cursor & Wallpaper-Engine-Wallpaper |
+| **screensaver** | **Vaporwave-Screensaver** (`AbyssVaporwave.scr`): Sonne, bewegtes Neon-Grid, Blüten, große Steelar-Uhr + Datum; 10 Min Inaktivität |
 
 **Wallpaper:** wird nie angefasst (Wallpaper Engine / eigenes Bild bleibt).
 

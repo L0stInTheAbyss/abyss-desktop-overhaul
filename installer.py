@@ -15,7 +15,9 @@ Pick one of 12 anime theme presets and the components you want:
   sounds    Synthesized Vaporwave sound scheme
   spotify   Spicetify theme for Spotify
   discord   Vencord theme for Discord
-  wallpaper  Wallpaper Engine web wallpaper "Vaporwave Sapphire"
+  wallpaper  12 Wallpaper Engine web wallpapers (one per theme)
+  switcher  Abyss Theme Switcher desktop shortcut
+  screensaver  Vaporwave screensaver (.scr)
 
 Examples:
   python installer.py                                   # GUI
@@ -46,7 +48,9 @@ COMPONENTS = [
     ("sounds", "Sound-Scheme (synthetisierte Vaporwave-Chimes für Logon, Benachrichtigungen, Fenster)"),
     ("spotify", "Spotify-Theme via Spicetify (VaporwaveSapphire)"),
     ("discord", "Discord-Theme via Vencord (Indigo/Pink)"),
-    ("wallpaper", "Wallpaper Engine Web-Wallpaper 'Vaporwave Sapphire' (animiert, eigenes Projekt)"),
+    ("wallpaper", "12 Wallpaper-Engine-Web-Wallpapers (eine animierte Variante pro Theme)"),
+    ("switcher", "Abyss Theme Switcher (Desktop-Verknüpfung: 12 Themes live umschalten)"),
+    ("screensaver", "Vaporwave-Screensaver (AbyssVaporwave.scr, Neon-Grid + Steelar-Uhr)"),
 ]
 ALL_IDS = [c[0] for c in COMPONENTS]
 
@@ -146,6 +150,18 @@ def run_install(theme, components, log, opts):
         except Exception as e:
             log(f"FEHLER Wallpaper: {e}")
             results["wallpaper"] = False
+    if "switcher" in components:
+        try:
+            results["switcher"] = extras.switcher_shortcut(log)
+        except Exception as e:
+            log(f"FEHLER Theme-Switcher: {e}")
+            results["switcher"] = False
+    if "screensaver" in components:
+        try:
+            results["screensaver"] = extras.screensaver(log)
+        except Exception as e:
+            log(f"FEHLER Screensaver: {e}")
+            results["screensaver"] = False
     if "windhawk" in components:
         try:
             results["windhawk"] = windhawk.install(theme, log)
