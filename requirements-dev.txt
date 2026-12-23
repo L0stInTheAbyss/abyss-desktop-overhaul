@@ -1,0 +1,4 @@
+# Runtime: Python 3.10+ standard library only (tkinter included).
+# Only needed for the developer helper scripts:
+Pillow>=10.0
+imageio-ffmpeg>=0.5   # scripts/make_video.py (bundles ffmpeg)

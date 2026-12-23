@@ -1,0 +1,298 @@
+# Vaporwave Sapphire - YASB bar config (YASB 2.x)
+watch_stylesheet: true
+watch_config: true
+debug: false
+update_check: false
+show_systray: true
+
+tooltip:
+  offset: 8
+  blur_effect:
+    enabled: true
+    dark_mode: true
+    round_corners: true
+    round_corners_type: "normal"
+    border_color: "#ff5bd0"
+
+bars:
+  vaporwave-bar:
+    enabled: true
+    screens: ["*"]
+    class_name: "yasb-bar"
+    alignment:
+      position: "top"
+      align: "center"
+    animation:
+      enabled: true
+      duration: 400
+    blur_effect:
+      enabled: true
+      dark_mode: true
+      round_corners: true
+      round_corners_type: "normal"
+      border_color: "#ff5bd0"
+    window_flags:
+      always_on_top: false
+      windows_app_bar: true
+      hide_on_fullscreen: true
+    dimensions:
+      width: "100%"
+      height: 46
+    widgets:
+      left: ["home", "quick_launch", "active_window"]
+      center: ["open_meteo", "media", "clock"]
+      right: ["cpu", "memory", "disk", "traffic", "volume", "systray", "power_menu"]
+
+widgets:
+  home:
+    type: "yasb.home.HomeWidget"
+    options:
+      label: "<span class='logo-star'>✦</span> <span class='logo-text'>VAPORWAVE</span>"
+      menu_list:
+        - { title: "\ue8b7  Dateien (Files)", command: "explorer.exe", args: ["shell:AppsFolder\\Files_1y0xx7n9077q4!App"] }
+        - { title: "\ue774  Brave Browser", path: "C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe" }
+        - { title: "\ue7fc  Steam", command: "explorer.exe", args: ["steam://open/main"] }
+        - { title: "\ue756  Terminal", command: "wt.exe" }
+        - { title: "\uE7C3  Sortier-Tools", command: "powershell.exe", args: ["-NoProfile", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-File", "__SORTIER_SCRIPT__"] }
+        - { separator: true }
+        - { title: "\ue91b  Wallpaper Engine", path: "C:\\Program Files (x86)\\Steam\\steamapps\\common\\wallpaper_engine\\wallpaper32.exe" }
+        - { title: "\ue8b7  Dokumente", path: "~\\Documents" }
+        - { title: "\ue8b9  Downloads", path: "~\\Downloads" }
+        - { title: "\ue8b9  Bilder", path: "~\\Pictures" }
+        - { title: "\ue713  Einstellungen", uri: "ms-settings:" }
+      system_menu: true
+      power_menu: true
+      blur: true
+      round_corners: true
+      round_corners_type: "normal"
+      border_color: "#ff5bd0"
+      alignment: "left"
+      direction: "down"
+      offset_top: 6
+      offset_left: 0
+
+  quick_launch:
+    type: "yasb.quick_launch.QuickLaunchWidget"
+    options:
+      label: "<span class='ql-icon'>\ue721</span>"
+      search_placeholder: "Suchen ・ Apps, Rechner, Emoji …"
+      max_results: 30
+      show_icons: true
+      icon_size: 28
+      popup:
+        width: 680
+        height: 440
+        blur: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "#35e0ff"
+        dark_mode: true
+      callbacks:
+        on_left: "toggle_quick_launch"
+      keybindings:
+        - keys: "alt+space"
+          action: "toggle_quick_launch"
+
+  active_window:
+    type: "yasb.active_window.ActiveWindowWidget"
+    options:
+      label: "{win[title]}"
+      label_no_window: "デスクトップ ・ VAPORWAVE SAPPHIRE"
+      label_icon: true
+      label_icon_size: 14
+      max_length: 46
+      max_length_ellipsis: "…"
+
+  open_meteo:
+    type: "yasb.open_meteo.OpenMeteoWidget"
+    options:
+      label: "<span class='wicon'>{icon}</span> {temp}"
+      label_alt: "{location} ・ {min_temp} / {max_temp}"
+      update_interval: 900
+      hide_decimal: true
+      units: "metric"
+      forecast_days: 5
+      tooltip: true
+      icons:
+        sunnyDay: "☀"
+        clearNight: "☾"
+        cloudyDay: "☁"
+        cloudyNight: "☁"
+        drizzleDay: "☂"
+        drizzleNight: "☂"
+        rainyDay: "☂"
+        rainyNight: "☂"
+        snowyDay: "❄"
+        snowyNight: "❄"
+        foggyDay: "≋"
+        foggyNight: "≋"
+        thunderstormDay: "⚡"
+        thunderstormNight: "⚡"
+        default: "☁"
+      callbacks:
+        on_left: "toggle_card"
+        on_middle: "do_nothing"
+        on_right: "toggle_label"
+      weather_card:
+        blur: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "#ff5bd0"
+        alignment: "center"
+        direction: "down"
+        icon_size: 52
+        show_hourly_forecast: false
+
+  media:
+    type: "yasb.media.MediaWidget"
+    options:
+      label: "{title}{s}{artist}"
+      label_alt: "{title}"
+      separator: " ・ "
+      hide_empty: true
+      callbacks:
+        on_left: "toggle_label"
+        on_middle: "do_nothing"
+        on_right: "toggle_play_pause"
+      max_field_size:
+        label: 28
+        label_alt: 40
+      show_thumbnail: false
+      controls_only: false
+      controls_left: true
+      controls_hide: false
+      icons:
+        prev_track: "\ue892"
+        next_track: "\ue893"
+        play: "\ue768"
+        pause: "\ue769"
+      media_menu:
+        blur: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "#ff5bd0"
+        alignment: "center"
+        direction: "down"
+        thumbnail_corner_radius: 10
+        thumbnail_size: 110
+        show_source: true
+        show_volume_slider: true
+
+  clock:
+    type: "yasb.clock.ClockWidget"
+    options:
+      label: "{%H:%M}"
+      label_alt: "{%A, %d. %B %Y ・ %H:%M}"
+      locale: "de_DE"
+      update_interval: 1000
+      callbacks:
+        on_left: "toggle_label"
+        on_right: "exec cmd.exe /c start ms-clock:"
+      calendar:
+        blur: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "#35e0ff"
+        alignment: "center"
+        direction: "down"
+        show_holidays: false
+        show_week_numbers: true
+        holiday_color: "#ff5bd0"
+
+  cpu:
+    type: "yasb.cpu.CpuWidget"
+    options:
+      label: "<span class='k cpu-k'>CPU</span> {info[percent][total]:.0f}%"
+      label_alt: "<span class='k cpu-k'>CPU</span> {info[percent][total]:.0f}% ・ {info[freq][current]} MHz"
+      update_interval: 2000
+      callbacks:
+        on_left: "toggle_menu"
+        on_right: "toggle_label"
+      menu:
+        enabled: true
+        blur: true
+        round_corners: true
+        border_color: "#ff5bd0"
+        show_graph: true
+        show_graph_grid: true
+        graph_history_size: 60
+
+  memory:
+    type: "yasb.memory.MemoryWidget"
+    options:
+      label: "<span class='k ram-k'>RAM</span> {virtual_mem_percent}%"
+      label_alt: "<span class='k ram-k'>RAM</span> {virtual_mem_free} / {virtual_mem_total}"
+      update_interval: 5000
+      callbacks:
+        on_left: "toggle_menu"
+        on_right: "toggle_label"
+      menu:
+        enabled: true
+        blur: true
+        round_corners: true
+        border_color: "#35e0ff"
+        show_graph: true
+        show_graph_grid: true
+        graph_history_size: 60
+
+  disk:
+    type: "yasb.disk.DiskWidget"
+    options:
+      label: "<span class='k disk-k'>DISK</span> {space[used][percent]}"
+      label_alt: "{volume_label}: {space[used][gb]} / {space[total][gb]} GB"
+      volume_label: "C"
+      update_interval: 60
+      callbacks:
+        on_left: "toggle_label"
+
+  traffic:
+    type: "yasb.traffic.TrafficWidget"
+    options:
+      label: "<span class='net-down'>↓</span> {download_speed}  <span class='net-up'>↑</span> {upload_speed}"
+      label_alt: "Sitzung: ↓ {session_downloaded}  ↑ {session_uploaded}"
+      update_interval: 1000
+      callbacks:
+        on_left: "toggle_menu"
+        on_right: "toggle_label"
+
+  volume:
+    type: "yasb.volume.VolumeWidget"
+    options:
+      label: "<span class='vol-ic'>\ue767</span> {level}"
+      label_alt: "{level}"
+      tooltip: true
+      callbacks:
+        on_left: "toggle_volume_menu"
+        on_right: "toggle_mute"
+      audio_menu:
+        blur: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "#35e0ff"
+        alignment: "right"
+        direction: "down"
+        offset_top: 6
+        offset_left: 0
+        show_apps: false
+
+  systray:
+    type: "yasb.systray.SystrayWidget"
+    options:
+      class_name: "systray"
+
+  power_menu:
+    type: "yasb.power_menu.PowerMenuWidget"
+    options:
+      label: "\ue7e8"
+      uptime: true
+      blur: true
+      blur_background: true
+      animation_duration: 200
+      button_row: 3
+      buttons:
+        shutdown: ["\ue7e8", "Herunterfahren"]
+        restart: ["\ue72c", "Neu starten"]
+        signout: ["\ue748", "Abmelden"]
+        hibernate: ["\ue823", "Ruhezustand"]
+        sleep: ["\ue708", "Energie sparen"]
+        cancel: ["\ue711", "Schließen"]

@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abyss's Desktop Overhaul · 12 Anime-Theme-Konzepte</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1300px 700px at 50% -12%,#16295e 0%,#080d1e 55%,#05070f 100%);color:#e8eefc;
+  font-family:'Segoe UI Variable','Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{padding:36px 24px 14px;text-align:center}
+header h1{margin:0 0 10px;font-size:clamp(22px,3vw,32px);letter-spacing:.2px}
+header p{margin:0 auto;max-width:820px;color:#93a4cc;font-size:14.5px;line-height:1.55}
+header .hint{margin-top:10px;color:#6f83b3;font-size:13px}
+nav{position:sticky;top:0;z-index:10;display:flex;gap:7px;justify-content:center;flex-wrap:wrap;padding:12px 12px;
+  background:rgba(6,10,22,.82);backdrop-filter:blur(14px);border-bottom:1px solid #1b2850}
+nav a{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;color:#a9c9ff;text-decoration:none;
+  background:#0e1936;border:1px solid #1f3163;font-size:12.5px;font-weight:600;transition:.15s}
+nav a:hover{background:#173066;color:#fff}
+main{max-width:1180px;margin:0 auto;padding:26px 18px 70px;display:flex;flex-direction:column;gap:30px}
+.card{background:linear-gradient(180deg,#0d1630,#091023);border:1px solid #1c2b55;border-radius:20px;overflow:hidden;
+  box-shadow:0 22px 60px rgba(0,0,0,.45)}
+.screen{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;container-type:size;font-size:1.2cqw;line-height:1.25;
+  border-bottom:1px solid #1c2b55;isolation:isolate;user-select:none}
+.bg{position:absolute;inset:0;background:url('wallpaper_preview.jpg') center 38%/cover no-repeat;z-index:0}
+.dim{position:absolute;inset:0;z-index:1;background:var(--dim)}
+.fx{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.ic{width:1.45cqw;height:1.45cqw;fill:currentColor;flex:none;display:block}
+.grow{flex:1}
+.muted{color:var(--muted)}
+
+/* ---------- window ---------- */
+.win{position:absolute;left:35.5%;top:6%;width:59.5%;height:73%;z-index:4;display:flex;flex-direction:column;overflow:hidden;
+  background:var(--win-bg);border:var(--stroke,1px) solid var(--win-bd);border-radius:var(--r-win);box-shadow:var(--shadow);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);color:var(--txt)}
+.wbar{display:flex;align-items:center;gap:1cqw;padding:.75cqw 1.1cqw;background:var(--win-bar);border-bottom:1px solid var(--divider)}
+.dots{display:flex;gap:.45cqw}.dots i{width:.85cqw;height:.85cqw;border-radius:50%;background:var(--accent);opacity:.55}
+.dots i:nth-child(2){background:var(--accent2)}.dots i:nth-child(3){opacity:.28;background:var(--muted)}
+.tabs{display:flex;gap:.5cqw;align-items:center;min-width:0;flex:1}
+.tab{display:inline-flex;align-items:center;gap:.45cqw;padding:.42cqw .95cqw;border-radius:999px;font-size:1.08cqw;white-space:nowrap;
+  background:var(--tab-off);color:var(--muted)}
+.tab .ic{width:1.2cqw;height:1.2cqw}
+.tab.on{background:var(--tab-on);color:var(--txt);font-weight:600}
+.tab.add{padding:.42cqw .7cqw}
+.wctl{display:flex;gap:1.05cqw;font-size:1.12cqw;color:var(--muted)}
+.wbody{display:flex;flex:1;min-height:0}
+.side{width:22.5%;padding:1cqw .8cqw;background:var(--side-bg);border-right:1px solid var(--divider);display:flex;flex-direction:column;gap:.28cqw}
+.sitem{display:flex;align-items:center;gap:.6cqw;height:2.55cqw;padding:0 .75cqw;border-radius:var(--r-item);font-size:1.1cqw;color:var(--muted)}
+.sitem .ic{width:1.3cqw;height:1.3cqw}
+.sitem.on{background:var(--sel-bg);color:var(--sel-txt);font-weight:600}
+.main{flex:1;min-width:0;padding:1cqw 1.15cqw;display:flex;flex-direction:column;gap:.75cqw}
+.crumbs{display:flex;align-items:center;gap:.55cqw;font-size:1.08cqw;color:var(--muted)}
+.crumbs i{font-style:normal;opacity:.6}.crumbs b{color:var(--txt);font-weight:600}
+.toolbar{display:flex;align-items:center;gap:.5cqw}
+.pill{padding:.42cqw 1cqw;border-radius:999px;background:var(--pill-bg);font-size:1.05cqw;color:var(--txt);font-weight:600}
+.pill.on{background:var(--pill-on);color:var(--pill-txt);border-radius:var(--r-item)}
+.pill.sq{padding:.42cqw .55cqw}
+.rows{display:flex;flex-direction:column;gap:.2cqw;margin-top:.15cqw}
+.row{display:grid;grid-template-columns:2.2fr 1.25fr 1.05fr .55fr;align-items:center;gap:.6cqw;padding:.5cqw .7cqw;
+  border-radius:var(--r-item);font-size:1.08cqw}
+.row.head{font-size:.95cqw;color:var(--head-txt);text-transform:uppercase;letter-spacing:.06em;padding-bottom:.3cqw}
+.row:not(.head):nth-child(3){background:var(--row-hover)}
+.row .name{display:flex;align-items:center;gap:.7cqw;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi{width:2.1cqw;height:2.1cqw;border-radius:.55cqw;display:grid;place-items:center;flex:none;color:#fff;box-shadow:0 .2cqw .5cqw rgba(0,0,0,.18)}
+.fi .ic{width:1.35cqw;height:1.35cqw}
+.row .muted{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- start menu ---------- */
+.start{position:absolute;left:4.5%;bottom:9.2%;width:28.5%;height:74%;z-index:4;display:flex;flex-direction:column;gap:.85cqw;
+  padding:1.25cqw;border-radius:var(--r-start);background:var(--start-bg);border:var(--stroke,1px) solid var(--start-bd);
+  box-shadow:var(--shadow);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);color:var(--txt)}
+.srch{display:flex;align-items:center;gap:.6cqw;height:2.9cqw;padding:0 1cqw;border-radius:999px;background:var(--input-bg);
+  border:1px solid var(--divider);font-size:1.08cqw;color:var(--muted)}
+.srch .ic{width:1.25cqw;height:1.25cqw}
+.lbl{font-size:1.02cqw;color:var(--muted);font-weight:600;padding:.2cqw .35cqw 0}
+.pins{display:grid;grid-template-columns:repeat(4,1fr);gap:.75cqw .3cqw;flex:1;align-content:start}
+.pin{display:flex;flex-direction:column;align-items:center;gap:.38cqw;font-size:.95cqw;color:var(--muted);text-align:center}
+.app{width:3.5cqw;height:3.5cqw;border-radius:var(--r-app);display:grid;place-items:center;color:#fff;
+  background:var(--tile,var(--app-bg));border:var(--stroke,1px) solid var(--app-bd);box-shadow:0 .35cqw .8cqw rgba(0,0,0,.2)}
+.app .ic{width:1.85cqw;height:1.85cqw}
+.sfoot{display:flex;align-items:center;gap:.65cqw;padding-top:.7cqw;border-top:1px solid var(--divider);font-size:1.08cqw;font-weight:600}
+.sfoot .ic{width:1.35cqw;height:1.35cqw;color:var(--muted)}
+.avatar{width:2.3cqw;height:2.3cqw;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));flex:none}
+
+/* ---------- taskbar ---------- */
+.taskbar{position:absolute;left:50%;bottom:1.3cqw;transform:translateX(-50%);z-index:5;height:4.5cqw;padding:0 .85cqw;
+  display:flex;align-items:center;gap:.62cqw;border-radius:var(--r-task);background:var(--task-bg);border:var(--stroke,1px) solid var(--task-bd);
+  box-shadow:var(--shadow);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);color:var(--txt)}
+.tb{position:relative;width:3.3cqw;height:3.3cqw;border-radius:var(--r-tb);display:grid;place-items:center;background:var(--tb-bg);color:var(--txt)}
+.tb .ic{width:1.65cqw;height:1.65cqw}
+.tb.startbtn{background:var(--pill-on);color:var(--pill-txt)}
+.tb.tile{background:var(--tile);color:#fff}
+.tb.active{background:var(--sel-bg);color:var(--sel-txt)}
+.tb.active::after{content:"";position:absolute;bottom:-.42cqw;left:50%;transform:translateX(-50%);width:1.1cqw;height:.22cqw;border-radius:99px;background:var(--accent)}
+.tb.tbsearch{width:5.2cqw;justify-content:flex-start;padding-left:.75cqw;color:var(--muted);background:var(--input-bg)}
+.tray{display:flex;align-items:center;gap:.55cqw;padding-left:.75cqw;margin-left:.15cqw;border-left:1px solid var(--divider);font-size:.95cqw;font-weight:600}
+.tray .ic{width:1.3cqw;height:1.3cqw}
+.clock{display:flex;flex-direction:column;line-height:1.15;text-align:right;font-size:.98cqw}
+.clock small{font-size:.8cqw;color:var(--muted);font-weight:500}
+
+/* ---------- meta ---------- */
+.meta{display:flex;gap:18px;align-items:flex-start;padding:16px 20px 20px}
+.meta .num{font-size:13px;font-weight:700;color:#0a1226;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:10px;padding:7px 9px;letter-spacing:.03em;flex:none}
+.meta h2{margin:0 0 4px;font-size:20px;letter-spacing:.2px}
+.meta .tag{font-size:12px;color:var(--accent);font-weight:600;margin:0 0 6px;letter-spacing:.04em;text-transform:uppercase}
+.meta p{margin:0;color:#93a4cc;font-size:14px;line-height:1.55;max-width:900px}
+.chips{display:flex;gap:6px;margin-left:auto;flex:none;padding-top:2px}
+.chips i{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.22);display:block}
+footer{text-align:center;color:#5f74a3;font-size:12.5px;padding:0 20px 34px;line-height:1.6}
+
+/* ---------- theme-specific fx ---------- */
+.petal{position:absolute;width:1.15cqw;height:.72cqw;background:radial-gradient(circle at 30% 30%,#fff0f6,#ff9fc6 70%);border-radius:100% 0 100% 0;
+  transform:rotate(var(--r));filter:drop-shadow(0 0 .35cqw rgba(255,150,200,.75))}
+.star{position:absolute;background:#fff;border-radius:50%;box-shadow:0 0 .8cqw #7fe0ff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.35}50%{opacity:1}}
+.constel{position:absolute;inset:0;width:100%;height:100%}
+.constel polyline{stroke:rgba(150,225,255,.35);stroke-width:.12;stroke-dasharray:.5 .5}
+.halftone{position:absolute;width:34%;height:60%;background:radial-gradient(circle,rgba(29,78,216,.45) 1.1px,transparent 1.5px) 0 0/.9cqw .9cqw}
+.halftone.tl{left:0;top:0;-webkit-mask-image:linear-gradient(135deg,#000,transparent 70%);mask-image:linear-gradient(135deg,#000,transparent 70%)}
+.halftone.br{right:0;bottom:0;-webkit-mask-image:linear-gradient(315deg,#000,transparent 70%);mask-image:linear-gradient(315deg,#000,transparent 70%)}
+.speedline{position:absolute;left:-5%;top:58%;width:40%;height:.5cqw;background:repeating-linear-gradient(90deg,#1d4ed8 0 .8cqw,transparent .8cqw 1.6cqw);transform:skewY(-8deg);opacity:.55}
+.warmglow{position:absolute;left:-10%;bottom:-22%;width:70%;height:70%;background:radial-gradient(circle,rgba(255,179,92,.55),rgba(255,179,92,0) 65%)}
+.bokeh{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,200,130,.75),rgba(255,180,90,0) 70%);filter:blur(2px)}
+.b1{width:9cqw;height:9cqw;left:80%;top:12%;opacity:.5}.b2{width:5cqw;height:5cqw;left:62%;top:28%;opacity:.35}.b3{width:13cqw;height:13cqw;left:5%;top:4%;opacity:.18}
+.kspark{position:absolute;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+  filter:drop-shadow(0 0 .5cqw #ffd6f2);animation:tw 2.6s ease-in-out infinite}
+.pastelblob{position:absolute;border-radius:50%;filter:blur(30px)}
+.pb1{width:34%;height:55%;left:-8%;top:-15%;background:rgba(255,190,225,.55)}.pb2{width:38%;height:60%;left:74%;top:44%;background:rgba(170,205,255,.55)}
+.hudgrid{position:absolute;inset:0;background:linear-gradient(rgba(34,167,255,.16) 1px,transparent 1px) 0 0/4cqw 4cqw,linear-gradient(90deg,rgba(34,167,255,.16) 1px,transparent 1px) 0 0/4cqw 4cqw;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 50%,transparent 35%,#000 100%);mask-image:radial-gradient(ellipse at 50% 50%,transparent 35%,#000 100%)}
+.hudline{position:absolute;height:1px;background:linear-gradient(90deg,transparent,#22a7ff,transparent);box-shadow:0 0 1cqw #22a7ff}
+.h1{left:2%;top:8%;width:30%}.h2{right:2%;bottom:16%;width:26%}
+.hudcorner{position:absolute;width:2.6cqw;height:2.6cqw;border:1.5px solid rgba(60,200,255,.8)}
+.c1{left:1.4%;top:2%;border-right:0;border-bottom:0}.c2{right:1.4%;top:2%;border-left:0;border-bottom:0}
+.c3{left:1.4%;bottom:2%;border-right:0;border-top:0}.c4{right:1.4%;bottom:2%;border-left:0;border-top:0}
+.hex{position:absolute;right:3%;top:6%;width:13%;opacity:.4}.hex polygon{stroke:#22a7ff;stroke-width:.7}
+.cloud{position:absolute;background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.95) 0,rgba(255,255,255,.75) 38%,rgba(255,255,255,0) 70%);filter:blur(3px)}
+.c1{left:-4%;top:2%;width:34%;height:48%}.c2{left:56%;top:-4%;width:40%;height:46%}.c3{left:68%;top:62%;width:42%;height:50%;opacity:.8}.c4{left:18%;top:74%;width:40%;height:40%;opacity:.7}
+.leaf{position:absolute;width:1.5cqw;height:.75cqw;background:linear-gradient(135deg,#8fd98f,#4fae72);border-radius:100% 0 100% 0;opacity:.85;filter:drop-shadow(0 0 .3cqw rgba(40,120,70,.4))}
+.l1{left:8%;top:56%;transform:rotate(35deg)}.l2{left:88%;top:48%;transform:rotate(-50deg)}
+.neonglow{position:absolute;border-radius:50%;filter:blur(34px)}
+.ng1{width:44%;height:70%;left:-10%;top:-20%;background:rgba(255,91,208,.5)}.ng2{width:48%;height:72%;left:72%;top:46%;background:rgba(53,224,255,.45)}
+.retrogrid{position:absolute;left:-20%;right:-20%;bottom:-6%;height:42%;background:linear-gradient(rgba(255,91,208,.55) 1.5px,transparent 1.5px) 0 0/100% 3.2cqw,
+  linear-gradient(90deg,rgba(53,224,255,.45) 1.5px,transparent 1.5px) 0 0/4.5cqw 100%;transform:perspective(30cqw) rotateX(62deg);opacity:.5;
+  -webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}
+.neonbar{position:absolute;height:.32cqw;border-radius:99px;filter:blur(.1cqw)}
+.nb1{left:5%;top:11%;width:22%;background:#ff5bd0;box-shadow:0 0 1.4cqw #ff5bd0}.nb2{right:6%;top:20%;width:14%;background:#35e0ff;box-shadow:0 0 1.4cqw #35e0ff}
+.facet{position:absolute;filter:blur(1px);opacity:.35}
+.f1{left:-6%;top:-10%;width:46%;height:70%;background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(190,230,255,.1));clip-path:polygon(0 0,100% 20%,55% 100%,0 70%)}
+.f2{right:-8%;top:-12%;width:42%;height:64%;background:linear-gradient(225deg,rgba(255,255,255,.95),rgba(160,215,255,.1));clip-path:polygon(100% 0,100% 80%,20% 100%,45% 25%)}
+.f3{left:30%;bottom:-18%;width:46%;height:46%;background:linear-gradient(0deg,rgba(255,255,255,.9),rgba(170,220,255,.1));clip-path:polygon(0 100%,22% 20%,70% 0,100% 100%)}
+.flake{position:absolute;color:#fff;font-size:calc(var(--s) * 1cqw);opacity:.85;text-shadow:0 0 .6cqw #bfe6ff;line-height:1}
+.enso{position:absolute;left:5%;top:9%;width:26cqw;height:26cqw;border-radius:50%;border:1.1cqw solid rgba(140,170,255,.32);
+  border-right-color:transparent;transform:rotate(-28deg);filter:blur(.15cqw)}
+.brush{position:absolute;height:1.6cqw;border-radius:99px;background:linear-gradient(90deg,rgba(110,140,255,.55),rgba(110,140,255,0));filter:blur(.2cqw)}
+.br1{left:-4%;top:16%;width:30%;transform:rotate(-9deg)}.br2{right:-4%;bottom:24%;width:28%;transform:rotate(7deg) scaleX(-1)}
+.inkdot{position:absolute;right:9%;top:12%;width:1.6cqw;height:1.6cqw;border-radius:50%;background:rgba(201,162,75,.8);box-shadow:0 0 1.4cqw rgba(201,162,75,.7)}
+.goldline{position:absolute;left:4%;right:4%;bottom:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,75,.6),transparent)}
+.gstar{position:absolute;background:linear-gradient(135deg,#fff6d8,#f2d28b);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+  filter:drop-shadow(0 0 .55cqw rgba(255,225,150,.9));animation:tw 2.8s ease-in-out infinite}
+.stageglow{position:absolute;left:20%;top:-30%;width:60%;height:80%;background:radial-gradient(ellipse at 50% 30%,rgba(255,236,180,.4),rgba(255,236,180,0) 70%);filter:blur(8px)}
+.stagebeam{position:absolute;right:4%;bottom:-10%;width:26%;height:75%;background:linear-gradient(0deg,rgba(255,236,180,.28),rgba(255,236,180,0));clip-path:polygon(42% 100%,58% 100%,100% 0,0 0);filter:blur(6px)}
+.wave{position:absolute;left:-10%;right:-10%;border-radius:50% 50% 0 0 / 100% 100% 0 0}
+.w1{bottom:-30%;height:62%;background:rgba(56,224,208,.22);transform:rotate(-2deg)}
+.w2{bottom:-36%;height:60%;left:-22%;background:rgba(74,168,255,.24);transform:rotate(3deg)}
+.w3{bottom:-42%;height:58%;left:10%;background:rgba(180,255,245,.14);transform:rotate(-1deg)}
+.drop{position:absolute;background:radial-gradient(circle at 35% 30%,#fff,rgba(160,255,245,.25) 60%,rgba(160,255,245,0));border-radius:50%;filter:drop-shadow(0 0 .4cqw rgba(120,240,230,.7))}
+.d1{left:6%;top:14%;width:2.4cqw;height:3.2cqw;border-radius:60% 60% 50% 50%/70% 70% 40% 40%}
+.d2{left:88%;top:24%;width:1.7cqw;height:2.3cqw;border-radius:60% 60% 50% 50%/70% 70% 40% 40%}
+.d3{left:72%;top:58%;width:1.1cqw;height:1.5cqw;border-radius:50%}
+@media (max-width:720px){.meta{flex-direction:column;gap:10px}.chips{margin-left:0}}
+</style></head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.7 1.7 0 0 1 4.7 4.8h4.1l2 2.1h8.5A1.7 1.7 0 0 1 21 8.6v9.2a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 17.8z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2.8h7.6L18.5 8v13.2H6z"/><path d="M13.6 2.8V8h4.9" fill="none" stroke="#fff" stroke-width="1.4" opacity=".55"/><path d="M8.6 12h6.8M8.6 15h6.8M8.6 18h4.4" stroke="#fff" stroke-width="1.3" opacity=".6" stroke-linecap="round"/></symbol>
+    <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4.6" width="18" height="14.8" rx="2.4"/><circle cx="8.4" cy="9.8" r="1.7" fill="#fff" opacity=".85"/><path d="M4.6 17.6l4.8-4.6 3.2 3 3.8-3.8 3.2 3.2v2.2z" fill="#fff" opacity=".7"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9.5 17.5V6.2l9.5-2v11.3"/><circle cx="7.3" cy="17.6" r="2.3"/><circle cx="16.8" cy="15.6" r="2.3"/></symbol>
+    <symbol id="i-zip" viewBox="0 0 24 24"><path d="M6 2.8h7.6L18.5 8v13.2H6z"/><path d="M10 4.5h2v1.6h-2zM12 6.1h1.6v1.6H12zM10 7.7h2v1.6h-2zM12 9.3h1.6v1.6H12zM10 10.9h2v1.6h-2z" fill="#fff" opacity=".7"/><rect x="10.2" y="14.6" width="3.6" height="4" rx=".8" fill="#fff" opacity=".8"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 2.4l1.4 2.5 2.8.5.9 2.7 2.5 1.5-1.2 2.6 1.2 2.6-2.5 1.5-.9 2.7-2.8.5L12 21.6l-1.4-2.5-2.8-.5-.9-2.7-2.5-1.5 1.2-2.6-1.2-2.6 2.5-1.5.9-2.7 2.8-.5z"/><circle cx="12" cy="12" r="3" fill="#fff" opacity=".55"/></symbol>
+    <symbol id="i-browser" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3.4 9.2h17.2M3.4 14.8h17.2M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+    <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4.4" width="18" height="15.2" rx="2.4"/><path d="M7 9.4l3.2 2.7L7 14.8M12.6 15h4.6" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4.8h16v11.4H10.4L5.6 20v-3.8H4z"/><circle cx="8.6" cy="10.5" r="1.1" fill="#fff"/><circle cx="12" cy="10.5" r="1.1" fill="#fff"/><circle cx="15.4" cy="10.5" r="1.1" fill="#fff"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="6" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M15.3 15.3L20.2 20.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-win" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3.6 9.3a12.4 12.4 0 0 1 16.8 0M6.6 12.8a8 8 0 0 1 10.8 0M9.6 16.2a3.6 3.6 0 0 1 4.8 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="19.2" r="1.4"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.6h3.6L12 6v12l-4.4-3.6H4z"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6M18 6.8a8 8 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3.5v11.2M7.2 10.4L12 15.2l4.8-4.8M4.5 19.5h15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.2 18.4h9.9a4 4 0 0 0 .7-7.9A6 6 0 0 0 6.3 9.8a4.4 4.4 0 0 0 .9 8.6z"/></symbol>
+    <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4.4" width="18" height="11.8" rx="2"/><path d="M8.5 20h7M12 16.2V20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.5v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M7.4 6.6a7.6 7.6 0 1 0 9.2 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 9.8h17M8 3.4v3.4M16 3.4v3.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 8l1.6-3.8h12.8L20 8v2.2a2.6 2.6 0 0 1-5.2 0 2.7 2.7 0 0 1-5.6 0A2.6 2.6 0 0 1 4 10.2z"/><path d="M5.2 11.6V20h13.6v-8.4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <h1>Abyss's Desktop Overhaul · 12 Anime-Theme-Konzepte</h1>
+  <p>Jede Karte ist eine <b>lebende HTML/CSS-Vorschau</b>: Startmenü, Taskleiste und ein moderner Datei-Manager im jeweiligen Stil – als Hintergrund dient ein Beispiel-Wallpaper (der bleibt auch beim echten Umbau unangetastet).</p>
+  <p class="hint">Stand 23.12.2026 01:35 · Klick auf eins der 12 Beispiele unten · Schreib mir dann die Nummer(n) oder eine Mischung (z. B. „2 als Basis, 01 für Buttons“).</p>
+</header>
+<nav><a href="#s01">01 · Sakura Glass</a><a href="#s02">02 · Celestial Navy</a><a href="#s03">03 · Manga Pop</a><a href="#s04">04 · Lofi Blue Hour</a><a href="#s05">05 · Kawaii Pastel</a><a href="#s06">06 · Neon Tokyo Techwear</a><a href="#s07">07 · Ghibli Sky</a><a href="#s08">08 · Vaporwave Sapphire</a><a href="#s09">09 · Frosted Crystal</a><a href="#s10">10 · Sumi-e Midnight</a><a href="#s11">11 · Starlight Idol</a><a href="#s12">12 · Aqua Current</a></nav>
+<main>
+<article class="card theme-01" id="s01" style="--txt:#17335c; --muted:#657ea6; --accent:#4fa3ff; --accent2:#ff9fc4;
+      --win-bg:rgba(255,255,255,.74); --win-bar:rgba(255,255,255,.38); --win-bd:rgba(255,255,255,.9);
+      --side-bg:rgba(236,246,255,.55); --sel-bg:rgba(79,163,255,.18); --sel-txt:#0f3f86;
+      --input-bg:rgba(255,255,255,.78); --start-bg:rgba(255,255,255,.66); --start-bd:rgba(255,255,255,.95);
+      --task-bg:rgba(255,255,255,.62); --task-bd:rgba(255,255,255,.95); --tb-bg:rgba(255,255,255,.55);
+      --app-bg:linear-gradient(145deg,#ffffff,#e3f1ff); --app-bd:rgba(255,255,255,.9);
+      --divider:rgba(110,150,210,.25); --r-win:1.6cqw; --r-start:1.9cqw; --r-task:999px; --r-item:1cqw; --r-app:1.2cqw; --r-tb:1.1cqw;
+      --shadow:0 1.6cqw 4.5cqw rgba(40,90,160,.28); --dim:linear-gradient(180deg,rgba(190,225,255,.10),rgba(255,225,238,.10));
+      --tab-on:rgba(255,255,255,.9); --tab-off:rgba(255,255,255,.35); --pill-bg:rgba(79,163,255,.14); --pill-on:linear-gradient(135deg,#5aa9ff,#8fd0ff); --pill-txt:#fff;
+      --row-hover:rgba(79,163,255,.10); --head-txt:#7d95bd;">
+  
+<div class="screen">
+  <div class="bg"></div>
+  <div class="dim"></div>
+  <div class="fx"><i class="petal" style="left:6%;top:44%;--r:30deg;opacity:0.9;--d:12"></i><i class="petal" style="left:18%;top:22%;--r:-40deg;opacity:0.6;--d:10"></i><i class="petal" style="left:29%;top:60%;--r:65deg;opacity:0.7;--d:11"></i><i class="petal" style="left:41%;top:16%;--r:15deg;opacity:0.55;--d:9"></i><i class="petal" style="left:52%;top:5%;--r:50deg;opacity:0.65;--d:12"></i><i class="petal" style="left:66%;top:9%;--r:-25deg;opacity:0.6;--d:10"></i><i class="petal" style="left:80%;top:28%;--r:40deg;opacity:0.7;--d:13"></i><i class="petal" style="left:90%;top:58%;--r:-55deg;opacity:0.75;--d:12"></i><i class="petal" style="left:72%;top:78%;--r:20deg;opacity:0.6;--d:11"></i><i class="petal" style="left:9%;top:80%;--r:75deg;opacity:0.7;--d:12"></i></div>
+  <div class="win">
+    <div class="wbar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="tabs"><span class="tab on"><svg class="ic"><use href="#i-folder"/></svg>Dateien</span><span class="tab">Bilder</span><span class="tab">Projekte</span><span class="tab add">+</span></div>
+      <div class="wctl"><span>–</span><span>▢</span><span>✕</span></div>
+    </div>
+    <div class="wbody">
+      <aside class="side">
+        <div class="sitem on"><svg class="ic"><use href="#i-star"/></svg>Start</div>
+        <div class="sitem"><svg class="ic"><use href="#i-folder"/></svg>Desktop</div>
+        <div class="sitem"><svg class="ic"><use href="#i-down"/></svg>Downloads</div>
+        <div class="sitem"><svg class="ic"><use href="#i-doc"/></svg>Dokumente</div>
+        <div class="sitem"><svg class="ic"><use href="#i-img"/></svg>Bilder</div>
+        <div class="sitem"><svg class="ic"><use href="#i-music"/></svg>Musik</div>
+        <div class="sitem"><svg class="ic"><use href="#i-cloud"/></svg>Cloud</div>
+        <div class="sitem"><svg class="ic"><use href="#i-pc"/></svg>Dieser PC</div>
+      </aside>
+      <section class="main">
+        <div class="crumbs"><span>Start</span><i>›</i><span>Dokumente</span><i>›</i><b>Design</b></div>
+        <div class="toolbar"><span class="pill on">+ Neu</span><span class="pill">Sortieren</span><span class="pill">Anzeigen</span><span class="grow"></span><span class="pill sq"><svg class="ic"><use href="#i-search"/></svg></span></div>
+        <div class="rows">
+          <div class="row head"><span>Name</span><span>Geändert</span><span>Typ</span><span>Größe</span></div>
+          <div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Charaktere</span><span class="muted">23.12.2026 14:08</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#43c6ac"><svg class="ic"><use href="#i-img"/></svg></span>wallpaper_blau.png</span><span class="muted">21.12.2026 22:14</span><span class="muted">PNG-Bild</span><span class="muted">4,2 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#6a7dff"><svg class="ic"><use href="#i-doc"/></svg></span>theme_konzept.docx</span><span class="muted">20.12.2026 18:40</span><span class="muted">Word-Dokument</span><span class="muted">38 KB</span></div><div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Musikplaylists</span><span class="muted">19.12.2026 09:12</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>lofi_night_mix.mp3</span><span class="muted">18.12.2026 23:55</span><span class="muted">MP3-Datei</span><span class="muted">7,8 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#f0a23c"><svg class="ic"><use href="#i-zip"/></svg></span>icons_pack.zip</span><span class="muted">17.12.2026 11:03</span><span class="muted">ZIP-Archiv</span><span class="muted">12,1 MB</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="start">
+    <div class="srch"><svg class="ic"><use href="#i-search"/></svg><span>Suchen</span></div>
+    <div class="lbl">Angeheftet</div>
+    <div class="pins"><div class="pin"><span class="app" style="--tile:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Dateien</div><div class="pin"><span class="app" style="--tile:#3b82f6"><svg class="ic"><use href="#i-browser"/></svg></span>Browser</div><div class="pin"><span class="app" style="--tile:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>Musik</div><div class="pin"><span class="app" style="--tile:#5865f2"><svg class="ic"><use href="#i-chat"/></svg></span>Chat</div><div class="pin"><span class="app" style="--tile:#1f2937"><svg class="ic"><use href="#i-term"/></svg></span>Terminal</div><div class="pin"><span class="app" style="--tile:#64748b"><svg class="ic"><use href="#i-gear"/></svg></span>Settings</div><div class="pin"><span class="app" style="--tile:#3fb6ff"><svg class="ic"><use href="#i-store"/></svg></span>Store</div><div class="pin"><span class="app" style="--tile:#ef6f7a"><svg class="ic"><use href="#i-cal"/></svg></span>Kalender</div></div>
+    <div class="sfoot"><span class="avatar"></span><span class="uname">abyss</span><span class="grow"></span><svg class="ic"><use href="#i-gear"/></svg><svg class="ic"><use href="#i-power"/></svg></div>
+  </div>
+  <div class="taskbar">
+    <span class="tb startbtn"><svg class="ic"><use href="#i-win"/></svg></span>
+    <span class="tb tbsearch"><svg class="ic"><use href="#i-search"/></svg></span>
+    <span class="tb active"><svg class="ic"><use href="#i-folder"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#3b82f6,#60c8ff)"><svg class="ic"><use href="#i-browser"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#5865f2,#8b9bff)"><svg class="ic"><use href="#i-chat"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#334155,#64748b)"><svg class="ic"><use href="#i-gear"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#1f2937,#475569)"><svg class="ic"><use href="#i-term"/></svg></span>
+    <span class="tray"><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-vol"/></svg><span class="clock">14:32<small>23.12.2026</small></span></span>
+  </div>
+</div>
+  <div class="meta">
+    <span class="num">01</span>
+    <div><h2>Sakura Glass</h2><p class="tag">Luftig · verträumt · Pastell</p><p>Zartes Himmelblau und Weiß, Milchglas-Panels, rosa Sakura-Blütenblätter und sehr runde Ecken. Der freundlichste, weichste Anime-Look – passt besonders gut zu hellen Fenstern.</p></div>
+    <span class="chips" title="Farbpalette"><i style="background:#5aa9ff"></i><i style="background:#ffb7d2"></i><i style="background:#ffffff"></i><i style="background:#eaf5ff"></i></span>
+  </div>
+</article>
+<article class="card theme-02" id="s02" style="--txt:#e8f2ff; --muted:#8ea5d4; --accent:#5fd4ff; --accent2:#9b8cff;
+      --win-bg:rgba(9,18,46,.74); --win-bar:rgba(18,34,82,.55); --win-bd:rgba(95,212,255,.35);
+      --side-bg:rgba(7,14,38,.55); --sel-bg:rgba(95,212,255,.16); --sel-txt:#bfefff;
+      --input-bg:rgba(12,24,60,.72); --start-bg:rgba(8,16,42,.76); --start-bd:rgba(95,212,255,.32);
+      --task-bg:rgba(8,16,40,.72); --task-bd:rgba(95,212,255,.28); --tb-bg:rgba(20,38,88,.55);
+      --app-bg:linear-gradient(145deg,#1a3170,#0d1c48); --app-bd:rgba(95,212,255,.32);
+      --divider:rgba(95,212,255,.18); --r-win:1cqw; --r-start:1.1cqw; --r-task:999px; --r-item:.65cqw; --r-app:.85cqw; --r-tb:.85cqw;
+      --shadow:0 1.6cqw 5cqw rgba(0,4,24,.65), 0 0 2.2cqw rgba(60,160,255,.22); --dim:linear-gradient(180deg,rgba(6,14,50,.22),rgba(6,14,50,.42));
+      --tab-on:rgba(30,58,124,.8); --tab-off:rgba(20,40,92,.35); --pill-bg:rgba(95,212,255,.12); --pill-on:linear-gradient(135deg,#38a9ff,#5fd4ff); --pill-txt:#06122e;
+      --row-hover:rgba(95,212,255,.09); --head-txt:#7e97c9;">
+  
+<div class="screen">
+  <div class="bg"></div>
+  <div class="dim"></div>
+  <div class="fx"><i class="star" style="left:8%;top:12%;width:0.66cqw;height:0.66cqw;animation-delay:0.0s"></i><i class="star" style="left:15%;top:38%;width:0.44cqw;height:0.44cqw;animation-delay:0.4s"></i><i class="star" style="left:24%;top:8%;width:0.55cqw;height:0.55cqw;animation-delay:0.8s"></i><i class="star" style="left:33%;top:48%;width:0.44cqw;height:0.44cqw;animation-delay:1.2000000000000002s"></i><i class="star" style="left:70%;top:6%;width:0.66cqw;height:0.66cqw;animation-delay:1.6s"></i><i class="star" style="left:82%;top:16%;width:0.44cqw;height:0.44cqw;animation-delay:2.0s"></i><i class="star" style="left:92%;top:40%;width:0.55cqw;height:0.55cqw;animation-delay:2.4000000000000004s"></i><i class="star" style="left:60%;top:92%;width:0.44cqw;height:0.44cqw;animation-delay:2.8000000000000003s"></i><i class="star" style="left:48%;top:12%;width:0.396cqw;height:0.396cqw;animation-delay:3.2s"></i><i class="star" style="left:88%;top:70%;width:0.48400000000000004cqw;height:0.48400000000000004cqw;animation-delay:3.6s"></i><i class="star" style="left:4%;top:66%;width:0.44cqw;height:0.44cqw;animation-delay:4.0s"></i><i class="star" style="left:38%;top:86%;width:0.528cqw;height:0.528cqw;animation-delay:4.4s"></i><i class="star" style="left:76%;top:34%;width:0.374cqw;height:0.374cqw;animation-delay:4.800000000000001s"></i><svg class="constel" viewBox="0 0 100 56" preserveAspectRatio="none"><polyline points="33,6 44,14 41,24 52,30" fill="none"/><polyline points="76,10 84,18 72,26" fill="none"/></svg></div>
+  <div class="win">
+    <div class="wbar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="tabs"><span class="tab on"><svg class="ic"><use href="#i-folder"/></svg>Dateien</span><span class="tab">Bilder</span><span class="tab">Projekte</span><span class="tab add">+</span></div>
+      <div class="wctl"><span>–</span><span>▢</span><span>✕</span></div>
+    </div>
+    <div class="wbody">
+      <aside class="side">
+        <div class="sitem on"><svg class="ic"><use href="#i-star"/></svg>Start</div>
+        <div class="sitem"><svg class="ic"><use href="#i-folder"/></svg>Desktop</div>
+        <div class="sitem"><svg class="ic"><use href="#i-down"/></svg>Downloads</div>
+        <div class="sitem"><svg class="ic"><use href="#i-doc"/></svg>Dokumente</div>
+        <div class="sitem"><svg class="ic"><use href="#i-img"/></svg>Bilder</div>
+        <div class="sitem"><svg class="ic"><use href="#i-music"/></svg>Musik</div>
+        <div class="sitem"><svg class="ic"><use href="#i-cloud"/></svg>Cloud</div>
+        <div class="sitem"><svg class="ic"><use href="#i-pc"/></svg>Dieser PC</div>
+      </aside>
+      <section class="main">
+        <div class="crumbs"><span>Start</span><i>›</i><span>Dokumente</span><i>›</i><b>Design</b></div>
+        <div class="toolbar"><span class="pill on">+ Neu</span><span class="pill">Sortieren</span><span class="pill">Anzeigen</span><span class="grow"></span><span class="pill sq"><svg class="ic"><use href="#i-search"/></svg></span></div>
+        <div class="rows">
+          <div class="row head"><span>Name</span><span>Geändert</span><span>Typ</span><span>Größe</span></div>
+          <div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Charaktere</span><span class="muted">23.12.2026 14:08</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#43c6ac"><svg class="ic"><use href="#i-img"/></svg></span>wallpaper_blau.png</span><span class="muted">21.12.2026 22:14</span><span class="muted">PNG-Bild</span><span class="muted">4,2 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#6a7dff"><svg class="ic"><use href="#i-doc"/></svg></span>theme_konzept.docx</span><span class="muted">20.12.2026 18:40</span><span class="muted">Word-Dokument</span><span class="muted">38 KB</span></div><div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Musikplaylists</span><span class="muted">19.12.2026 09:12</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>lofi_night_mix.mp3</span><span class="muted">18.12.2026 23:55</span><span class="muted">MP3-Datei</span><span class="muted">7,8 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#f0a23c"><svg class="ic"><use href="#i-zip"/></svg></span>icons_pack.zip</span><span class="muted">17.12.2026 11:03</span><span class="muted">ZIP-Archiv</span><span class="muted">12,1 MB</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="start">
+    <div class="srch"><svg class="ic"><use href="#i-search"/></svg><span>Suchen</span></div>
+    <div class="lbl">Angeheftet</div>
+    <div class="pins"><div class="pin"><span class="app" style="--tile:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Dateien</div><div class="pin"><span class="app" style="--tile:#3b82f6"><svg class="ic"><use href="#i-browser"/></svg></span>Browser</div><div class="pin"><span class="app" style="--tile:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>Musik</div><div class="pin"><span class="app" style="--tile:#5865f2"><svg class="ic"><use href="#i-chat"/></svg></span>Chat</div><div class="pin"><span class="app" style="--tile:#1f2937"><svg class="ic"><use href="#i-term"/></svg></span>Terminal</div><div class="pin"><span class="app" style="--tile:#64748b"><svg class="ic"><use href="#i-gear"/></svg></span>Settings</div><div class="pin"><span class="app" style="--tile:#3fb6ff"><svg class="ic"><use href="#i-store"/></svg></span>Store</div><div class="pin"><span class="app" style="--tile:#ef6f7a"><svg class="ic"><use href="#i-cal"/></svg></span>Kalender</div></div>
+    <div class="sfoot"><span class="avatar"></span><span class="uname">abyss</span><span class="grow"></span><svg class="ic"><use href="#i-gear"/></svg><svg class="ic"><use href="#i-power"/></svg></div>
+  </div>
+  <div class="taskbar">
+    <span class="tb startbtn"><svg class="ic"><use href="#i-win"/></svg></span>
+    <span class="tb tbsearch"><svg class="ic"><use href="#i-search"/></svg></span>
+    <span class="tb active"><svg class="ic"><use href="#i-folder"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#3b82f6,#60c8ff)"><svg class="ic"><use href="#i-browser"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#5865f2,#8b9bff)"><svg class="ic"><use href="#i-chat"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#334155,#64748b)"><svg class="ic"><use href="#i-gear"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#1f2937,#475569)"><svg class="ic"><use href="#i-term"/></svg></span>
+    <span class="tray"><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-vol"/></svg><span class="clock">14:32<small>23.12.2026</small></span></span>
+  </div>
+</div>
+  <div class="meta">
+    <span class="num">02</span>
+    <div><h2>Celestial Navy</h2><p class="tag">Dunkel · elegant · Sternenhimmel</p><p>Tiefes Mitternachts-Navy mit leuchtend cyanfarbenen Glasrändern, Sternenpartikeln und zarten Konstellationslinien. Der klassische dunkle Anime-Nacht-Look mit starkem Kontrast.</p></div>
+    <span class="chips" title="Farbpalette"><i style="background:#0f1e46"></i><i style="background:#5fd4ff"></i><i style="background:#8b7bff"></i><i style="background:#e8f2ff"></i></span>
+  </div>
+</article>
+<article class="card theme-03" id="s03" style="--txt:#12224d; --muted:#4c6396; --accent:#1d4ed8; --accent2:#7fb2ff;
+      --win-bg:rgba(255,255,255,.96); --win-bar:rgba(232,241,255,.95); --win-bd:#1d4ed8;
+      --side-bg:rgba(240,246,255,.92); --sel-bg:#1d4ed8; --sel-txt:#ffffff;
+      --input-bg:#ffffff; --start-bg:rgba(255,255,255,.96); --start-bd:#1d4ed8;
+      --task-bg:rgba(255,255,255,.95); --task-bd:#1d4ed8; --tb-bg:#eef5ff;
+      --app-bg:linear-gradient(145deg,#ffffff,#dbe9ff); --app-bd:#1d4ed8;
+      --divider:#c7d8f8; --r-win:.55cqw; --r-start:.6cqw; --r-task:999px; --r-item:.45cqw; --r-app:.6cqw; --r-tb:.5cqw;
+      --shadow:.5cqw .5cqw 0 #1d4ed8; --dim:linear-gradient(180deg,rgba(255,255,255,.06),rgba(180,210,255,.10));
+      --tab-on:#ffffff; --tab-off:rgba(255,255,255,.45); --pill-bg:#e7f0ff; --pill-on:linear-gradient(135deg,#1d4ed8,#5b8dff); --pill-txt:#fff;
+      --row-hover:#eaf2ff; --head-txt:#4c6396; --stroke:.16cqw;">
+  
+<div class="screen">
+  <div class="bg"></div>
+  <div class="dim"></div>
+  <div class="fx"><div class="halftone tl"></div><div class="halftone br"></div><div class="speedline"></div></div>
+  <div class="win">
+    <div class="wbar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="tabs"><span class="tab on"><svg class="ic"><use href="#i-folder"/></svg>Dateien</span><span class="tab">Bilder</span><span class="tab">Projekte</span><span class="tab add">+</span></div>
+      <div class="wctl"><span>–</span><span>▢</span><span>✕</span></div>
+    </div>
+    <div class="wbody">
+      <aside class="side">
+        <div class="sitem on"><svg class="ic"><use href="#i-star"/></svg>Start</div>
+        <div class="sitem"><svg class="ic"><use href="#i-folder"/></svg>Desktop</div>
+        <div class="sitem"><svg class="ic"><use href="#i-down"/></svg>Downloads</div>
+        <div class="sitem"><svg class="ic"><use href="#i-doc"/></svg>Dokumente</div>
+        <div class="sitem"><svg class="ic"><use href="#i-img"/></svg>Bilder</div>
+        <div class="sitem"><svg class="ic"><use href="#i-music"/></svg>Musik</div>
+        <div class="sitem"><svg class="ic"><use href="#i-cloud"/></svg>Cloud</div>
+        <div class="sitem"><svg class="ic"><use href="#i-pc"/></svg>Dieser PC</div>
+      </aside>
+      <section class="main">
+        <div class="crumbs"><span>Start</span><i>›</i><span>Dokumente</span><i>›</i><b>Design</b></div>
+        <div class="toolbar"><span class="pill on">+ Neu</span><span class="pill">Sortieren</span><span class="pill">Anzeigen</span><span class="grow"></span><span class="pill sq"><svg class="ic"><use href="#i-search"/></svg></span></div>
+        <div class="rows">
+          <div class="row head"><span>Name</span><span>Geändert</span><span>Typ</span><span>Größe</span></div>
+          <div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Charaktere</span><span class="muted">23.12.2026 14:08</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#43c6ac"><svg class="ic"><use href="#i-img"/></svg></span>wallpaper_blau.png</span><span class="muted">21.12.2026 22:14</span><span class="muted">PNG-Bild</span><span class="muted">4,2 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#6a7dff"><svg class="ic"><use href="#i-doc"/></svg></span>theme_konzept.docx</span><span class="muted">20.12.2026 18:40</span><span class="muted">Word-Dokument</span><span class="muted">38 KB</span></div><div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Musikplaylists</span><span class="muted">19.12.2026 09:12</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>lofi_night_mix.mp3</span><span class="muted">18.12.2026 23:55</span><span class="muted">MP3-Datei</span><span class="muted">7,8 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#f0a23c"><svg class="ic"><use href="#i-zip"/></svg></span>icons_pack.zip</span><span class="muted">17.12.2026 11:03</span><span class="muted">ZIP-Archiv</span><span class="muted">12,1 MB</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="start">
+    <div class="srch"><svg class="ic"><use href="#i-search"/></svg><span>Suchen</span></div>
+    <div class="lbl">Angeheftet</div>
+    <div class="pins"><div class="pin"><span class="app" style="--tile:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Dateien</div><div class="pin"><span class="app" style="--tile:#3b82f6"><svg class="ic"><use href="#i-browser"/></svg></span>Browser</div><div class="pin"><span class="app" style="--tile:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>Musik</div><div class="pin"><span class="app" style="--tile:#5865f2"><svg class="ic"><use href="#i-chat"/></svg></span>Chat</div><div class="pin"><span class="app" style="--tile:#1f2937"><svg class="ic"><use href="#i-term"/></svg></span>Terminal</div><div class="pin"><span class="app" style="--tile:#64748b"><svg class="ic"><use href="#i-gear"/></svg></span>Settings</div><div class="pin"><span class="app" style="--tile:#3fb6ff"><svg class="ic"><use href="#i-store"/></svg></span>Store</div><div class="pin"><span class="app" style="--tile:#ef6f7a"><svg class="ic"><use href="#i-cal"/></svg></span>Kalender</div></div>
+    <div class="sfoot"><span class="avatar"></span><span class="uname">abyss</span><span class="grow"></span><svg class="ic"><use href="#i-gear"/></svg><svg class="ic"><use href="#i-power"/></svg></div>
+  </div>
+  <div class="taskbar">
+    <span class="tb startbtn"><svg class="ic"><use href="#i-win"/></svg></span>
+    <span class="tb tbsearch"><svg class="ic"><use href="#i-search"/></svg></span>
+    <span class="tb active"><svg class="ic"><use href="#i-folder"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#3b82f6,#60c8ff)"><svg class="ic"><use href="#i-browser"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#5865f2,#8b9bff)"><svg class="ic"><use href="#i-chat"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#334155,#64748b)"><svg class="ic"><use href="#i-gear"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#1f2937,#475569)"><svg class="ic"><use href="#i-term"/></svg></span>
+    <span class="tray"><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-vol"/></svg><span class="clock">14:32<small>23.12.2026</small></span></span>
+  </div>
+</div>
+  <div class="meta">
+    <span class="num">03</span>
+    <div><h2>Manga Pop</h2><p class="tag">Comic · mutig · Royal Blue</p><p>Weiße Panels mit kräftigen Royal-Blue-Outlines, Halbton-Punkten und harten Offset-Schatten wie im Manga-Panel. Verspielt, grafisch und sehr aufgeräumt.</p></div>
+    <span class="chips" title="Farbpalette"><i style="background:#1d4ed8"></i><i style="background:#ffffff"></i><i style="background:#7fb2ff"></i><i style="background:#ffd43b"></i></span>
+  </div>
+</article>
+<article class="card theme-04" id="s04" style="--txt:#e6ebff; --muted:#9aa6cc; --accent:#ffb35c; --accent2:#7aa2ff;
+      --win-bg:rgba(31,39,68,.86); --win-bar:rgba(42,52,88,.72); --win-bd:rgba(150,170,230,.22);
+      --side-bg:rgba(25,32,58,.6); --sel-bg:rgba(255,179,92,.16); --sel-txt:#ffd9ab;
+      --input-bg:rgba(22,29,54,.8); --start-bg:rgba(29,37,66,.86); --start-bd:rgba(150,170,230,.2);
+      --task-bg:rgba(26,33,60,.82); --task-bd:rgba(150,170,230,.2); --tb-bg:rgba(48,60,100,.6);
+      --app-bg:linear-gradient(145deg,#39477a,#242e56); --app-bd:rgba(150,170,230,.22);
+      --divider:rgba(150,170,230,.16); --r-win:1.1cqw; --r-start:1.3cqw; --r-task:999px; --r-item:.8cqw; --r-app:1cqw; --r-tb:.9cqw;
+      --shadow:0 1.8cqw 5cqw rgba(6,8,22,.6); --dim:linear-gradient(180deg,rgba(20,26,54,.25),rgba(24,20,40,.42));
+      --tab-on:rgba(58,72,120,.8); --tab-off:rgba(45,56,96,.35); --pill-bg:rgba(122,162,255,.14); --pill-on:linear-gradient(135deg,#ffb35c,#ffcf8f); --pill-txt:#2a1c06;
+      --row-hover:rgba(122,162,255,.10); --head-txt:#8f9cc4;">
+  
+<div class="screen">
+  <div class="bg"></div>
+  <div class="dim"></div>
+  <div class="fx"><div class="warmglow"></div><div class="bokeh b1"></div><div class="bokeh b2"></div><div class="bokeh b3"></div></div>
+  <div class="win">
+    <div class="wbar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="tabs"><span class="tab on"><svg class="ic"><use href="#i-folder"/></svg>Dateien</span><span class="tab">Bilder</span><span class="tab">Projekte</span><span class="tab add">+</span></div>
+      <div class="wctl"><span>–</span><span>▢</span><span>✕</span></div>
+    </div>
+    <div class="wbody">
+      <aside class="side">
+        <div class="sitem on"><svg class="ic"><use href="#i-star"/></svg>Start</div>
+        <div class="sitem"><svg class="ic"><use href="#i-folder"/></svg>Desktop</div>
+        <div class="sitem"><svg class="ic"><use href="#i-down"/></svg>Downloads</div>
+        <div class="sitem"><svg class="ic"><use href="#i-doc"/></svg>Dokumente</div>
+        <div class="sitem"><svg class="ic"><use href="#i-img"/></svg>Bilder</div>
+        <div class="sitem"><svg class="ic"><use href="#i-music"/></svg>Musik</div>
+        <div class="sitem"><svg class="ic"><use href="#i-cloud"/></svg>Cloud</div>
+        <div class="sitem"><svg class="ic"><use href="#i-pc"/></svg>Dieser PC</div>
+      </aside>
+      <section class="main">
+        <div class="crumbs"><span>Start</span><i>›</i><span>Dokumente</span><i>›</i><b>Design</b></div>
+        <div class="toolbar"><span class="pill on">+ Neu</span><span class="pill">Sortieren</span><span class="pill">Anzeigen</span><span class="grow"></span><span class="pill sq"><svg class="ic"><use href="#i-search"/></svg></span></div>
+        <div class="rows">
+          <div class="row head"><span>Name</span><span>Geändert</span><span>Typ</span><span>Größe</span></div>
+          <div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Charaktere</span><span class="muted">23.12.2026 14:08</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#43c6ac"><svg class="ic"><use href="#i-img"/></svg></span>wallpaper_blau.png</span><span class="muted">21.12.2026 22:14</span><span class="muted">PNG-Bild</span><span class="muted">4,2 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#6a7dff"><svg class="ic"><use href="#i-doc"/></svg></span>theme_konzept.docx</span><span class="muted">20.12.2026 18:40</span><span class="muted">Word-Dokument</span><span class="muted">38 KB</span></div><div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Musikplaylists</span><span class="muted">19.12.2026 09:12</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>lofi_night_mix.mp3</span><span class="muted">18.12.2026 23:55</span><span class="muted">MP3-Datei</span><span class="muted">7,8 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#f0a23c"><svg class="ic"><use href="#i-zip"/></svg></span>icons_pack.zip</span><span class="muted">17.12.2026 11:03</span><span class="muted">ZIP-Archiv</span><span class="muted">12,1 MB</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="start">
+    <div class="srch"><svg class="ic"><use href="#i-search"/></svg><span>Suchen</span></div>
+    <div class="lbl">Angeheftet</div>
+    <div class="pins"><div class="pin"><span class="app" style="--tile:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Dateien</div><div class="pin"><span class="app" style="--tile:#3b82f6"><svg class="ic"><use href="#i-browser"/></svg></span>Browser</div><div class="pin"><span class="app" style="--tile:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>Musik</div><div class="pin"><span class="app" style="--tile:#5865f2"><svg class="ic"><use href="#i-chat"/></svg></span>Chat</div><div class="pin"><span class="app" style="--tile:#1f2937"><svg class="ic"><use href="#i-term"/></svg></span>Terminal</div><div class="pin"><span class="app" style="--tile:#64748b"><svg class="ic"><use href="#i-gear"/></svg></span>Settings</div><div class="pin"><span class="app" style="--tile:#3fb6ff"><svg class="ic"><use href="#i-store"/></svg></span>Store</div><div class="pin"><span class="app" style="--tile:#ef6f7a"><svg class="ic"><use href="#i-cal"/></svg></span>Kalender</div></div>
+    <div class="sfoot"><span class="avatar"></span><span class="uname">abyss</span><span class="grow"></span><svg class="ic"><use href="#i-gear"/></svg><svg class="ic"><use href="#i-power"/></svg></div>
+  </div>
+  <div class="taskbar">
+    <span class="tb startbtn"><svg class="ic"><use href="#i-win"/></svg></span>
+    <span class="tb tbsearch"><svg class="ic"><use href="#i-search"/></svg></span>
+    <span class="tb active"><svg class="ic"><use href="#i-folder"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#3b82f6,#60c8ff)"><svg class="ic"><use href="#i-browser"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#5865f2,#8b9bff)"><svg class="ic"><use href="#i-chat"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#334155,#64748b)"><svg class="ic"><use href="#i-gear"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#1f2937,#475569)"><svg class="ic"><use href="#i-term"/></svg></span>
+    <span class="tray"><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-vol"/></svg><span class="clock">14:32<small>23.12.2026</small></span></span>
+  </div>
+</div>
+  <div class="meta">
+    <span class="num">04</span>
+    <div><h2>Lofi Blue Hour</h2><p class="tag">Ruhig · cozy · Abendlicht</p><p>Gedämpftes Indigo und Schieferblau, warme bernsteinfarbene Lampen-Akzente und gemütliche Karten mit weichen Schatten. Wie ein Lo-Fi-Stream am Abend – ruhig und augenschonend.</p></div>
+    <span class="chips" title="Farbpalette"><i style="background:#2a3350"></i><i style="background:#ffb35c"></i><i style="background:#7aa2ff"></i><i style="background:#dfe6ff"></i></span>
+  </div>
+</article>
+<article class="card theme-05" id="s05" style="--txt:#3b3a6b; --muted:#7d7bb0; --accent:#6fb8ff; --accent2:#c39dff;
+      --win-bg:rgba(255,255,255,.80); --win-bar:rgba(244,238,255,.55); --win-bd:rgba(255,255,255,.95);
+      --side-bg:rgba(240,240,255,.55); --sel-bg:rgba(195,157,255,.24); --sel-txt:#5b3fa8;
+      --input-bg:rgba(255,255,255,.85); --start-bg:rgba(255,255,255,.74); --start-bd:rgba(255,255,255,.98);
+      --task-bg:rgba(255,255,255,.70); --task-bd:rgba(255,255,255,.98); --tb-bg:rgba(255,255,255,.6);
+      --app-bg:linear-gradient(145deg,#ffffff,#efe6ff); --app-bd:rgba(255,255,255,.95);
+      --divider:rgba(160,140,220,.22); --r-win:1.9cqw; --r-start:2.1cqw; --r-task:999px; --r-item:1.2cqw; --r-app:1.4cqw; --r-tb:1.2cqw;
+      --shadow:0 1.6cqw 4.5cqw rgba(120,90,200,.28); --dim:linear-gradient(180deg,rgba(205,225,255,.12),rgba(235,205,255,.14));
+      --tab-on:rgba(255,255,255,.95); --tab-off:rgba(255,255,255,.4); --pill-bg:rgba(111,184,255,.16); --pill-on:linear-gradient(135deg,#7fc4ff,#c9a7ff); --pill-txt:#fff;
+      --row-hover:rgba(195,157,255,.12); --head-txt:#8f8cc0;">
+  
+<div class="screen">
+  <div class="bg"></div>
+  <div class="dim"></div>
+  <div class="fx"><i class="kspark" style="left:7%;top:18%;width:3.2cqw;height:3.2cqw;animation-delay:0.0s"></i><i class="kspark" style="left:24%;top:58%;width:2.4cqw;height:2.4cqw;animation-delay:0.35s"></i><i class="kspark" style="left:44%;top:6%;width:2.8cqw;height:2.8cqw;animation-delay:0.7s"></i><i class="kspark" style="left:60%;top:10%;width:2cqw;height:2cqw;animation-delay:1.0499999999999998s"></i><i class="kspark" style="left:81%;top:22%;width:3cqw;height:3cqw;animation-delay:1.4s"></i><i class="kspark" style="left:93%;top:52%;width:2.4cqw;height:2.4cqw;animation-delay:1.75s"></i><i class="kspark" style="left:70%;top:86%;width:2.6cqw;height:2.6cqw;animation-delay:2.0999999999999996s"></i><i class="kspark" style="left:12%;top:84%;width:2.2cqw;height:2.2cqw;animation-delay:2.4499999999999997s"></i><i class="kspark" style="left:52%;top:40%;width:1.8cqw;height:1.8cqw;animation-delay:2.8s"></i><div class="pastelblob pb1"></div><div class="pastelblob pb2"></div></div>
+  <div class="win">
+    <div class="wbar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="tabs"><span class="tab on"><svg class="ic"><use href="#i-folder"/></svg>Dateien</span><span class="tab">Bilder</span><span class="tab">Projekte</span><span class="tab add">+</span></div>
+      <div class="wctl"><span>–</span><span>▢</span><span>✕</span></div>
+    </div>
+    <div class="wbody">
+      <aside class="side">
+        <div class="sitem on"><svg class="ic"><use href="#i-star"/></svg>Start</div>
+        <div class="sitem"><svg class="ic"><use href="#i-folder"/></svg>Desktop</div>
+        <div class="sitem"><svg class="ic"><use href="#i-down"/></svg>Downloads</div>
+        <div class="sitem"><svg class="ic"><use href="#i-doc"/></svg>Dokumente</div>
+        <div class="sitem"><svg class="ic"><use href="#i-img"/></svg>Bilder</div>
+        <div class="sitem"><svg class="ic"><use href="#i-music"/></svg>Musik</div>
+        <div class="sitem"><svg class="ic"><use href="#i-cloud"/></svg>Cloud</div>
+        <div class="sitem"><svg class="ic"><use href="#i-pc"/></svg>Dieser PC</div>
+      </aside>
+      <section class="main">
+        <div class="crumbs"><span>Start</span><i>›</i><span>Dokumente</span><i>›</i><b>Design</b></div>
+        <div class="toolbar"><span class="pill on">+ Neu</span><span class="pill">Sortieren</span><span class="pill">Anzeigen</span><span class="grow"></span><span class="pill sq"><svg class="ic"><use href="#i-search"/></svg></span></div>
+        <div class="rows">
+          <div class="row head"><span>Name</span><span>Geändert</span><span>Typ</span><span>Größe</span></div>
+          <div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Charaktere</span><span class="muted">23.12.2026 14:08</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#43c6ac"><svg class="ic"><use href="#i-img"/></svg></span>wallpaper_blau.png</span><span class="muted">21.12.2026 22:14</span><span class="muted">PNG-Bild</span><span class="muted">4,2 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#6a7dff"><svg class="ic"><use href="#i-doc"/></svg></span>theme_konzept.docx</span><span class="muted">20.12.2026 18:40</span><span class="muted">Word-Dokument</span><span class="muted">38 KB</span></div><div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Musikplaylists</span><span class="muted">19.12.2026 09:12</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>lofi_night_mix.mp3</span><span class="muted">18.12.2026 23:55</span><span class="muted">MP3-Datei</span><span class="muted">7,8 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#f0a23c"><svg class="ic"><use href="#i-zip"/></svg></span>icons_pack.zip</span><span class="muted">17.12.2026 11:03</span><span class="muted">ZIP-Archiv</span><span class="muted">12,1 MB</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="start">
+    <div class="srch"><svg class="ic"><use href="#i-search"/></svg><span>Suchen</span></div>
+    <div class="lbl">Angeheftet</div>
+    <div class="pins"><div class="pin"><span class="app" style="--tile:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Dateien</div><div class="pin"><span class="app" style="--tile:#3b82f6"><svg class="ic"><use href="#i-browser"/></svg></span>Browser</div><div class="pin"><span class="app" style="--tile:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>Musik</div><div class="pin"><span class="app" style="--tile:#5865f2"><svg class="ic"><use href="#i-chat"/></svg></span>Chat</div><div class="pin"><span class="app" style="--tile:#1f2937"><svg class="ic"><use href="#i-term"/></svg></span>Terminal</div><div class="pin"><span class="app" style="--tile:#64748b"><svg class="ic"><use href="#i-gear"/></svg></span>Settings</div><div class="pin"><span class="app" style="--tile:#3fb6ff"><svg class="ic"><use href="#i-store"/></svg></span>Store</div><div class="pin"><span class="app" style="--tile:#ef6f7a"><svg class="ic"><use href="#i-cal"/></svg></span>Kalender</div></div>
+    <div class="sfoot"><span class="avatar"></span><span class="uname">abyss</span><span class="grow"></span><svg class="ic"><use href="#i-gear"/></svg><svg class="ic"><use href="#i-power"/></svg></div>
+  </div>
+  <div class="taskbar">
+    <span class="tb startbtn"><svg class="ic"><use href="#i-win"/></svg></span>
+    <span class="tb tbsearch"><svg class="ic"><use href="#i-search"/></svg></span>
+    <span class="tb active"><svg class="ic"><use href="#i-folder"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#3b82f6,#60c8ff)"><svg class="ic"><use href="#i-browser"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#5865f2,#8b9bff)"><svg class="ic"><use href="#i-chat"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#334155,#64748b)"><svg class="ic"><use href="#i-gear"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#1f2937,#475569)"><svg class="ic"><use href="#i-term"/></svg></span>
+    <span class="tray"><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-vol"/></svg><span class="clock">14:32<small>23.12.2026</small></span></span>
+  </div>
+</div>
+  <div class="meta">
+    <span class="num">05</span>
+    <div><h2>Kawaii Pastel</h2><p class="tag">Süß · rund · Babyblau/Lavendel</p><p>Babyblau, Lavendel und Weiß mit Pillen-Buttons, glänzenden runden App-Kacheln und kleinen Funkel-Sternchen. Sehr weich, sehr rund, sehr niedlich.</p></div>
+    <span class="chips" title="Farbpalette"><i style="background:#7fc4ff"></i><i style="background:#c9a7ff"></i><i style="background:#ffffff"></i><i style="background:#ffe1f0"></i></span>
+  </div>
+</article>
+<article class="card theme-06" id="s06" style="--txt:#d5ecff; --muted:#7fa3c8; --accent:#22a7ff; --accent2:#7cf3ff;
+      --win-bg:rgba(9,17,29,.86); --win-bar:rgba(14,27,46,.72); --win-bd:rgba(34,167,255,.45);
+      --side-bg:rgba(8,15,26,.62); --sel-bg:rgba(34,167,255,.18); --sel-txt:#9fe4ff;
+      --input-bg:rgba(11,22,38,.85); --start-bg:rgba(9,17,30,.88); --start-bd:rgba(34,167,255,.4);
+      --task-bg:rgba(9,17,30,.84); --task-bd:rgba(34,167,255,.38); --tb-bg:rgba(20,40,64,.6);
+      --app-bg:linear-gradient(145deg,#14304f,#0a1a2e); --app-bd:rgba(34,167,255,.45);
+      --divider:rgba(34,167,255,.2); --r-win:.3cqw; --r-start:.35cqw; --r-task:.5cqw; --r-item:.25cqw; --r-app:.35cqw; --r-tb:.3cqw;
+      --shadow:0 1.6cqw 5cqw rgba(0,5,14,.65), 0 0 2cqw rgba(34,167,255,.2); --dim:linear-gradient(180deg,rgba(6,16,30,.3),rgba(6,16,30,.5));
+      --tab-on:rgba(22,48,82,.9); --tab-off:rgba(14,30,52,.4); --pill-bg:rgba(34,167,255,.12); --pill-on:linear-gradient(135deg,#118fec,#22c8ff); --pill-txt:#03101e;
+      --row-hover:rgba(34,167,255,.1); --head-txt:#6f95bd; --font-alt:'Consolas','Cascadia Mono',monospace;">
+  
+<div class="screen">
+  <div class="bg"></div>
+  <div class="dim"></div>
+  <div class="fx"><div class="hudgrid"></div><div class="hudline h1"></div><div class="hudline h2"></div><div class="hudcorner c1"></div><div class="hudcorner c2"></div><div class="hudcorner c3"></div><div class="hudcorner c4"></div><svg class="hex" viewBox="0 0 100 100"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="none"/><polygon points="50,20 76,35 76,65 50,80 24,65 24,35" fill="none"/></svg></div>
+  <div class="win">
+    <div class="wbar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="tabs"><span class="tab on"><svg class="ic"><use href="#i-folder"/></svg>Dateien</span><span class="tab">Bilder</span><span class="tab">Projekte</span><span class="tab add">+</span></div>
+      <div class="wctl"><span>–</span><span>▢</span><span>✕</span></div>
+    </div>
+    <div class="wbody">
+      <aside class="side">
+        <div class="sitem on"><svg class="ic"><use href="#i-star"/></svg>Start</div>
+        <div class="sitem"><svg class="ic"><use href="#i-folder"/></svg>Desktop</div>
+        <div class="sitem"><svg class="ic"><use href="#i-down"/></svg>Downloads</div>
+        <div class="sitem"><svg class="ic"><use href="#i-doc"/></svg>Dokumente</div>
+        <div class="sitem"><svg class="ic"><use href="#i-img"/></svg>Bilder</div>
+        <div class="sitem"><svg class="ic"><use href="#i-music"/></svg>Musik</div>
+        <div class="sitem"><svg class="ic"><use href="#i-cloud"/></svg>Cloud</div>
+        <div class="sitem"><svg class="ic"><use href="#i-pc"/></svg>Dieser PC</div>
+      </aside>
+      <section class="main">
+        <div class="crumbs"><span>Start</span><i>›</i><span>Dokumente</span><i>›</i><b>Design</b></div>
+        <div class="toolbar"><span class="pill on">+ Neu</span><span class="pill">Sortieren</span><span class="pill">Anzeigen</span><span class="grow"></span><span class="pill sq"><svg class="ic"><use href="#i-search"/></svg></span></div>
+        <div class="rows">
+          <div class="row head"><span>Name</span><span>Geändert</span><span>Typ</span><span>Größe</span></div>
+          <div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Charaktere</span><span class="muted">23.12.2026 14:08</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#43c6ac"><svg class="ic"><use href="#i-img"/></svg></span>wallpaper_blau.png</span><span class="muted">21.12.2026 22:14</span><span class="muted">PNG-Bild</span><span class="muted">4,2 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#6a7dff"><svg class="ic"><use href="#i-doc"/></svg></span>theme_konzept.docx</span><span class="muted">20.12.2026 18:40</span><span class="muted">Word-Dokument</span><span class="muted">38 KB</span></div><div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Musikplaylists</span><span class="muted">19.12.2026 09:12</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>lofi_night_mix.mp3</span><span class="muted">18.12.2026 23:55</span><span class="muted">MP3-Datei</span><span class="muted">7,8 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#f0a23c"><svg class="ic"><use href="#i-zip"/></svg></span>icons_pack.zip</span><span class="muted">17.12.2026 11:03</span><span class="muted">ZIP-Archiv</span><span class="muted">12,1 MB</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="start">
+    <div class="srch"><svg class="ic"><use href="#i-search"/></svg><span>Suchen</span></div>
+    <div class="lbl">Angeheftet</div>
+    <div class="pins"><div class="pin"><span class="app" style="--tile:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Dateien</div><div class="pin"><span class="app" style="--tile:#3b82f6"><svg class="ic"><use href="#i-browser"/></svg></span>Browser</div><div class="pin"><span class="app" style="--tile:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>Musik</div><div class="pin"><span class="app" style="--tile:#5865f2"><svg class="ic"><use href="#i-chat"/></svg></span>Chat</div><div class="pin"><span class="app" style="--tile:#1f2937"><svg class="ic"><use href="#i-term"/></svg></span>Terminal</div><div class="pin"><span class="app" style="--tile:#64748b"><svg class="ic"><use href="#i-gear"/></svg></span>Settings</div><div class="pin"><span class="app" style="--tile:#3fb6ff"><svg class="ic"><use href="#i-store"/></svg></span>Store</div><div class="pin"><span class="app" style="--tile:#ef6f7a"><svg class="ic"><use href="#i-cal"/></svg></span>Kalender</div></div>
+    <div class="sfoot"><span class="avatar"></span><span class="uname">abyss</span><span class="grow"></span><svg class="ic"><use href="#i-gear"/></svg><svg class="ic"><use href="#i-power"/></svg></div>
+  </div>
+  <div class="taskbar">
+    <span class="tb startbtn"><svg class="ic"><use href="#i-win"/></svg></span>
+    <span class="tb tbsearch"><svg class="ic"><use href="#i-search"/></svg></span>
+    <span class="tb active"><svg class="ic"><use href="#i-folder"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#3b82f6,#60c8ff)"><svg class="ic"><use href="#i-browser"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#5865f2,#8b9bff)"><svg class="ic"><use href="#i-chat"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#334155,#64748b)"><svg class="ic"><use href="#i-gear"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#1f2937,#475569)"><svg class="ic"><use href="#i-term"/></svg></span>
+    <span class="tray"><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-vol"/></svg><span class="clock">14:32<small>23.12.2026</small></span></span>
+  </div>
+</div>
+  <div class="meta">
+    <span class="num">06</span>
+    <div><h2>Neon Tokyo Techwear</h2><p class="tag">Sci-Fi · HUD · präzise</p><p>Dunkles Schieferblau mit elektrischen Azur-HUD-Linien, Ecken-Markierungen, Hexagon- und Schaltkreis-Motiven. Technisches, futuristisches Anime-Design mit klaren Kanten.</p></div>
+    <span class="chips" title="Farbpalette"><i style="background:#22a7ff"></i><i style="background:#0d1826"></i><i style="background:#7cf3ff"></i><i style="background:#cfe9ff"></i></span>
+  </div>
+</article>
+<article class="card theme-07" id="s07" style="--txt:#1f4166; --muted:#5f84ab; --accent:#3d95e6; --accent2:#8fcaFF;
+      --win-bg:rgba(255,255,255,.72); --win-bar:rgba(232,246,255,.5); --win-bd:rgba(255,255,255,.9);
+      --side-bg:rgba(228,244,255,.55); --sel-bg:rgba(61,149,230,.16); --sel-txt:#134a86;
+      --input-bg:rgba(255,255,255,.8); --start-bg:rgba(255,255,255,.66); --start-bd:rgba(255,255,255,.95);
+      --task-bg:rgba(255,255,255,.64); --task-bd:rgba(255,255,255,.95); --tb-bg:rgba(255,255,255,.55);
+      --app-bg:linear-gradient(145deg,#ffffff,#dff0ff); --app-bd:rgba(255,255,255,.9);
+      --divider:rgba(100,150,200,.22); --r-win:1.2cqw; --r-start:1.4cqw; --r-task:999px; --r-item:.85cqw; --r-app:1cqw; --r-tb:1cqw;
+      --shadow:0 1.5cqw 4.2cqw rgba(40,90,150,.25); --dim:linear-gradient(180deg,rgba(200,230,255,.1),rgba(235,248,255,.16));
+      --tab-on:rgba(255,255,255,.92); --tab-off:rgba(255,255,255,.35); --pill-bg:rgba(61,149,230,.14); --pill-on:linear-gradient(135deg,#4b9fe8,#9fd4ff); --pill-txt:#fff;
+      --row-hover:rgba(61,149,230,.1); --head-txt:#7396ba; --font-title:Georgia,'Times New Roman',serif;">
+  
+<div class="screen">
+  <div class="bg"></div>
+  <div class="dim"></div>
+  <div class="fx"><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div><i class="leaf l1"></i><i class="leaf l2"></i></div>
+  <div class="win">
+    <div class="wbar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="tabs"><span class="tab on"><svg class="ic"><use href="#i-folder"/></svg>Dateien</span><span class="tab">Bilder</span><span class="tab">Projekte</span><span class="tab add">+</span></div>
+      <div class="wctl"><span>–</span><span>▢</span><span>✕</span></div>
+    </div>
+    <div class="wbody">
+      <aside class="side">
+        <div class="sitem on"><svg class="ic"><use href="#i-star"/></svg>Start</div>
+        <div class="sitem"><svg class="ic"><use href="#i-folder"/></svg>Desktop</div>
+        <div class="sitem"><svg class="ic"><use href="#i-down"/></svg>Downloads</div>
+        <div class="sitem"><svg class="ic"><use href="#i-doc"/></svg>Dokumente</div>
+        <div class="sitem"><svg class="ic"><use href="#i-img"/></svg>Bilder</div>
+        <div class="sitem"><svg class="ic"><use href="#i-music"/></svg>Musik</div>
+        <div class="sitem"><svg class="ic"><use href="#i-cloud"/></svg>Cloud</div>
+        <div class="sitem"><svg class="ic"><use href="#i-pc"/></svg>Dieser PC</div>
+      </aside>
+      <section class="main">
+        <div class="crumbs"><span>Start</span><i>›</i><span>Dokumente</span><i>›</i><b>Design</b></div>
+        <div class="toolbar"><span class="pill on">+ Neu</span><span class="pill">Sortieren</span><span class="pill">Anzeigen</span><span class="grow"></span><span class="pill sq"><svg class="ic"><use href="#i-search"/></svg></span></div>
+        <div class="rows">
+          <div class="row head"><span>Name</span><span>Geändert</span><span>Typ</span><span>Größe</span></div>
+          <div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Charaktere</span><span class="muted">23.12.2026 14:08</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#43c6ac"><svg class="ic"><use href="#i-img"/></svg></span>wallpaper_blau.png</span><span class="muted">21.12.2026 22:14</span><span class="muted">PNG-Bild</span><span class="muted">4,2 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#6a7dff"><svg class="ic"><use href="#i-doc"/></svg></span>theme_konzept.docx</span><span class="muted">20.12.2026 18:40</span><span class="muted">Word-Dokument</span><span class="muted">38 KB</span></div><div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Musikplaylists</span><span class="muted">19.12.2026 09:12</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>lofi_night_mix.mp3</span><span class="muted">18.12.2026 23:55</span><span class="muted">MP3-Datei</span><span class="muted">7,8 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#f0a23c"><svg class="ic"><use href="#i-zip"/></svg></span>icons_pack.zip</span><span class="muted">17.12.2026 11:03</span><span class="muted">ZIP-Archiv</span><span class="muted">12,1 MB</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="start">
+    <div class="srch"><svg class="ic"><use href="#i-search"/></svg><span>Suchen</span></div>
+    <div class="lbl">Angeheftet</div>
+    <div class="pins"><div class="pin"><span class="app" style="--tile:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Dateien</div><div class="pin"><span class="app" style="--tile:#3b82f6"><svg class="ic"><use href="#i-browser"/></svg></span>Browser</div><div class="pin"><span class="app" style="--tile:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>Musik</div><div class="pin"><span class="app" style="--tile:#5865f2"><svg class="ic"><use href="#i-chat"/></svg></span>Chat</div><div class="pin"><span class="app" style="--tile:#1f2937"><svg class="ic"><use href="#i-term"/></svg></span>Terminal</div><div class="pin"><span class="app" style="--tile:#64748b"><svg class="ic"><use href="#i-gear"/></svg></span>Settings</div><div class="pin"><span class="app" style="--tile:#3fb6ff"><svg class="ic"><use href="#i-store"/></svg></span>Store</div><div class="pin"><span class="app" style="--tile:#ef6f7a"><svg class="ic"><use href="#i-cal"/></svg></span>Kalender</div></div>
+    <div class="sfoot"><span class="avatar"></span><span class="uname">abyss</span><span class="grow"></span><svg class="ic"><use href="#i-gear"/></svg><svg class="ic"><use href="#i-power"/></svg></div>
+  </div>
+  <div class="taskbar">
+    <span class="tb startbtn"><svg class="ic"><use href="#i-win"/></svg></span>
+    <span class="tb tbsearch"><svg class="ic"><use href="#i-search"/></svg></span>
+    <span class="tb active"><svg class="ic"><use href="#i-folder"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#3b82f6,#60c8ff)"><svg class="ic"><use href="#i-browser"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#5865f2,#8b9bff)"><svg class="ic"><use href="#i-chat"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#334155,#64748b)"><svg class="ic"><use href="#i-gear"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#1f2937,#475569)"><svg class="ic"><use href="#i-term"/></svg></span>
+    <span class="tray"><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-vol"/></svg><span class="clock">14:32<small>23.12.2026</small></span></span>
+  </div>
+</div>
+  <div class="meta">
+    <span class="num">07</span>
+    <div><h2>Ghibli Sky</h2><p class="tag">Aquarell · luftig · Filmfeeling</p><p>Himmelblau und Weiß, weiche Aquarell-Wolken, sanfte Glastransparenz und dezente Blatt-Ornamente. Fühlt sich an wie ein handgemalter Anime-Film am Sommermorgen.</p></div>
+    <span class="chips" title="Farbpalette"><i style="background:#4b9fe8"></i><i style="background:#a8d8ff"></i><i style="background:#ffffff"></i><i style="background:#d9f0ff"></i></span>
+  </div>
+</article>
+<article class="card theme-08" id="s08" style="--txt:#ece8ff; --muted:#a9a3e6; --accent:#ff5bd0; --accent2:#35e0ff;
+      --win-bg:rgba(18,20,74,.80); --win-bar:rgba(32,28,104,.65); --win-bd:rgba(255,91,208,.42);
+      --side-bg:rgba(14,15,60,.6); --sel-bg:rgba(255,91,208,.18); --sel-txt:#ffc2ef;
+      --input-bg:rgba(16,18,68,.85); --start-bg:rgba(16,18,70,.82); --start-bd:rgba(255,91,208,.4);
+      --task-bg:rgba(16,18,66,.8); --task-bd:rgba(53,224,255,.4); --tb-bg:rgba(40,36,120,.6);
+      --app-bg:linear-gradient(145deg,#3a2aa8,#1b1f78); --app-bd:rgba(255,91,208,.42);
+      --divider:rgba(160,140,255,.2); --r-win:.8cqw; --r-start:.9cqw; --r-task:999px; --r-item:.55cqw; --r-app:.8cqw; --r-tb:.75cqw;
+      --shadow:0 1.6cqw 5cqw rgba(4,4,26,.65), 0 0 2.4cqw rgba(255,91,208,.22); --dim:linear-gradient(180deg,rgba(20,10,70,.18),rgba(40,8,80,.4));
+      --tab-on:rgba(52,40,140,.85); --tab-off:rgba(36,30,104,.4); --pill-bg:rgba(53,224,255,.12); --pill-on:linear-gradient(135deg,#ff5bd0,#a35bff); --pill-txt:#fff;
+      --row-hover:rgba(255,91,208,.1); --head-txt:#a49de0;">
+  
+<div class="screen">
+  <div class="bg"></div>
+  <div class="dim"></div>
+  <div class="fx"><div class="neonglow ng1"></div><div class="neonglow ng2"></div><div class="retrogrid"></div><div class="neonbar nb1"></div><div class="neonbar nb2"></div></div>
+  <div class="win">
+    <div class="wbar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="tabs"><span class="tab on"><svg class="ic"><use href="#i-folder"/></svg>Dateien</span><span class="tab">Bilder</span><span class="tab">Projekte</span><span class="tab add">+</span></div>
+      <div class="wctl"><span>–</span><span>▢</span><span>✕</span></div>
+    </div>
+    <div class="wbody">
+      <aside class="side">
+        <div class="sitem on"><svg class="ic"><use href="#i-star"/></svg>Start</div>
+        <div class="sitem"><svg class="ic"><use href="#i-folder"/></svg>Desktop</div>
+        <div class="sitem"><svg class="ic"><use href="#i-down"/></svg>Downloads</div>
+        <div class="sitem"><svg class="ic"><use href="#i-doc"/></svg>Dokumente</div>
+        <div class="sitem"><svg class="ic"><use href="#i-img"/></svg>Bilder</div>
+        <div class="sitem"><svg class="ic"><use href="#i-music"/></svg>Musik</div>
+        <div class="sitem"><svg class="ic"><use href="#i-cloud"/></svg>Cloud</div>
+        <div class="sitem"><svg class="ic"><use href="#i-pc"/></svg>Dieser PC</div>
+      </aside>
+      <section class="main">
+        <div class="crumbs"><span>Start</span><i>›</i><span>Dokumente</span><i>›</i><b>Design</b></div>
+        <div class="toolbar"><span class="pill on">+ Neu</span><span class="pill">Sortieren</span><span class="pill">Anzeigen</span><span class="grow"></span><span class="pill sq"><svg class="ic"><use href="#i-search"/></svg></span></div>
+        <div class="rows">
+          <div class="row head"><span>Name</span><span>Geändert</span><span>Typ</span><span>Größe</span></div>
+          <div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Charaktere</span><span class="muted">23.12.2026 14:08</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#43c6ac"><svg class="ic"><use href="#i-img"/></svg></span>wallpaper_blau.png</span><span class="muted">21.12.2026 22:14</span><span class="muted">PNG-Bild</span><span class="muted">4,2 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#6a7dff"><svg class="ic"><use href="#i-doc"/></svg></span>theme_konzept.docx</span><span class="muted">20.12.2026 18:40</span><span class="muted">Word-Dokument</span><span class="muted">38 KB</span></div><div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Musikplaylists</span><span class="muted">19.12.2026 09:12</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>lofi_night_mix.mp3</span><span class="muted">18.12.2026 23:55</span><span class="muted">MP3-Datei</span><span class="muted">7,8 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#f0a23c"><svg class="ic"><use href="#i-zip"/></svg></span>icons_pack.zip</span><span class="muted">17.12.2026 11:03</span><span class="muted">ZIP-Archiv</span><span class="muted">12,1 MB</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="start">
+    <div class="srch"><svg class="ic"><use href="#i-search"/></svg><span>Suchen</span></div>
+    <div class="lbl">Angeheftet</div>
+    <div class="pins"><div class="pin"><span class="app" style="--tile:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Dateien</div><div class="pin"><span class="app" style="--tile:#3b82f6"><svg class="ic"><use href="#i-browser"/></svg></span>Browser</div><div class="pin"><span class="app" style="--tile:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>Musik</div><div class="pin"><span class="app" style="--tile:#5865f2"><svg class="ic"><use href="#i-chat"/></svg></span>Chat</div><div class="pin"><span class="app" style="--tile:#1f2937"><svg class="ic"><use href="#i-term"/></svg></span>Terminal</div><div class="pin"><span class="app" style="--tile:#64748b"><svg class="ic"><use href="#i-gear"/></svg></span>Settings</div><div class="pin"><span class="app" style="--tile:#3fb6ff"><svg class="ic"><use href="#i-store"/></svg></span>Store</div><div class="pin"><span class="app" style="--tile:#ef6f7a"><svg class="ic"><use href="#i-cal"/></svg></span>Kalender</div></div>
+    <div class="sfoot"><span class="avatar"></span><span class="uname">abyss</span><span class="grow"></span><svg class="ic"><use href="#i-gear"/></svg><svg class="ic"><use href="#i-power"/></svg></div>
+  </div>
+  <div class="taskbar">
+    <span class="tb startbtn"><svg class="ic"><use href="#i-win"/></svg></span>
+    <span class="tb tbsearch"><svg class="ic"><use href="#i-search"/></svg></span>
+    <span class="tb active"><svg class="ic"><use href="#i-folder"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#3b82f6,#60c8ff)"><svg class="ic"><use href="#i-browser"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#5865f2,#8b9bff)"><svg class="ic"><use href="#i-chat"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#334155,#64748b)"><svg class="ic"><use href="#i-gear"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#1f2937,#475569)"><svg class="ic"><use href="#i-term"/></svg></span>
+    <span class="tray"><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-vol"/></svg><span class="clock">14:32<small>23.12.2026</small></span></span>
+  </div>
+</div>
+  <div class="meta">
+    <span class="num">08</span>
+    <div><h2>Vaporwave Sapphire</h2><p class="tag">Neon · 80er · Nacht</p><p>Saphirblau mit Violett- und Pink-Neon-Glow, glänzenden Reflexionen und angedeutetem Retro-Grid. Stylische 80er-Anime-Neon-Nacht mit klarer Struktur.</p></div>
+    <span class="chips" title="Farbpalette"><i style="background:#ff5bd0"></i><i style="background:#35e0ff"></i><i style="background:#1a2a7a"></i><i style="background:#e9e6ff"></i></span>
+  </div>
+</article>
+<article class="card theme-09" id="s09" style="--txt:#14324c; --muted:#5f84a3; --accent:#3f9be6; --accent2:#a9dcff;
+      --win-bg:rgba(240,249,255,.62); --win-bar:rgba(255,255,255,.4); --win-bd:rgba(255,255,255,.95);
+      --side-bg:rgba(228,244,255,.45); --sel-bg:rgba(63,155,230,.16); --sel-txt:#0e4d8a;
+      --input-bg:rgba(255,255,255,.78); --start-bg:rgba(243,251,255,.6); --start-bd:rgba(255,255,255,.98);
+      --task-bg:rgba(243,251,255,.58); --task-bd:rgba(255,255,255,.98); --tb-bg:rgba(255,255,255,.55);
+      --app-bg:linear-gradient(145deg,#ffffff,#e1f2ff); --app-bd:rgba(255,255,255,.95);
+      --divider:rgba(110,160,205,.22); --r-win:1.1cqw; --r-start:1.3cqw; --r-task:999px; --r-item:.75cqw; --r-app:.9cqw; --r-tb:.9cqw;
+      --shadow:0 1.6cqw 4.5cqw rgba(60,115,170,.26); --dim:linear-gradient(180deg,rgba(220,242,255,.12),rgba(245,252,255,.2));
+      --tab-on:rgba(255,255,255,.95); --tab-off:rgba(255,255,255,.4); --pill-bg:rgba(63,155,230,.13); --pill-on:linear-gradient(135deg,#5cb6f2,#bfe6ff); --pill-txt:#0c3a63;
+      --row-hover:rgba(63,155,230,.1); --head-txt:#6f93b1;">
+  
+<div class="screen">
+  <div class="bg"></div>
+  <div class="dim"></div>
+  <div class="fx"><div class="facet f1"></div><div class="facet f2"></div><div class="facet f3"></div><i class="flake" style="left:8%;top:14%;--s:5">✳</i><i class="flake" style="left:26%;top:60%;--s:4">✳</i><i class="flake" style="left:48%;top:8%;--s:4.5">✳</i><i class="flake" style="left:62%;top:30%;--s:3.5">✳</i><i class="flake" style="left:84%;top:14%;--s:5">✳</i><i class="flake" style="left:93%;top:64%;--s:4">✳</i><i class="flake" style="left:70%;top:80%;--s:4">✳</i><i class="flake" style="left:14%;top:84%;--s:3.5">✳</i></div>
+  <div class="win">
+    <div class="wbar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="tabs"><span class="tab on"><svg class="ic"><use href="#i-folder"/></svg>Dateien</span><span class="tab">Bilder</span><span class="tab">Projekte</span><span class="tab add">+</span></div>
+      <div class="wctl"><span>–</span><span>▢</span><span>✕</span></div>
+    </div>
+    <div class="wbody">
+      <aside class="side">
+        <div class="sitem on"><svg class="ic"><use href="#i-star"/></svg>Start</div>
+        <div class="sitem"><svg class="ic"><use href="#i-folder"/></svg>Desktop</div>
+        <div class="sitem"><svg class="ic"><use href="#i-down"/></svg>Downloads</div>
+        <div class="sitem"><svg class="ic"><use href="#i-doc"/></svg>Dokumente</div>
+        <div class="sitem"><svg class="ic"><use href="#i-img"/></svg>Bilder</div>
+        <div class="sitem"><svg class="ic"><use href="#i-music"/></svg>Musik</div>
+        <div class="sitem"><svg class="ic"><use href="#i-cloud"/></svg>Cloud</div>
+        <div class="sitem"><svg class="ic"><use href="#i-pc"/></svg>Dieser PC</div>
+      </aside>
+      <section class="main">
+        <div class="crumbs"><span>Start</span><i>›</i><span>Dokumente</span><i>›</i><b>Design</b></div>
+        <div class="toolbar"><span class="pill on">+ Neu</span><span class="pill">Sortieren</span><span class="pill">Anzeigen</span><span class="grow"></span><span class="pill sq"><svg class="ic"><use href="#i-search"/></svg></span></div>
+        <div class="rows">
+          <div class="row head"><span>Name</span><span>Geändert</span><span>Typ</span><span>Größe</span></div>
+          <div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Charaktere</span><span class="muted">23.12.2026 14:08</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#43c6ac"><svg class="ic"><use href="#i-img"/></svg></span>wallpaper_blau.png</span><span class="muted">21.12.2026 22:14</span><span class="muted">PNG-Bild</span><span class="muted">4,2 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#6a7dff"><svg class="ic"><use href="#i-doc"/></svg></span>theme_konzept.docx</span><span class="muted">20.12.2026 18:40</span><span class="muted">Word-Dokument</span><span class="muted">38 KB</span></div><div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Musikplaylists</span><span class="muted">19.12.2026 09:12</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>lofi_night_mix.mp3</span><span class="muted">18.12.2026 23:55</span><span class="muted">MP3-Datei</span><span class="muted">7,8 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#f0a23c"><svg class="ic"><use href="#i-zip"/></svg></span>icons_pack.zip</span><span class="muted">17.12.2026 11:03</span><span class="muted">ZIP-Archiv</span><span class="muted">12,1 MB</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="start">
+    <div class="srch"><svg class="ic"><use href="#i-search"/></svg><span>Suchen</span></div>
+    <div class="lbl">Angeheftet</div>
+    <div class="pins"><div class="pin"><span class="app" style="--tile:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Dateien</div><div class="pin"><span class="app" style="--tile:#3b82f6"><svg class="ic"><use href="#i-browser"/></svg></span>Browser</div><div class="pin"><span class="app" style="--tile:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>Musik</div><div class="pin"><span class="app" style="--tile:#5865f2"><svg class="ic"><use href="#i-chat"/></svg></span>Chat</div><div class="pin"><span class="app" style="--tile:#1f2937"><svg class="ic"><use href="#i-term"/></svg></span>Terminal</div><div class="pin"><span class="app" style="--tile:#64748b"><svg class="ic"><use href="#i-gear"/></svg></span>Settings</div><div class="pin"><span class="app" style="--tile:#3fb6ff"><svg class="ic"><use href="#i-store"/></svg></span>Store</div><div class="pin"><span class="app" style="--tile:#ef6f7a"><svg class="ic"><use href="#i-cal"/></svg></span>Kalender</div></div>
+    <div class="sfoot"><span class="avatar"></span><span class="uname">abyss</span><span class="grow"></span><svg class="ic"><use href="#i-gear"/></svg><svg class="ic"><use href="#i-power"/></svg></div>
+  </div>
+  <div class="taskbar">
+    <span class="tb startbtn"><svg class="ic"><use href="#i-win"/></svg></span>
+    <span class="tb tbsearch"><svg class="ic"><use href="#i-search"/></svg></span>
+    <span class="tb active"><svg class="ic"><use href="#i-folder"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#3b82f6,#60c8ff)"><svg class="ic"><use href="#i-browser"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#5865f2,#8b9bff)"><svg class="ic"><use href="#i-chat"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#334155,#64748b)"><svg class="ic"><use href="#i-gear"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#1f2937,#475569)"><svg class="ic"><use href="#i-term"/></svg></span>
+    <span class="tray"><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-vol"/></svg><span class="clock">14:32<small>23.12.2026</small></span></span>
+  </div>
+</div>
+  <div class="meta">
+    <span class="num">09</span>
+    <div><h2>Frosted Crystal</h2><p class="tag">Eis · Acryl · minimal</p><p>Eisweiß und Gletscherblau mit starkem Frosted-Acrylic, Eiskristall-Highlights und feinen Schneeflocken. Kühl, klar und sehr minimalistisch.</p></div>
+    <span class="chips" title="Farbpalette"><i style="background:#7cc8ff"></i><i style="background:#eaf6ff"></i><i style="background:#ffffff"></i><i style="background:#3f8fd0"></i></span>
+  </div>
+</article>
+<article class="card theme-10" id="s10" style="--txt:#e9ebf6; --muted:#9aa3c2; --accent:#c9a24b; --accent2:#7fa0ff;
+      --win-bg:rgba(10,17,36,.9); --win-bar:rgba(16,26,52,.75); --win-bd:rgba(201,162,75,.38);
+      --side-bg:rgba(8,14,30,.65); --sel-bg:rgba(201,162,75,.15); --sel-txt:#f0d9a4;
+      --input-bg:rgba(10,18,38,.88); --start-bg:rgba(10,17,36,.9); --start-bd:rgba(201,162,75,.34);
+      --task-bg:rgba(10,17,36,.88); --task-bd:rgba(201,162,75,.32); --tb-bg:rgba(26,38,70,.6);
+      --app-bg:linear-gradient(145deg,#1c2c56,#0e1832); --app-bd:rgba(201,162,75,.34);
+      --divider:rgba(201,162,75,.2); --r-win:.45cqw; --r-start:.5cqw; --r-task:.7cqw; --r-item:.3cqw; --r-app:.45cqw; --r-tb:.4cqw;
+      --shadow:0 1.8cqw 5cqw rgba(0,2,10,.7); --dim:linear-gradient(180deg,rgba(4,9,22,.28),rgba(4,9,22,.5));
+      --tab-on:rgba(28,44,86,.85); --tab-off:rgba(18,30,60,.4); --pill-bg:rgba(201,162,75,.12); --pill-on:linear-gradient(135deg,#b88a35,#e2c27a); --pill-txt:#1a1206;
+      --row-hover:rgba(201,162,75,.08); --head-txt:#8d97b8; --font-title:Georgia,'Times New Roman',serif;">
+  
+<div class="screen">
+  <div class="bg"></div>
+  <div class="dim"></div>
+  <div class="fx"><div class="enso"></div><div class="brush br1"></div><div class="brush br2"></div><div class="inkdot"></div><div class="goldline"></div></div>
+  <div class="win">
+    <div class="wbar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="tabs"><span class="tab on"><svg class="ic"><use href="#i-folder"/></svg>Dateien</span><span class="tab">Bilder</span><span class="tab">Projekte</span><span class="tab add">+</span></div>
+      <div class="wctl"><span>–</span><span>▢</span><span>✕</span></div>
+    </div>
+    <div class="wbody">
+      <aside class="side">
+        <div class="sitem on"><svg class="ic"><use href="#i-star"/></svg>Start</div>
+        <div class="sitem"><svg class="ic"><use href="#i-folder"/></svg>Desktop</div>
+        <div class="sitem"><svg class="ic"><use href="#i-down"/></svg>Downloads</div>
+        <div class="sitem"><svg class="ic"><use href="#i-doc"/></svg>Dokumente</div>
+        <div class="sitem"><svg class="ic"><use href="#i-img"/></svg>Bilder</div>
+        <div class="sitem"><svg class="ic"><use href="#i-music"/></svg>Musik</div>
+        <div class="sitem"><svg class="ic"><use href="#i-cloud"/></svg>Cloud</div>
+        <div class="sitem"><svg class="ic"><use href="#i-pc"/></svg>Dieser PC</div>
+      </aside>
+      <section class="main">
+        <div class="crumbs"><span>Start</span><i>›</i><span>Dokumente</span><i>›</i><b>Design</b></div>
+        <div class="toolbar"><span class="pill on">+ Neu</span><span class="pill">Sortieren</span><span class="pill">Anzeigen</span><span class="grow"></span><span class="pill sq"><svg class="ic"><use href="#i-search"/></svg></span></div>
+        <div class="rows">
+          <div class="row head"><span>Name</span><span>Geändert</span><span>Typ</span><span>Größe</span></div>
+          <div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Charaktere</span><span class="muted">23.12.2026 14:08</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#43c6ac"><svg class="ic"><use href="#i-img"/></svg></span>wallpaper_blau.png</span><span class="muted">21.12.2026 22:14</span><span class="muted">PNG-Bild</span><span class="muted">4,2 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#6a7dff"><svg class="ic"><use href="#i-doc"/></svg></span>theme_konzept.docx</span><span class="muted">20.12.2026 18:40</span><span class="muted">Word-Dokument</span><span class="muted">38 KB</span></div><div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Musikplaylists</span><span class="muted">19.12.2026 09:12</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>lofi_night_mix.mp3</span><span class="muted">18.12.2026 23:55</span><span class="muted">MP3-Datei</span><span class="muted">7,8 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#f0a23c"><svg class="ic"><use href="#i-zip"/></svg></span>icons_pack.zip</span><span class="muted">17.12.2026 11:03</span><span class="muted">ZIP-Archiv</span><span class="muted">12,1 MB</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="start">
+    <div class="srch"><svg class="ic"><use href="#i-search"/></svg><span>Suchen</span></div>
+    <div class="lbl">Angeheftet</div>
+    <div class="pins"><div class="pin"><span class="app" style="--tile:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Dateien</div><div class="pin"><span class="app" style="--tile:#3b82f6"><svg class="ic"><use href="#i-browser"/></svg></span>Browser</div><div class="pin"><span class="app" style="--tile:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>Musik</div><div class="pin"><span class="app" style="--tile:#5865f2"><svg class="ic"><use href="#i-chat"/></svg></span>Chat</div><div class="pin"><span class="app" style="--tile:#1f2937"><svg class="ic"><use href="#i-term"/></svg></span>Terminal</div><div class="pin"><span class="app" style="--tile:#64748b"><svg class="ic"><use href="#i-gear"/></svg></span>Settings</div><div class="pin"><span class="app" style="--tile:#3fb6ff"><svg class="ic"><use href="#i-store"/></svg></span>Store</div><div class="pin"><span class="app" style="--tile:#ef6f7a"><svg class="ic"><use href="#i-cal"/></svg></span>Kalender</div></div>
+    <div class="sfoot"><span class="avatar"></span><span class="uname">abyss</span><span class="grow"></span><svg class="ic"><use href="#i-gear"/></svg><svg class="ic"><use href="#i-power"/></svg></div>
+  </div>
+  <div class="taskbar">
+    <span class="tb startbtn"><svg class="ic"><use href="#i-win"/></svg></span>
+    <span class="tb tbsearch"><svg class="ic"><use href="#i-search"/></svg></span>
+    <span class="tb active"><svg class="ic"><use href="#i-folder"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#3b82f6,#60c8ff)"><svg class="ic"><use href="#i-browser"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#5865f2,#8b9bff)"><svg class="ic"><use href="#i-chat"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#334155,#64748b)"><svg class="ic"><use href="#i-gear"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#1f2937,#475569)"><svg class="ic"><use href="#i-term"/></svg></span>
+    <span class="tray"><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-vol"/></svg><span class="clock">14:32<small>23.12.2026</small></span></span>
+  </div>
+</div>
+  <div class="meta">
+    <span class="num">10</span>
+    <div><h2>Sumi-e Midnight</h2><p class="tag">Tusche · Gold · Minimalismus</p><p>Tiefes Tusche-Navy mit feiner Washi-Papier-Textur, Indigo-Pinselstrichen, Enso-Kreis und dünnen Goldlinien. Ruhiger japanischer Minimalismus mit Anime-Ästhetik.</p></div>
+    <span class="chips" title="Farbpalette"><i style="background:#0d1730"></i><i style="background:#c9a24b"></i><i style="background:#6b8cff"></i><i style="background:#e6e9f5"></i></span>
+  </div>
+</article>
+<article class="card theme-11" id="s11" style="--txt:#ffffff; --muted:#c3d4ff; --accent:#f2d28b; --accent2:#8fc1ff;
+      --win-bg:linear-gradient(160deg,rgba(37,71,201,.80),rgba(96,146,245,.62)); --win-bar:rgba(22,44,140,.5); --win-bd:rgba(242,210,139,.55);
+      --side-bg:rgba(20,38,120,.45); --sel-bg:rgba(242,210,139,.22); --sel-txt:#fff3d2;
+      --input-bg:rgba(18,36,118,.6); --start-bg:rgba(28,52,160,.78); --start-bd:rgba(242,210,139,.5);
+      --task-bg:rgba(22,44,150,.72); --task-bd:rgba(242,210,139,.48); --tb-bg:rgba(52,84,200,.6);
+      --app-bg:linear-gradient(145deg,#4a6ee8,#223cae); --app-bd:rgba(242,210,139,.5);
+      --divider:rgba(255,255,255,.18); --r-win:1.3cqw; --r-start:1.5cqw; --r-task:999px; --r-item:.9cqw; --r-app:1.1cqw; --r-tb:1cqw;
+      --shadow:0 1.6cqw 5cqw rgba(8,14,80,.6), 0 0 2.4cqw rgba(242,210,139,.22); --dim:linear-gradient(180deg,rgba(20,36,120,.15),rgba(20,30,110,.32));
+      --tab-on:rgba(70,104,228,.75); --tab-off:rgba(48,76,190,.4); --pill-bg:rgba(255,255,255,.14); --pill-on:linear-gradient(135deg,#f2d28b,#fff0c4); --pill-txt:#2a2008;
+      --row-hover:rgba(242,210,139,.12); --head-txt:#c3d4ff; --font-title:Georgia,'Times New Roman',serif;">
+  
+<div class="screen">
+  <div class="bg"></div>
+  <div class="dim"></div>
+  <div class="fx"><i class="gstar" style="left:6%;top:20%;width:3.4cqw;height:3.4cqw;animation-delay:0.0s"></i><i class="gstar" style="left:20%;top:9%;width:2.2cqw;height:2.2cqw;animation-delay:0.3s"></i><i class="gstar" style="left:36%;top:34%;width:2.6cqw;height:2.6cqw;animation-delay:0.6s"></i><i class="gstar" style="left:58%;top:6%;width:3cqw;height:3cqw;animation-delay:0.8999999999999999s"></i><i class="gstar" style="left:78%;top:16%;width:2.4cqw;height:2.4cqw;animation-delay:1.2s"></i><i class="gstar" style="left:92%;top:36%;width:3.2cqw;height:3.2cqw;animation-delay:1.5s"></i><i class="gstar" style="left:84%;top:76%;width:2.6cqw;height:2.6cqw;animation-delay:1.7999999999999998s"></i><i class="gstar" style="left:30%;top:84%;width:2.4cqw;height:2.4cqw;animation-delay:2.1s"></i><i class="gstar" style="left:10%;top:62%;width:2.8cqw;height:2.8cqw;animation-delay:2.4s"></i><i class="gstar" style="left:64%;top:92%;width:2.2cqw;height:2.2cqw;animation-delay:2.6999999999999997s"></i><div class="stageglow"></div><div class="stagebeam"></div></div>
+  <div class="win">
+    <div class="wbar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="tabs"><span class="tab on"><svg class="ic"><use href="#i-folder"/></svg>Dateien</span><span class="tab">Bilder</span><span class="tab">Projekte</span><span class="tab add">+</span></div>
+      <div class="wctl"><span>–</span><span>▢</span><span>✕</span></div>
+    </div>
+    <div class="wbody">
+      <aside class="side">
+        <div class="sitem on"><svg class="ic"><use href="#i-star"/></svg>Start</div>
+        <div class="sitem"><svg class="ic"><use href="#i-folder"/></svg>Desktop</div>
+        <div class="sitem"><svg class="ic"><use href="#i-down"/></svg>Downloads</div>
+        <div class="sitem"><svg class="ic"><use href="#i-doc"/></svg>Dokumente</div>
+        <div class="sitem"><svg class="ic"><use href="#i-img"/></svg>Bilder</div>
+        <div class="sitem"><svg class="ic"><use href="#i-music"/></svg>Musik</div>
+        <div class="sitem"><svg class="ic"><use href="#i-cloud"/></svg>Cloud</div>
+        <div class="sitem"><svg class="ic"><use href="#i-pc"/></svg>Dieser PC</div>
+      </aside>
+      <section class="main">
+        <div class="crumbs"><span>Start</span><i>›</i><span>Dokumente</span><i>›</i><b>Design</b></div>
+        <div class="toolbar"><span class="pill on">+ Neu</span><span class="pill">Sortieren</span><span class="pill">Anzeigen</span><span class="grow"></span><span class="pill sq"><svg class="ic"><use href="#i-search"/></svg></span></div>
+        <div class="rows">
+          <div class="row head"><span>Name</span><span>Geändert</span><span>Typ</span><span>Größe</span></div>
+          <div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Charaktere</span><span class="muted">23.12.2026 14:08</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#43c6ac"><svg class="ic"><use href="#i-img"/></svg></span>wallpaper_blau.png</span><span class="muted">21.12.2026 22:14</span><span class="muted">PNG-Bild</span><span class="muted">4,2 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#6a7dff"><svg class="ic"><use href="#i-doc"/></svg></span>theme_konzept.docx</span><span class="muted">20.12.2026 18:40</span><span class="muted">Word-Dokument</span><span class="muted">38 KB</span></div><div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Musikplaylists</span><span class="muted">19.12.2026 09:12</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>lofi_night_mix.mp3</span><span class="muted">18.12.2026 23:55</span><span class="muted">MP3-Datei</span><span class="muted">7,8 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#f0a23c"><svg class="ic"><use href="#i-zip"/></svg></span>icons_pack.zip</span><span class="muted">17.12.2026 11:03</span><span class="muted">ZIP-Archiv</span><span class="muted">12,1 MB</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="start">
+    <div class="srch"><svg class="ic"><use href="#i-search"/></svg><span>Suchen</span></div>
+    <div class="lbl">Angeheftet</div>
+    <div class="pins"><div class="pin"><span class="app" style="--tile:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Dateien</div><div class="pin"><span class="app" style="--tile:#3b82f6"><svg class="ic"><use href="#i-browser"/></svg></span>Browser</div><div class="pin"><span class="app" style="--tile:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>Musik</div><div class="pin"><span class="app" style="--tile:#5865f2"><svg class="ic"><use href="#i-chat"/></svg></span>Chat</div><div class="pin"><span class="app" style="--tile:#1f2937"><svg class="ic"><use href="#i-term"/></svg></span>Terminal</div><div class="pin"><span class="app" style="--tile:#64748b"><svg class="ic"><use href="#i-gear"/></svg></span>Settings</div><div class="pin"><span class="app" style="--tile:#3fb6ff"><svg class="ic"><use href="#i-store"/></svg></span>Store</div><div class="pin"><span class="app" style="--tile:#ef6f7a"><svg class="ic"><use href="#i-cal"/></svg></span>Kalender</div></div>
+    <div class="sfoot"><span class="avatar"></span><span class="uname">abyss</span><span class="grow"></span><svg class="ic"><use href="#i-gear"/></svg><svg class="ic"><use href="#i-power"/></svg></div>
+  </div>
+  <div class="taskbar">
+    <span class="tb startbtn"><svg class="ic"><use href="#i-win"/></svg></span>
+    <span class="tb tbsearch"><svg class="ic"><use href="#i-search"/></svg></span>
+    <span class="tb active"><svg class="ic"><use href="#i-folder"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#3b82f6,#60c8ff)"><svg class="ic"><use href="#i-browser"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#5865f2,#8b9bff)"><svg class="ic"><use href="#i-chat"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#334155,#64748b)"><svg class="ic"><use href="#i-gear"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#1f2937,#475569)"><svg class="ic"><use href="#i-term"/></svg></span>
+    <span class="tray"><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-vol"/></svg><span class="clock">14:32<small>23.12.2026</small></span></span>
+  </div>
+</div>
+  <div class="meta">
+    <span class="num">11</span>
+    <div><h2>Starlight Idol</h2><p class="tag">Glamour · Gold · Bühne</p><p>Royalblau und Weiß mit Champagner-Gold, Funkeln, Sternenglanz und Bühnenlicht-Glow. Der glanzvollste Look – wie ein Magical-Girl-Bühnenauftritt.</p></div>
+    <span class="chips" title="Farbpalette"><i style="background:#2547c9"></i><i style="background:#f2d28b"></i><i style="background:#8fc1ff"></i><i style="background:#ffffff"></i></span>
+  </div>
+</article>
+<article class="card theme-12" id="s12" style="--txt:#e8fcff; --muted:#9ccfdd; --accent:#38e0d0; --accent2:#4aa8ff;
+      --win-bg:rgba(7,40,58,.72); --win-bar:rgba(12,58,82,.55); --win-bd:rgba(56,224,208,.38);
+      --side-bg:rgba(6,34,50,.55); --sel-bg:rgba(56,224,208,.16); --sel-txt:#b6fff6;
+      --input-bg:rgba(7,38,56,.74); --start-bg:rgba(7,38,56,.76); --start-bd:rgba(56,224,208,.36);
+      --task-bg:rgba(7,38,56,.74); --task-bd:rgba(56,224,208,.34); --tb-bg:rgba(16,66,92,.6);
+      --app-bg:linear-gradient(145deg,#12607e,#0a3c58); --app-bd:rgba(56,224,208,.4);
+      --divider:rgba(56,224,208,.18); --r-win:1.8cqw; --r-start:2cqw; --r-task:999px; --r-item:1.1cqw; --r-app:1.3cqw; --r-tb:1.2cqw;
+      --shadow:0 1.6cqw 5cqw rgba(0,12,20,.6), 0 0 2.2cqw rgba(56,224,208,.18); --dim:linear-gradient(180deg,rgba(4,34,54,.2),rgba(4,28,48,.4));
+      --tab-on:rgba(20,86,116,.8); --tab-off:rgba(12,60,84,.4); --pill-bg:rgba(56,224,208,.13); --pill-on:linear-gradient(135deg,#22c8b8,#3fb4ff); --pill-txt:#03201e;
+      --row-hover:rgba(56,224,208,.1); --head-txt:#8dbfcd;">
+  
+<div class="screen">
+  <div class="bg"></div>
+  <div class="dim"></div>
+  <div class="fx"><div class="wave w1"></div><div class="wave w2"></div><div class="wave w3"></div><i class="drop d1"></i><i class="drop d2"></i><i class="drop d3"></i></div>
+  <div class="win">
+    <div class="wbar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="tabs"><span class="tab on"><svg class="ic"><use href="#i-folder"/></svg>Dateien</span><span class="tab">Bilder</span><span class="tab">Projekte</span><span class="tab add">+</span></div>
+      <div class="wctl"><span>–</span><span>▢</span><span>✕</span></div>
+    </div>
+    <div class="wbody">
+      <aside class="side">
+        <div class="sitem on"><svg class="ic"><use href="#i-star"/></svg>Start</div>
+        <div class="sitem"><svg class="ic"><use href="#i-folder"/></svg>Desktop</div>
+        <div class="sitem"><svg class="ic"><use href="#i-down"/></svg>Downloads</div>
+        <div class="sitem"><svg class="ic"><use href="#i-doc"/></svg>Dokumente</div>
+        <div class="sitem"><svg class="ic"><use href="#i-img"/></svg>Bilder</div>
+        <div class="sitem"><svg class="ic"><use href="#i-music"/></svg>Musik</div>
+        <div class="sitem"><svg class="ic"><use href="#i-cloud"/></svg>Cloud</div>
+        <div class="sitem"><svg class="ic"><use href="#i-pc"/></svg>Dieser PC</div>
+      </aside>
+      <section class="main">
+        <div class="crumbs"><span>Start</span><i>›</i><span>Dokumente</span><i>›</i><b>Design</b></div>
+        <div class="toolbar"><span class="pill on">+ Neu</span><span class="pill">Sortieren</span><span class="pill">Anzeigen</span><span class="grow"></span><span class="pill sq"><svg class="ic"><use href="#i-search"/></svg></span></div>
+        <div class="rows">
+          <div class="row head"><span>Name</span><span>Geändert</span><span>Typ</span><span>Größe</span></div>
+          <div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Charaktere</span><span class="muted">23.12.2026 14:08</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#43c6ac"><svg class="ic"><use href="#i-img"/></svg></span>wallpaper_blau.png</span><span class="muted">21.12.2026 22:14</span><span class="muted">PNG-Bild</span><span class="muted">4,2 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#6a7dff"><svg class="ic"><use href="#i-doc"/></svg></span>theme_konzept.docx</span><span class="muted">20.12.2026 18:40</span><span class="muted">Word-Dokument</span><span class="muted">38 KB</span></div><div class="row"><span class="name"><span class="fi" style="background:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Musikplaylists</span><span class="muted">19.12.2026 09:12</span><span class="muted">Ordner</span><span class="muted"></span></div><div class="row"><span class="name"><span class="fi" style="background:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>lofi_night_mix.mp3</span><span class="muted">18.12.2026 23:55</span><span class="muted">MP3-Datei</span><span class="muted">7,8 MB</span></div><div class="row"><span class="name"><span class="fi" style="background:#f0a23c"><svg class="ic"><use href="#i-zip"/></svg></span>icons_pack.zip</span><span class="muted">17.12.2026 11:03</span><span class="muted">ZIP-Archiv</span><span class="muted">12,1 MB</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="start">
+    <div class="srch"><svg class="ic"><use href="#i-search"/></svg><span>Suchen</span></div>
+    <div class="lbl">Angeheftet</div>
+    <div class="pins"><div class="pin"><span class="app" style="--tile:#4f9bff"><svg class="ic"><use href="#i-folder"/></svg></span>Dateien</div><div class="pin"><span class="app" style="--tile:#3b82f6"><svg class="ic"><use href="#i-browser"/></svg></span>Browser</div><div class="pin"><span class="app" style="--tile:#b16dff"><svg class="ic"><use href="#i-music"/></svg></span>Musik</div><div class="pin"><span class="app" style="--tile:#5865f2"><svg class="ic"><use href="#i-chat"/></svg></span>Chat</div><div class="pin"><span class="app" style="--tile:#1f2937"><svg class="ic"><use href="#i-term"/></svg></span>Terminal</div><div class="pin"><span class="app" style="--tile:#64748b"><svg class="ic"><use href="#i-gear"/></svg></span>Settings</div><div class="pin"><span class="app" style="--tile:#3fb6ff"><svg class="ic"><use href="#i-store"/></svg></span>Store</div><div class="pin"><span class="app" style="--tile:#ef6f7a"><svg class="ic"><use href="#i-cal"/></svg></span>Kalender</div></div>
+    <div class="sfoot"><span class="avatar"></span><span class="uname">abyss</span><span class="grow"></span><svg class="ic"><use href="#i-gear"/></svg><svg class="ic"><use href="#i-power"/></svg></div>
+  </div>
+  <div class="taskbar">
+    <span class="tb startbtn"><svg class="ic"><use href="#i-win"/></svg></span>
+    <span class="tb tbsearch"><svg class="ic"><use href="#i-search"/></svg></span>
+    <span class="tb active"><svg class="ic"><use href="#i-folder"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#3b82f6,#60c8ff)"><svg class="ic"><use href="#i-browser"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#5865f2,#8b9bff)"><svg class="ic"><use href="#i-chat"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#334155,#64748b)"><svg class="ic"><use href="#i-gear"/></svg></span>
+    <span class="tb tile" style="--tile:linear-gradient(135deg,#1f2937,#475569)"><svg class="ic"><use href="#i-term"/></svg></span>
+    <span class="tray"><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-vol"/></svg><span class="clock">14:32<small>23.12.2026</small></span></span>
+  </div>
+</div>
+  <div class="meta">
+    <span class="num">12</span>
+    <div><h2>Aqua Current</h2><p class="tag">Wasser · frisch · Sommer</p><p>Ozean-Teal bis Azur mit wellenförmigen Glasrändern, Glanz-Tropfen und frischen Akzenten. Sportlich-leichter Sommer-Anime-Look mit viel Bewegung im Design.</p></div>
+    <span class="chips" title="Farbpalette"><i style="background:#38e0d0"></i><i style="background:#4aa8ff"></i><i style="background:#0f6f8f"></i><i style="background:#e6fbff"></i></span>
+  </div>
+</article></main>
+<footer>Alle Stile sind ohne Bildgenerator als echte UI-Mockups gebaut · Fenster 2560×1440 · umgesetzt wird später mit sicheren, umkehrbaren Mitteln (Theme + Windhawk + Files).</footer>
+</body></html>

@@ -1,0 +1,47 @@
+# Changelog
+
+## 1.1.1 - 2026-12-23
+
+- Privacy cleanup: removed the real desktop/Start/Explorer screenshots and the trailer built from them;
+  replaced the hero image with the sanitized theme mockup
+- Mockups, gallery and trailer no longer contain a personal username; local paths replaced by
+  `%LOCALAPPDATA%` / dynamic placeholders (`__SORTIER_SCRIPT__` in the YASB config)
+- Upload helper now uses `%USERPROFILE%\Documents\YouTube\client_secret.json` by default
+- Repository history reset (fresh initial commit) so removed screenshots are not recoverable from git
+
+## 1.1.0 - 2026-12-23
+
+- Renamed the project to **Abyss's Desktop Overhaul** (GitHub repo `abyss-desktop-overhaul`,
+  Python package `abyss_overhaul`, data folder `%LOCALAPPDATA%\AbyssDesktopOverhaul`)
+- Start menu: diagonal glass → accent2 → accent gradient + theme corner radius (Start Menu Styler `controlStyles`)
+- Windows: 6th Windhawk mod **Window Border Customizer** – clean, thin, rounded theme-coloured borders
+  (normal, maximized, unfocused, context menus & tooltips)
+- Installer: Windhawk phase now compiles 6 mods (header-injected mod id fixes PowerShell arg quoting);
+  existing runtime libs are skipped safely
+- Added 1:36 min promo trailer (`docs/promo/abyss-desktop-overhaul-trailer.mp4`, built by
+  `scripts/make_video.py`), YouTube metadata/chapters (`docs/youtube.md`) and channel link
+
+## 1.0.0 - 2026-12-23
+
+First public release.
+
+- **Installer (GUI + CLI)** with 12 anime theme presets and selectable components:
+  `accent`, `windhawk`, `yasb`, `files`, `sortier`, `cursors`, `steelar`
+- **12 themes:** Sakura Glass, Celestial Navy, Manga Pop, Lofi Blue Hour, Kawaii Pastel,
+  Neon Tokyo Techwear, Ghibli Sky, Vaporwave Sapphire, Frosted Crystal, Sumi-e Midnight,
+  Starlight Idol, Aqua Current
+- **Windows accent palette** + dark/light mode + transparency per theme, full backup/restore
+- **Windhawk phase (elevated):** installs Windhawk via winget, compiles 6 pinned official mods
+  with Windhawk's own clang (Taskbar Styler, Start Menu Styler, File Explorer Styler,
+  Notification Center Styler, Settings Styler, Window Border Customizer), writes settings
+  (glass tint / blur / saturation, Start menu diagonal gradient, clean theme-coloured window borders)
+- **YASB top bar** with generated stylesheet per theme (home menu, quick launch, active window,
+  weather, media, clock/calendar, CPU/RAM/Disk/Traffic, volume, systray, power menu, autostart)
+- **Files (files.community)** configured with theme colours, Details layout, folders first,
+  filter bar, sorting toolbar and Alt+1…0 sorting shortcuts
+- **Sortier-Tools** PowerShell helper (sort by type/date, top 25 files, duplicate finder,
+  empty folders, undo) + desktop shortcut + classic shell context menu (also in Files)
+- **12 cursor sets** (15 `.cur` files each) generated from the theme colours
+- **Steelar** display font per-user install (downloaded from 1001fonts)
+- README (EN/DE), live gallery, 12 rendered preview screenshots, real desktop screenshots,
+  MIT license, release workflow

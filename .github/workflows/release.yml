@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Syntax check
+        run: |
+          python -m py_compile installer.py abyss_overhaul/__init__.py abyss_overhaul/themes.py abyss_overhaul/util.py abyss_overhaul/registry.py abyss_overhaul/yasb.py abyss_overhaul/files_app.py abyss_overhaul/sortier.py abyss_overhaul/cursors.py abyss_overhaul/fonts.py abyss_overhaul/windhawk.py
+          python scripts/make_cursors.py --help >/dev/null 2>&1 || true
+          test -f docs/screenshots/theme-01.png
+          test -f docs/screenshots/theme-12.png
+
+      - name: Verify theme list
+        run: |
+          python - <<'PY'
+          from abyss_overhaul import themes
+          assert len(themes.THEMES) == 12, len(themes.THEMES)
+          for t in themes.THEMES:
+              themes.accent_values(t); themes.files_colors(t); themes.yasb_vars(t)
+          print("12 themes OK")
+          PY
+
+      - name: Build source archive
+        run: |
+          mkdir -p dist
+          git archive --format=zip --prefix=abyss-desktop-overhaul/ -o dist/abyss-desktop-overhaul-${GITHUB_REF_NAME}.zip HEAD
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/abyss-desktop-overhaul-*.zip
+          generate_release_notes: true
