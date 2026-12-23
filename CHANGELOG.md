@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.2 - 2026-12-23
+
+- Promo trailer rebuilt in **English** (1:21 min, new thumbnail); `docs/youtube.md` and
+  `scripts/upload_youtube.py` now use English title/description/tags/chapters
+- Release assets refreshed (ZIP + English trailer + thumbnail)
+
 ## 1.1.1 - 2026-12-23
 
 - Privacy cleanup: removed the real desktop/Start/Explorer screenshots and the trailer built from them;

@@ -1,69 +1,64 @@
 # YouTube Upload – Abyss's Desktop Overhaul
 
 **Video:** [`docs/promo/abyss-desktop-overhaul-trailer.mp4`](promo/abyss-desktop-overhaul-trailer.mp4)
-(1920×1080, 30 fps, 1:21 min, H.264/AAC, ~3.3 MB, deutsche Textkarten, synthetischer Synthwave-Loop ohne Voice-over)
+(1920×1080, 30 fps, 1:21 min, H.264/AAC, ~3.3 MB, English text slides, synthesized synthwave loop, no voice-over)
 
-**Thumbnail:** [`docs/promo/thumbnail.png`](promo/thumbnail.png) (1280×720, Frame der Titelkarte)
+**Thumbnail:** [`docs/promo/thumbnail.png`](promo/thumbnail.png) (1280×720, title card frame)
 
-## Titel (DE)
+## Title
 
-```
-Abyss's Desktop Overhaul – 12 Anime-Themes für Windows 11 in EINEM Installer (Open Source)
-```
-
-**Alternative (EN):**
 ```
 Abyss's Desktop Overhaul – 12 Anime Themes for Windows 11 in ONE Installer (Open Source)
 ```
 
-## Beschreibung (zum Kopieren)
+## Description (copy & paste)
 
 ```
-✦ Abyss's Desktop Overhaul – Ein Installer, 12 Anime-Themes, du entscheidest was installiert wird.
+✦ Abyss's Desktop Overhaul – one installer, 12 anime themes, you pick what gets installed.
 
-Komplettes, umkehrbares Windows-11-Overhaul: gläserne Taskbar, Startmenü mit Theme-Verlauf,
-Explorer in Theme-Optik, saubere gerundete Fenster-Ränder in der Akzentfarbe, YASB Top-Bar,
-Files Datei-Manager mit Sortier-Shortcuts, Sortier-Tools, Neon-Cursor und Steelar-Schrift.
-Es wird NICHTS in C:\Windows gepatcht – alles liegt in HKCU, Windhawk und Per-User-Apps.
+A complete, reversible Windows 11 overhaul: glassy taskbar, Start menu with a theme gradient,
+Explorer in theme glass, clean rounded window borders in your accent color, a YASB top bar,
+the Files file manager with sorting shortcuts, Sortier-Tools, neon cursors and the Steelar font.
+NOTHING in C:\Windows is patched – everything lives in HKCU, Windhawk and per-user apps.
 
-🔗 GitHub (Open Source, MIT): https://github.com/L0stInTheAbyss/abyss-desktop-overhaul
-⬇️ Release (ZIP): https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/latest
+🔗 GitHub (open source, MIT): https://github.com/L0stInTheAbyss/abyss-desktop-overhaul
+⬇️ Releases (ZIP): https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/latest
 
-▶ Was dich erwartet
-• 12 Anime-Themes: Sakura Glass, Celestial Navy, Manga Pop, Lofi Blue Hour, Kawaii Pastel,
+▶ What you get
+• 12 anime themes: Sakura Glass, Celestial Navy, Manga Pop, Lofi Blue Hour, Kawaii Pastel,
   Neon Tokyo Techwear, Ghibli Sky, Vaporwave Sapphire, Frosted Crystal, Sumi-e Midnight,
   Starlight Idol, Aqua Current
-• 7 einzeln wählbare Komponenten: accent · windhawk · yasb · files · sortier · cursors · steelar
-• Windhawk: 6 offizielle Mods, lokal kompiliert (Taskbar, Startmenü-Verlauf, Explorer,
-  Benachrichtigungen, Settings, Window Border Customizer)
-• YASB Top-Bar: Uhr, Wetter, Medien, CPU/RAM/Disk, Traffic, Lautstärke, Schnellsuche, Power
-• Files: Details-Ansicht, Ordner zuerst, Filterleiste, Sortier-Toolbar, Alt+1…0 Shortcuts
-• Sortier-Tools: nach Dateityp/Datum sortieren, Top-25-Dateien, Duplikate, leere Ordner, Undo
-• Backup eingebaut: python installer.py --restore macht alles rückgängig
-• GUI (Tkinter) + CLI, MIT-Lizenz – kein Systemdatei-Patch, kein Treiber
+• 7 selectable components: accent · windhawk · yasb · files · sortier · cursors · steelar
+• Windhawk: 6 official mods compiled locally (taskbar, Start menu gradient, Explorer,
+  notifications, Settings, Window Border Customizer)
+• YASB top bar: clock, weather, media, CPU/RAM/disk, traffic, volume, quick launcher, power
+• Files: details view, folders first, filter bar, sort toolbar, Alt+1…0 shortcuts
+• Sortier-Tools: sort by type/date, top 25 files, duplicates, empty folders, undo
+• Built-in backup: python installer.py --restore reverts everything
+• GUI (Tkinter) + CLI, MIT license – no system file patches, no driver
 
-🚀 Installation
+🚀 Install
 git clone https://github.com/L0stInTheAbyss/abyss-desktop-overhaul.git
 cd abyss-desktop-overhaul
 python installer.py
 
-Voraussetzungen: Windows 11 (x64), Python 3.10+, winget. Ein UAC-Klick für die Windhawk-Phase.
+Requirements: Windows 11 (x64), Python 3.10+, winget. One UAC click for the Windhawk phase.
 
-⏱ Kapitel
+⏱ Chapters
 0:00 Intro
-0:05 Die 12 Themes
-0:50 Was du bekommst – Komponenten, Windhawk, Files & Sortier-Tools
-1:10 Sicher & umkehrbar + Download
+0:05 The 12 Themes
+0:50 What you get – components, Windhawk, Files & Sortier-Tools
+1:10 Safe & reversible + download
 
 🎨 Credits
-Windhawk & Mods: m417z und Mitwirkende (ramensoftware/windhawk-mods) · YASB: amnweb (MIT) ·
-Files: Files Community (MPL-2.0) · Steelar: Maknastudio (Free for personal use, 1001fonts) ·
-Segoe Fluent Icons / Segoe UI Variable / Yu Gothic UI: Microsoft
+Windhawk & mods by m417z and contributors (ramensoftware/windhawk-mods) · YASB by amnweb (MIT) ·
+Files by the Files Community (MPL-2.0) · Steelar by Maknastudio (free for personal use, 1001fonts) ·
+Segoe Fluent Icons / Segoe UI Variable / Yu Gothic UI by Microsoft
 
 #Windows11 #AnimeTheme #Vaporwave #DesktopOverhaul #OpenSource #Windhawk #YASB #Python
 ```
 
-## Tags (Komma-getrennt, für das Tags-Feld)
+## Tags
 
 ```
 windows 11, anime theme, desktop overhaul, windows customization, windhawk, yasb, files app,
@@ -71,26 +66,26 @@ vaporwave, vaporwave desktop, anime desktop, open source, python installer, glas
 mica, acrylic, cursor, start menu, taskbar, windows theme, desktop setup, rainmeter alternative
 ```
 
-## Sichtbarkeit & Einstellungen
+## Settings
 
-- **Sprache:** Deutsch · **Kategorie:** Wissenschaft & Technologie
-- **Sichtbarkeit:** Öffentlich (oder erst „Nicht gelistet" zum Prüfen)
-- **Zielgruppe:** Nicht „für Kinder gemacht"
-- **Thumbnail:** `docs/promo/thumbnail.png` hochladen
-- **Endscreen:** Abo-Button + Link zum GitHub-Repo (https://github.com/L0stInTheAbyss/abyss-desktop-overhaul)
+- **Language:** English · **Category:** Science & Technology
+- **Visibility:** Public (or Unlisted first)
+- **Audience:** Not made for kids
+- **Thumbnail:** `docs/promo/thumbnail.png`
+- **End screen:** Subscribe button + link to https://github.com/L0stInTheAbyss/abyss-desktop-overhaul
 
-## Hochladen (manuell, 2 Minuten)
+## Upload manually (2 minutes)
 
-1. [YouTube Studio](https://studio.youtube.com/) öffnen → **Erstellen → Videos hochladen**
-2. `docs/promo/abyss-desktop-overhaul-trailer.mp4` auswählen
-3. Titel + Beschreibung + Tags von oben einfügen, Thumbnail wählen, Sichtbarkeit setzen → **Veröffentlichen**
-4. Video-URL anschließend in `README.md` (Abschnitt „🎬 Video") eintragen
+1. Open [YouTube Studio](https://studio.youtube.com/) → **Create → Upload videos**
+2. Select `docs/promo/abyss-desktop-overhaul-trailer.mp4`
+3. Paste title, description and tags from above, choose the thumbnail, set visibility → **Publish**
 
-## Automatisch per API (optional)
+## Upload automatically via API (optional)
 
-`scripts/upload_youtube.py` lädt das Video per YouTube Data API v3 hoch (OAuth-Desktop-Flow).
-Voraussetzung: eigene Google-Cloud-`client_secret.json` (YouTube Data API v3 aktivieren,
-OAuth-Client „Desktop-App") unter `%USERPROFILE%\Documents\YouTube\client_secret.json` ablegen.
+`scripts/upload_youtube.py` uploads the video through the YouTube Data API v3 (OAuth desktop flow).
+Requirements: your own Google Cloud `client_secret.json` (enable YouTube Data API v3, OAuth client
+type "Desktop app", add your Google account as test user) saved as
+`%USERPROFILE%\Documents\YouTube\client_secret.json`.
 
 ```powershell
 pip install google-auth-oauthlib google-api-python-client

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a ready-to-upload YouTube promo video (1920x1080 MP4, no voice-over, synthesized synthwave loop).
+"""Build a ready-to-upload YouTube promo video (1920x1080 MP4, English text, synthesized synthwave loop).
 
 Requirements: Pillow, imageio-ffmpeg (pip install -r requirements-dev.txt imageio-ffmpeg), Windows fonts.
 Output: docs/promo/abyss-desktop-overhaul-trailer.mp4
@@ -18,8 +18,6 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-STEELAR = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "Microsoft" / "Windows" / "Fonts" / "Steelar.otf"
-
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from abyss_overhaul import themes  # noqa: E402
@@ -29,48 +27,71 @@ OUT_DIR = ROOT / "docs" / "promo"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 W, H = 1920, 1080
-FONTS = Path(r"C:\Windows\Fonts")
+FONTS = Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts"
+STEELAR = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "Microsoft" / "Windows" / "Fonts" / "Steelar.otf"
 PINK, CYAN, TXT, MUTED = (255, 91, 208), (53, 224, 255), (240, 236, 255), (173, 166, 232)
 BG1, BG2 = (26, 19, 90), (8, 6, 32)
 REPO = "github.com/L0stInTheAbyss/abyss-desktop-overhaul"
-WEBSITE = "https://github.com/L0stInTheAbyss/abyss-desktop-overhaul"
 
-rnd = random.Random(8)
+EN = {
+    "sakura_glass": ("Light · sky blue + sakura pink · milky glass",
+                     "Soft sky blue and white, frosted glass panels, pink sakura petals and very round corners. The friendliest, softest anime look."),
+    "celestial_navy": ("Dark · midnight navy + cyan stars",
+                       "Deep midnight navy with glowing cyan glass edges and star particles. The classic dark anime night look."),
+    "manga_pop": ("Light · white + royal blue comic panels",
+                  "White panels with bold royal-blue outlines, halftone dots and hard shadows like a manga panel. Playful and tidy."),
+    "lofi_blue_hour": ("Dark · indigo + warm amber lamp",
+                       "Muted indigo and slate blue, warm amber lamp accents and cosy cards. Like a lo-fi stream in the evening."),
+    "kawaii_pastel": ("Light · baby blue + lavender, pills & sparkles",
+                      "Baby blue, lavender and white with pill buttons, glossy round tiles and tiny sparkle stars. Very soft and round."),
+    "neon_tokyo_techwear": ("Dark · slate + electric azure HUD",
+                            "Dark slate blue with electric azure HUD lines, corner markers and circuit motifs. Futuristic anime design with sharp edges."),
+    "ghibli_sky": ("Light · watercolour clouds & sky",
+                   "Sky blue and white, soft watercolour clouds and gentle glass translucency. Feels like a hand-painted anime film on a summer morning."),
+    "vaporwave_sapphire": ("Dark · sapphire + pink/cyan neon",
+                           "Sapphire blue with violet and pink neon glow, glossy reflections and a hint of retro grid. Stylish 80s anime neon night."),
+    "frosted_crystal": ("Light · ice white + glacier blue acrylic",
+                        "Ice white and glacier blue with heavy frosted acrylic, ice crystal highlights and fine snowflakes. Cool, clear and minimal."),
+    "sumie_midnight": ("Dark · ink navy, gold lines, minimal",
+                       "Deep ink navy with washi paper texture, indigo brush strokes and thin gold lines. Calm Japanese minimalism."),
+    "starlight_idol": ("Dark · royal blue + champagne gold stage",
+                       "Royal blue and white with champagne gold, sparkles, starlight and a stage-light glow. The most glamorous magical-girl look."),
+    "aqua_current": ("Dark · teal/azure waves, fresh & sporty",
+                     "Ocean teal to azure with wave-shaped glass edges, glossy droplets and fresh accents. Sporty summer anime vibe."),
+}
 
 
-def font(name, size, index=0):
-    p = FONTS / name
-    if name == "Steelar.otf":
-        p = STEELAR
+def font(name, size):
+    p = STEELAR if name == "Steelar.otf" else FONTS / name
     try:
-        return ImageFont.truetype(str(p), size, index=index)
+        return ImageFont.truetype(str(p), size)
     except Exception:
         return ImageFont.truetype(str(FONTS / "segoeuib.ttf"), size)
 
 
-def F(size):
-    return font("seguisb.ttf", size)
+def F(size): return font("seguisb.ttf", size)
+def FB(size): return font("segoeuib.ttf", size)
+def FS(size): return font("Steelar.otf", size) if STEELAR.is_file() else FB(int(size * 0.9))
+def FR(size): return font("segoeui.ttf", size)
 
 
-def FB(size):
-    return font("segoeuib.ttf", size)
-
-
-def FS(size):
-    return font("Steelar.otf", size)
-
-
-def FR(size):
-    return font("segoeui.ttf", size)
-
-
-def c(c, a=255):
-    return (c[0], c[1], c[2], a)
+def c(col, a=255): return (col[0], col[1], col[2], a)
 
 
 def hexc(h, a=255):
     r, g, b = themes.hex_to_rgb(h)
     return (r, g, b, a)
+
+
+def star(d, cx, cy, r, fill, glow=None):
+    pts = []
+    for i in range(8):
+        ang = math.pi / 4 * i - math.pi / 2
+        rr = r if i % 2 == 0 else r * 0.36
+        pts.append((cx + math.cos(ang) * rr, cy + math.sin(ang) * rr))
+    if glow:
+        d.polygon([(cx + (x - cx) * 1.25, cy + (y - cy) * 1.25) for x, y in pts], fill=glow)
+    d.polygon(pts, fill=fill)
 
 
 def base():
@@ -79,8 +100,7 @@ def base():
     d = ImageDraw.Draw(im)
     for y in range(H):
         t = y / H
-        col = tuple(int(BG1[i] + (BG2[i] - BG1[i]) * t) for i in range(3))
-        d.line([(0, y), (W, y)], fill=col)
+        d.line([(0, y), (W, y)], fill=tuple(int(BG1[i] + (BG2[i] - BG1[i]) * t) for i in range(3)))
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     od = ImageDraw.Draw(ov)
     od.ellipse((-250, -320, 750, 520), fill=(255, 91, 208, 55))
@@ -93,14 +113,12 @@ def base():
     for _ in range(70):
         x, y = r2.randint(0, W), r2.randint(0, H)
         s = r2.choice([1, 1, 2, 2, 3])
-        col = r2.choice([(255, 255, 255), (160, 230, 255), (255, 170, 230)])
-        d.ellipse((x, y, x + s, y + s), fill=col)
+        d.ellipse((x, y, x + s, y + s), fill=r2.choice([(255, 255, 255), (160, 230, 255), (255, 170, 230)]))
     for _ in range(14):
         x, y = r2.randint(0, W), r2.randint(0, H)
         rw, rh = r2.randint(8, 16), r2.randint(4, 8)
         petal = Image.new("RGBA", (rw * 2, rh * 2), (0, 0, 0, 0))
-        pd = ImageDraw.Draw(petal)
-        pd.ellipse((2, 2, rw * 2 - 2, rh * 2 - 2), fill=(255, 140, 205, 70))
+        ImageDraw.Draw(petal).ellipse((2, 2, rw * 2 - 2, rh * 2 - 2), fill=(255, 140, 205, 70))
         petal = petal.rotate(r2.randint(0, 180), expand=True)
         im.paste(petal, (x, y), petal)
     return im
@@ -108,7 +126,7 @@ def base():
 
 def brand_footer(im, label="ABYSS'S DESKTOP OVERHAUL"):
     d = ImageDraw.Draw(im)
-    d.text((70, H - 62), label, font=FS(22) if STEELAR.exists() else FB(20), fill=PINK)
+    d.text((70, H - 62), label, font=FS(22), fill=PINK)
     tw = d.textlength(REPO, font=FR(20))
     d.text((W - 70 - tw, H - 58), REPO, font=FR(20), fill=MUTED)
     for x in range(70, W - 70):
@@ -151,37 +169,24 @@ def paste_shot(im, path, box, radius=22, border=None):
 
 
 # =========================================================================== slides
-def star(d, cx, cy, r, fill, glow=None):
-    pts = []
-    for i in range(8):
-        ang = math.pi / 4 * i - math.pi / 2
-        rr = r if i % 2 == 0 else r * 0.36
-        pts.append((cx + math.cos(ang) * rr, cy + math.sin(ang) * rr))
-    if glow:
-        d.polygon([(cx + (x - cx) * 1.25, cy + (y - cy) * 1.25) for x, y in pts], fill=glow)
-    d.polygon(pts, fill=fill)
-
-
 def slide_title():
     im = base()
     d = ImageDraw.Draw(im)
     star(d, W // 2, 265, 64, (255, 246, 191), (255, 91, 208))
     title_text = "ABYSS'S DESKTOP OVERHAUL"
-    use_steelar = STEELAR.exists()
     size = 120
     while size > 40:
-        fnt = FS(size) if use_steelar else FB(size)
+        fnt = FS(size)
         if d.textlength(title_text, font=fnt) <= 1720:
             break
         size -= 4
     d.text((W // 2, 450), title_text, font=fnt, fill=(255, 255, 255), anchor="mm")
-    d.text((W // 2, 560), "12 Anime-Themes  ·  Ein Installer  ·  Open Source", font=F(42), fill=CYAN, anchor="mm")
-    d.text((W // 2, 650), "Windhawk  ·  YASB Top-Bar  ·  Files  ·  Sortier-Tools  ·  Cursor  ·  Fenster-Ränder", font=FR(28), fill=MUTED, anchor="mm")
-    chip_y = 760
-    tw = 760
+    d.text((W // 2, 560), "12 Anime Themes  ·  One Installer  ·  Open Source", font=F(42), fill=CYAN, anchor="mm")
+    d.text((W // 2, 650), "Windhawk  ·  YASB Top Bar  ·  Files  ·  Sortier-Tools  ·  Cursors  ·  Window Borders", font=FR(27), fill=MUTED, anchor="mm")
+    tw = 780
     x0 = (W - tw) // 2
-    d.rounded_rectangle((x0, chip_y - 34, x0 + tw, chip_y + 34), radius=34, fill=(255, 91, 208), outline=(255, 200, 240), width=2)
-    d.text((W // 2, chip_y), "github.com/L0stInTheAbyss/abyss-desktop-overhaul", font=FB(30), fill=(26, 10, 42), anchor="mm")
+    d.rounded_rectangle((x0, 726, x0 + tw, 794), radius=34, fill=(255, 91, 208), outline=(255, 200, 240), width=2)
+    d.text((W // 2, 760), REPO, font=FB(30), fill=(26, 10, 42), anchor="mm")
     brand_footer(im)
     return im
 
@@ -189,17 +194,21 @@ def slide_title():
 def slide_themes_intro():
     im = base()
     d = ImageDraw.Draw(im)
-    d.text((W // 2, 230), "12 THEMES", font=FS(150) if STEELAR.exists() else FB(130), fill=(255, 255, 255), anchor="mm")
-    d.text((W // 2, 350), "Jedes Theme ändert: Akzent + Palette, Dunkel/Hell, Glas-Tint, Startmenü-Verlauf,", font=FR(30), fill=MUTED, anchor="mm")
-    d.text((W // 2, 392), "Fenster-Ränder, Files-Farben, YASB-Bar-Stylesheet und das Cursor-Set.", font=FR(30), fill=MUTED, anchor="mm")
+    d.text((W // 2, 210), "12 THEMES", font=FS(150), fill=(255, 255, 255), anchor="mm")
+    d.text((W // 2, 330), "Every theme changes: accent + palette, dark/light mode, glass tint, Start menu gradient,", font=FR(29), fill=MUTED, anchor="mm")
+    d.text((W // 2, 370), "window borders, Files colors, YASB bar stylesheet and its own neon cursor set.", font=FR(29), fill=MUTED, anchor="mm")
     for i, t in enumerate(themes.THEMES):
         col, row = i % 4, i // 4
         x = 190 + col * 400
-        y = 500 + row * 160
-        d.rounded_rectangle((x, y, x + 360, y + 126), radius=18, fill=(255, 255, 255, 18) if False else (30, 24, 92), outline=hexc(t["accent"], 220), width=2)
-        d.text((x + 20, y + 14), t["id"], font=FS(34) if STEELAR.exists() else FB(28), fill=hexc(t["accent"]))
-        d.text((x + 64, y + 12), t["name"], font=FB(24), fill=(255, 255, 255))
-        d.text((x + 64, y + 46), t["tag"], font=FR(16), fill=CYAN)
+        y = 490 + row * 160
+        d.rounded_rectangle((x, y, x + 360, y + 126), radius=18, fill=(30, 24, 92), outline=hexc(t["accent"], 220), width=2)
+        d.text((x + 18, y + 14), t["id"], font=FS(34), fill=hexc(t["accent"]))
+        d.text((x + 108, y + 12), t["name"], font=FB(22), fill=(255, 255, 255))
+        tag_line = " · ".join(EN[t["key"]][0].split(" · ")[:2])
+        tf = FR(14)
+        while d.textlength(tag_line, font=tf) > 236 and len(tag_line) > 4:
+            tag_line = tag_line[:-2] + "…" if not tag_line.endswith("…") else tag_line[:-2] + "…"
+        d.text((x + 108, y + 46), tag_line, font=tf, fill=CYAN)
         for j, ccol in enumerate((t["accent"], t["accent2"], "#" + t["glass"][3:])):
             d.ellipse((x + 20 + j * 34, y + 80, x + 44 + j * 34, y + 104), fill=hexc(ccol), outline=(255, 255, 255))
     brand_footer(im)
@@ -209,28 +218,26 @@ def slide_themes_intro():
 def slide_theme(t):
     im = base()
     d = ImageDraw.Draw(im)
-    acc = hexc(t["accent"])
-    acc2 = hexc(t["accent2"])
-    # left text block
+    acc, acc2 = hexc(t["accent"]), hexc(t["accent2"])
+    tag, desc = EN[t["key"]]
     d.text((70, 90), f"THEME {t['id']} / 12", font=F(26), fill=acc2)
-    d.text((66, 130), t["id"], font=FS(150) if STEELAR.exists() else FB(120), fill=acc)
+    d.text((66, 130), t["id"], font=FS(150), fill=acc)
     d.text((70, 330), t["name"], font=FB(58), fill=(255, 255, 255))
-    d.text((72, 410), t["tag"], font=F(28), fill=acc2)
+    d.text((72, 410), tag, font=F(28), fill=acc2)
     y = 470
-    for line in wrap(d, t["desc"], FR(27), 560):
+    for line in wrap(d, desc, FR(27), 560):
         d.text((72, y), line, font=FR(27), fill=(214, 208, 246))
         y += 40
     y += 16
-    for j, (lab, ccol) in enumerate((("Akzent", t["accent"]), ("Sekundär", t["accent2"]), ("Glas", "#" + t["glass"][3:]))):
-        x = 72 + j * 176
+    for j, (lab, ccol, hx) in enumerate((("Accent", t["accent"], t["accent"]), ("Secondary", t["accent2"], t["accent2"]), ("Glass", "#" + t["glass"][3:], "#" + t["glass"][3:]))):
+        x = 72 + j * 190
         d.rounded_rectangle((x, y, x + 46, y + 46), radius=12, fill=hexc(ccol), outline=(255, 255, 255), width=2)
         d.text((x + 56, y + 2), lab, font=FR(18), fill=MUTED)
-        d.text((x + 56, y + 24), ccol, font=F(18), fill=(255, 255, 255))
-    d.text((72, 900), ("Dunkel" if t["mode"] == "dark" else "Hell") + f"  ·  Glas-Blur {t['blur']}  ·  Font {t['display']}", font=FR(22), fill=MUTED)
-    # right: screenshot
+        d.text((x + 56, y + 24), hx, font=F(18), fill=(255, 255, 255))
+    d.text((72, 900), ("Dark" if t["mode"] == "dark" else "Light") + f"  ·  Glass blur {t['blur']}  ·  Font {t['display']}", font=FR(22), fill=MUTED)
     paste_shot(im, SHOTS / f"theme-{t['id']}.png", (680, 170, 1170, 658), radius=24, border=True)
     d = ImageDraw.Draw(im)
-    d.text((680, 856), "Live-Mockup: Startmenü, Taskbar & Datei-Manager im Theme-Stil", font=FR(22), fill=MUTED)
+    d.text((680, 856), "Live mockup: Start menu, taskbar & file manager in the theme style", font=FR(22), fill=MUTED)
     brand_footer(im)
     return im
 
@@ -238,16 +245,16 @@ def slide_theme(t):
 def slide_components():
     im = base()
     d = ImageDraw.Draw(im)
-    d.text((70, 50), "Was du bekommst", font=FB(56), fill=(255, 255, 255))
-    d.text((70, 124), "7 Komponenten – einzeln an- und abwählbar", font=F(28), fill=CYAN)
+    d.text((70, 50), "What you get", font=FB(56), fill=(255, 255, 255))
+    d.text((70, 124), "7 components – toggle each one on or off", font=F(28), fill=CYAN)
     cards = [
-        ("accent", "Windows-Akzent + 8-stufige Palette, Dunkel/Hell, Transparenz", PINK),
-        ("windhawk", "6 offizielle Mods: Taskbar, Startmenü-Verlauf, Explorer, Fenster-Ränder, Benachrichtigungen, Settings", CYAN),
-        ("yasb", "Custom Top-Bar: Uhr, Wetter, Medien, CPU/RAM/Disk, Traffic, Lautstärke, Suche, Power", (155, 140, 255)),
-        ("files", "Files Manager: Theme-Farben, Details-Ansicht, Filter, Sortier-Toolbar, Alt+1…0", (255, 179, 92)),
-        ("sortier", "Sortier-Tools: Dateityp/Datum, Top-Dateien, Duplikate, leere Ordner, Undo – im Kontextmenü", (124, 243, 255)),
-        ("cursors", "15 Neon-Cursor pro Theme (Pfeil, Hand, IBeam, Warten, Resize …)", (255, 125, 225)),
-        ("steelar", "Steelar-Schrift für Logo & Uhr der Top-Bar", (242, 210, 139)),
+        ("accent", "Windows accent + 8-shade palette, dark/light mode, transparency", PINK),
+        ("windhawk", "6 official mods: taskbar, Start menu gradient, Explorer, window borders, notifications, Settings", CYAN),
+        ("yasb", "Custom top bar: clock, weather, media, CPU/RAM/disk, traffic, volume, search, power", (155, 140, 255)),
+        ("files", "Files manager: theme colors, details view, filter bar, sort toolbar, Alt+1…0", (255, 179, 92)),
+        ("sortier", "Sortier-Tools: type/date sorting, top files, duplicates, empty folders, undo – in the context menu", (124, 243, 255)),
+        ("cursors", "15 neon cursors per theme (arrow, hand, I-beam, wait, resize …)", (255, 125, 225)),
+        ("steelar", "Steelar display font for the top bar logo & clock", (242, 210, 139)),
     ]
     for i, (name, desc, col) in enumerate(cards):
         cx = 70 + (i % 3) * 596
@@ -255,7 +262,7 @@ def slide_components():
         if i == 6:
             cx = 70 + 596
         d.rounded_rectangle((cx, cy, cx + 560, cy + 216), radius=24, fill=(30, 24, 92), outline=c(col, 200), width=2)
-        d.text((cx + 28, cy + 22), name.upper(), font=FS(34) if STEELAR.exists() else FB(30), fill=c(col))
+        d.text((cx + 28, cy + 22), name.upper(), font=FS(34), fill=c(col))
         yy = cy + 86
         for line in wrap(d, desc, FR(24), 505):
             d.text((cx + 28, yy), line, font=FR(24), fill=(230, 224, 255))
@@ -267,20 +274,20 @@ def slide_components():
 def slide_windhawk():
     im = base()
     d = ImageDraw.Draw(im)
-    d.text((70, 50), "Windhawk-Styling", font=FB(56), fill=(255, 255, 255))
-    d.text((70, 124), "6 offizielle Mods · lokal mit Windhawks clang kompiliert · nichts in C:\\Windows gepatcht", font=F(26), fill=CYAN)
+    d.text((70, 50), "Windhawk styling", font=FB(56), fill=(255, 255, 255))
+    d.text((70, 124), "6 official mods · compiled locally with Windhawk's clang · nothing in C:\\Windows patched", font=F(26), fill=CYAN)
     mods = [
-        ("Windows 11 Taskbar Styler", "Gläserne Taskbar mit Theme-Tint, Blur & Sättigung"),
-        ("Windows 11 Start Menu Styler", "Startmenü mit diagonalem Glas→Akzent2→Akzent-Verlauf & runden Ecken"),
-        ("Windows 11 File Explorer Styler", "Explorer-Fenster in Theme-Glas"),
-        ("Windows 11 Notification Center Styler", "Benachrichtigungen & Kalender im Theme-Look"),
-        ("Windows 11 Settings Styler", "Einstellungen-App transluzent"),
-        ("Window Border Customizer", "Dünne, gerundete, themenfarbene Fenster-Ränder – auch maximiert, dezent unfokusiert"),
+        ("Windows 11 Taskbar Styler", "Glassy taskbar with theme tint, blur & saturation"),
+        ("Windows 11 Start Menu Styler", "Start menu with a diagonal glass → accent2 → accent gradient & rounded corners"),
+        ("Windows 11 File Explorer Styler", "Explorer windows in theme glass"),
+        ("Windows 11 Notification Center Styler", "Notifications & calendar in the theme look"),
+        ("Windows 11 Settings Styler", "Settings app with translucency"),
+        ("Window Border Customizer", "Thin, rounded, theme-colored window borders – also maximized, subtle when unfocused"),
     ]
     for i, (name, desc) in enumerate(mods):
         y = 200 + i * 128
         d.rounded_rectangle((70, y, W - 70, y + 106), radius=20, fill=(30, 24, 92), outline=(255, 91, 208, 110), width=2)
-        d.text((104, y + 16), f"{i + 1:02d}", font=FS(36) if STEELAR.exists() else FB(30), fill=PINK)
+        d.text((104, y + 16), f"{i + 1:02d}", font=FS(36), fill=PINK)
         d.text((252, y + 14), name, font=FB(30), fill=(255, 255, 255))
         d.text((252, y + 58), desc, font=FR(24), fill=(208, 202, 244))
     brand_footer(im)
@@ -291,28 +298,27 @@ def slide_files():
     im = base()
     d = ImageDraw.Draw(im)
     d.text((70, 50), "Files + Sortier-Tools", font=FB(56), fill=(255, 255, 255))
-    d.text((70, 124), "Sortieren schneller gemacht – direkt im Datei-Manager", font=F(28), fill=CYAN)
-    keys = [("Alt+1", "Name"), ("Alt+2", "Datum"), ("Alt+3", "Größe"), ("Alt+4", "Typ"), ("Alt+5", "Richtung"),
-            ("Alt+6", "Ordner zuerst"), ("Alt+7", "Dateien zuerst"), ("Alt+8", "Gemischt"), ("Alt+9", "Dual-Pane"), ("Alt+0", "Filter")]
-    d.text((70, 190), "Files · Tastenkürzel", font=F(30), fill=PINK)
+    d.text((70, 124), "Sorting made faster – right inside your file manager", font=F(28), fill=CYAN)
+    keys = [("Alt+1", "Name"), ("Alt+2", "Date"), ("Alt+3", "Size"), ("Alt+4", "Type"), ("Alt+5", "Direction"),
+            ("Alt+6", "Folders first"), ("Alt+7", "Files first"), ("Alt+8", "Mixed"), ("Alt+9", "Dual pane"), ("Alt+0", "Filter")]
+    d.text((70, 190), "Files · keyboard shortcuts", font=F(30), fill=PINK)
     for i, (k, v) in enumerate(keys):
         col, row = i % 2, i // 2
-        x = 70 + col * 300
+        x = 70 + col * 320
         y = 240 + row * 64
-        d.rounded_rectangle((x, y, x + 96, y + 46), radius=12, fill=(255, 91, 208), outline=(255, 200, 240), width=2)
-        d.text((x + 48, y + 22), k, font=FB(22), fill=(26, 10, 42), anchor="mm")
-        d.text((x + 114, y + 8), v, font=FR(26), fill=(232, 226, 255))
-    d.text((70, 590), "Toolbar: Sortier-Buttons angeheftet · Details-Ansicht · Ordner zuerst · Filterleiste", font=FR(22), fill=MUTED)
-    # right column sortier-tools
-    x = 760
+        d.rounded_rectangle((x, y, x + 100, y + 46), radius=12, fill=(255, 91, 208), outline=(255, 200, 240), width=2)
+        d.text((x + 50, y + 22), k, font=FB(22), fill=(26, 10, 42), anchor="mm")
+        d.text((x + 118, y + 8), v, font=FR(26), fill=(232, 226, 255))
+    d.text((70, 590), "Toolbar: pinned sort buttons · details view · folders first · filter bar", font=FR(22), fill=MUTED)
+    x = 780
     d.text((x, 190), "Sortier-Tools", font=F(30), fill=CYAN)
-    items = ["Nach Dateityp sortieren (Bilder, Dokumente, Videos, Audio, Archive, Code …)",
-             "Nach Datum sortieren (JJJJ-MM)",
-             "Größte Dateien anzeigen (Top 25)",
-             "Doppelte Dateien finden (MD5 → _Duplikate)",
-             "Leere Ordner entfernen",
-             "Undo – letzte Sortierung rückgängig",
-             "Vorschau + Bestätigung vor jeder Aktion"]
+    items = ["Sort by file type (images, documents, videos, audio, archives, code …)",
+             "Sort by date (YYYY-MM folders)",
+             "Show biggest files (top 25)",
+             "Find duplicate files (MD5 → _Duplicates)",
+             "Remove empty folders",
+             "Undo – revert the last sorting operation",
+             "Preview + confirmation before every action"]
     y = 250
     for it in items:
         d.ellipse((x, y + 10, x + 14, y + 24), fill=CYAN)
@@ -321,8 +327,8 @@ def slide_files():
             d.text((x + 32, yy), line, font=FR(26), fill=(232, 226, 255))
             yy += 36
         y = yy + 20
-    d.text((x, 720), "Erreichbar per Desktop-Verknüpfung, Kommandozeile und Rechtsklick-Menü", font=FR(24), fill=MUTED)
-    d.text((x, 760), "(auch in Files unter „Weitere Optionen“ → Sortier-Tools)", font=FR(24), fill=MUTED)
+    d.text((x, 720), "Available via desktop shortcut, command line and right-click menu", font=FR(24), fill=MUTED)
+    d.text((x, 760), "(also in Files under \"Show more options\" → Sortier-Tools)", font=FR(24), fill=MUTED)
     brand_footer(im)
     return im
 
@@ -330,15 +336,15 @@ def slide_files():
 def slide_safe():
     im = base()
     d = ImageDraw.Draw(im)
-    d.text((70, 50), "Sicher & umkehrbar", font=FB(56), fill=(255, 255, 255))
-    d.text((70, 124), "Open Source (MIT) · ein Installer · Backup eingebaut", font=F(28), fill=CYAN)
+    d.text((70, 50), "Safe & reversible", font=FB(56), fill=(255, 255, 255))
+    d.text((70, 124), "Open source (MIT) · one installer · built-in backup", font=F(28), fill=CYAN)
     pts = [
-        ("Nur HKCU + Per-User-Apps", "Keine Systemdateien gepatcht, kein Treiber, kein Dienst außer Windhawk selbst."),
-        ("Automatisches Backup", "Registry, Files, YASB & Cursor werden vor der ersten Änderung gesichert."),
-        ("Ein Klick zum Zurücksetzen", "python installer.py --restore entfernt Styling & stellt alles wieder her."),
-        ("Windhawk-Phase mit UAC", "6 Mods aus gepinntem Commit, lokal kompiliert – keine Fremd-Binaries im Repo."),
-        ("12 Themes, 7 Komponenten", "Akzent, Windhawk, YASB, Files, Sortier-Tools, Cursor, Steelar – frei kombinierbar."),
-        ("GUI + CLI", "Tkinter-Oberfläche oder --theme 08 --components all --yes für Automatisierung."),
+        ("HKCU + per-user apps only", "No system files patched, no driver, no service besides Windhawk itself."),
+        ("Automatic backup", "Registry, Files, YASB and cursors are saved before the first change."),
+        ("One-command rollback", "python installer.py --restore removes the styling and restores everything."),
+        ("UAC only for Windhawk", "6 mods from a pinned commit, compiled locally – no third-party binaries in the repo."),
+        ("12 themes, 7 components", "Accent, Windhawk, YASB, Files, Sortier-Tools, cursors, Steelar – mix as you like."),
+        ("GUI + CLI", "Tkinter interface or --theme 08 --components all --yes for automation."),
     ]
     for i, (title, desc) in enumerate(pts):
         col, row = i % 2, i // 2
@@ -357,11 +363,11 @@ def slide_safe():
 def slide_outro():
     im = base()
     d = ImageDraw.Draw(im)
-    d.text((W // 2, 250), "Bereit für dein Desktop-Upgrade?", font=FB(64), fill=(255, 255, 255), anchor="mm")
-    d.text((W // 2, 380), "github.com/L0stInTheAbyss/abyss-desktop-overhaul", font=FB(46), fill=CYAN, anchor="mm")
-    d.text((W // 2, 480), "git clone  ·  python installer.py  ·  Theme wählen  ·  fertig", font=F(34), fill=(255, 255, 255), anchor="mm")
-    d.text((W // 2, 590), "Release v1.1.1  ·  ZIP-Download  ·  MIT-Lizenz  ·  Open Source", font=FR(28), fill=MUTED, anchor="mm")
-    d.text((W // 2, 680), "Wenn's dir gefällt: Star auf GitHub geben  ·  Issues & Ideen willkommen", font=F(30), fill=PINK, anchor="mm")
+    d.text((W // 2, 250), "Ready for your desktop upgrade?", font=FB(64), fill=(255, 255, 255), anchor="mm")
+    d.text((W // 2, 380), REPO, font=FB(46), fill=CYAN, anchor="mm")
+    d.text((W // 2, 480), "git clone  ·  python installer.py  ·  pick a theme  ·  done", font=F(34), fill=(255, 255, 255), anchor="mm")
+    d.text((W // 2, 590), "Release v1.1.2  ·  ZIP download  ·  MIT license  ·  Open source", font=FR(28), fill=MUTED, anchor="mm")
+    d.text((W // 2, 680), "If you like it: star on GitHub  ·  issues & ideas welcome", font=F(30), fill=PINK, anchor="mm")
     brand_footer(im)
     return im
 
@@ -373,7 +379,7 @@ def synth_music(total_sec: float, path: Path):
     buf = [0.0] * n
     beat = 60.0 / 100.0
     bar = beat * 4
-    roots = [110.00, 87.31, 130.81, 98.00]                     # Am, F, C, G
+    roots = [110.00, 87.31, 130.81, 98.00]
     chords = [[220.00, 261.63, 329.63], [174.61, 220.00, 261.63], [261.63, 329.63, 392.00], [196.00, 246.94, 293.66]]
 
     def add(freq, t0, dur, amp, harmonics, decay=3.0):
@@ -399,19 +405,14 @@ def synth_music(total_sec: float, path: Path):
         t_bar = b * bar
         r = roots[b % 4]
         ch = chords[b % 4]
-        # bass: 8th pulses
         for k in range(8):
             add(r, t_bar + k * beat / 2, beat / 2 * 0.95, 0.115, saw, decay=2.5)
-        # pad chord
         for f in ch:
             add(f, t_bar, bar, 0.028, pad, decay=0.6)
             add(f * 1.004, t_bar, bar, 0.018, pad, decay=0.6)
-        # arp: 16th notes up/down chord
         seq = [ch[0] * 2, ch[1] * 2, ch[2] * 2, ch[1] * 2, ch[0] * 4, ch[2] * 2, ch[1] * 4, ch[2] * 4]
         for k in range(16):
-            f = seq[k % len(seq)]
-            add(f, t_bar + k * beat / 4, beat / 4 * 0.9, 0.042, sq, decay=4.5)
-    # fade in/out & normalize
+            add(seq[k % len(seq)], t_bar + k * beat / 4, beat / 4 * 0.9, 0.042, sq, decay=4.5)
     fin = int(1.5 * sr)
     fout = int(3.0 * sr)
     total = int(total_sec * sr)
@@ -433,22 +434,15 @@ def synth_music(total_sec: float, path: Path):
 
 
 # =========================================================================== main
-def main():
-    theme_font_ok = STEELAR.exists()
-    print("Steelar available:", theme_font_ok)
-    slides = []
-    slides.append((slide_title(), 5.0))
-    slides.append((slide_themes_intro(), 5.5))
+def build(out_dir: Path = OUT_DIR, name: str = "abyss-desktop-overhaul-trailer.mp4", log=print):
+    slides = [(slide_title(), 5.0), (slide_themes_intro(), 5.5)]
     for t in themes.THEMES:
         slides.append((slide_theme(t), 3.3))
-    slides.append((slide_components(), 6.0))
-    slides.append((slide_windhawk(), 6.5))
-    slides.append((slide_files(), 6.5))
-    slides.append((slide_safe(), 6.5))
-    slides.append((slide_outro(), 6.0))
+    slides += [(slide_components(), 6.0), (slide_windhawk(), 6.5), (slide_files(), 6.5), (slide_safe(), 6.5), (slide_outro(), 6.0)]
     total = sum(d for _, d in slides)
-    print("slides:", len(slides), "duration:", round(total, 1), "s")
-
+    log(f"slides: {len(slides)} duration: {total:.1f}s")
+    util_dir = out_dir
+    util_dir.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="ado_video_"))
     concat = []
     for i, (im, dur) in enumerate(slides):
@@ -457,22 +451,24 @@ def main():
         concat.append(f"file '{p.as_posix()}'\nduration {dur}\n")
     concat.append(f"file '{(tmp / f'slide_{len(slides) - 1:03d}.png').as_posix()}'\n")
     (tmp / "slides.txt").write_text("".join(concat), encoding="utf-8")
-
     music = tmp / "music.wav"
     synth_music(total, music)
     import imageio_ffmpeg
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
-    out = OUT_DIR / "abyss-desktop-overhaul-trailer.mp4"
+    out = out_dir / name
     cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(tmp / "slides.txt"),
            "-i", str(music), "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
            "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out)]
-    print("ffmpeg ...")
+    log("ffmpeg ...")
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
-        print(r.stderr[-2000:])
-        sys.exit(1)
-    print("video:", out, round(out.stat().st_size / 1024 / 1024, 2), "MB")
-    # cleanup
+        log(r.stderr[-2000:])
+        raise SystemExit(1)
+    log(f"video: {out} {out.stat().st_size / 1024 / 1024:.2f} MB")
+    # thumbnail from the title card (frame at 2.5 s)
+    thumb = out_dir / "thumbnail.png"
+    subprocess.run([ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-ss", "2.5", "-i", str(out),
+                    "-frames:v", "1", "-vf", "scale=1280:-1", str(thumb)], capture_output=True, text=True)
     for f in tmp.glob("*"):
         try:
             f.unlink()
@@ -482,6 +478,11 @@ def main():
         tmp.rmdir()
     except OSError:
         pass
+    return out, total
+
+
+def main():
+    build()
 
 
 if __name__ == "__main__":

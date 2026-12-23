@@ -22,10 +22,10 @@ per-user apps, so it is fully reversible.
 
 ## 🎬 Video
 
-[![Trailer](https://img.shields.io/badge/▶%20Trailer%20ansehen-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.1.1/abyss-desktop-overhaul-trailer.mp4)
+[![Watch the trailer](https://img.shields.io/badge/▶%20Watch%20trailer-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.1.2/abyss-desktop-overhaul-trailer.mp4)
 
-A 1:21 min German promo trailer (1920×1080, built from the 12 theme previews and feature slides,
-with a synthesized synthwave loop) is available as
+A 1:21 min promo trailer in **English** (1920×1080, built from the 12 theme previews and feature
+slides, with a synthesized synthwave loop) is available as
 [`docs/promo/abyss-desktop-overhaul-trailer.mp4`](docs/promo/abyss-desktop-overhaul-trailer.mp4)
 and as a release asset. YouTube title, description, tags & chapters are ready to copy in
 [`docs/youtube.md`](docs/youtube.md).
