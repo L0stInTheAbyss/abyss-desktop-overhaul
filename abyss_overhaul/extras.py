@@ -129,6 +129,151 @@ def terminal(theme: dict, log=None):
     _patch_profile(Path.home() / "Documents" / "PowerShell" / "Microsoft.PowerShell_profile.ps1", omp_path)
     if log:
         log("Oh My Posh Prompt installiert (neue Terminal-Tabs zeigen ihn).")
+    _install_fastfetch(theme, log)
+    return True
+
+
+FASTFETCH_CFG = {
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {"type": "builtin", "source": "windows", "padding": {"top": 1, "left": 2, "right": 4, "bottom": 1},
+             "color": {"1": "#35e0ff", "2": "#ff5bd0", "3": "#9b8cff", "4": "#ffffff"}},
+    "display": {"separator": "  ›  ", "color": {"keys": "#ff5bd0", "title": "#ffffff", "separator": "#8c86c9", "output": "#ece8ff"},
+                "key": {"width": 12}, "size": {"binary_prefix": False}},
+    "modules": [
+        "title", "separator",
+        {"type": "os", "key": "OS", "keyColor": "#ff5bd0"}, {"type": "host", "key": "PC", "keyColor": "#ff5bd0"},
+        {"type": "kernel", "key": "Kernel", "keyColor": "#35e0ff"}, {"type": "uptime", "key": "Uptime", "keyColor": "#35e0ff"},
+        {"type": "shell", "key": "Shell", "keyColor": "#ff5bd0"}, {"type": "terminal", "key": "Terminal", "keyColor": "#ff5bd0"},
+        {"type": "cpu", "key": "CPU", "keyColor": "#35e0ff"}, {"type": "gpu", "key": "GPU", "keyColor": "#35e0ff"},
+        {"type": "memory", "key": "RAM", "keyColor": "#ff5bd0"}, {"type": "disk", "key": "Disk", "keyColor": "#ff5bd0"},
+        "break", {"type": "colors", "symbol": "circle"},
+    ],
+}
+
+
+def _patch_fastfetch(profile: Path, ff_exe: str):
+    if not profile.parent.exists():
+        return
+    txt = profile.read_text(encoding="utf-8-sig", errors="replace") if profile.exists() else ""
+    start, end = "# >>> Abyss's Desktop Overhaul: fastfetch >>>", "# <<< Abyss's Desktop Overhaul: fastfetch <<<"
+    if start in txt and end in txt:
+        a = txt.index(start); b = txt.index(end) + len(end)
+        txt = (txt[:a] + txt[b:]).rstrip() + "\n"
+    block = (start + "\n"
+             "if ($Host.Name -eq 'ConsoleHost' -and $env:WT_SESSION) {\n"
+             f"    $ffExe = '{ff_exe}'\n"
+             "    if (Test-Path $ffExe) { & $ffExe --config \"$env:APPDATA\\fastfetch\\config.jsonc\" 2>$null }\n"
+             "}\n" + end + "\n")
+    profile.write_text(txt.rstrip() + "\n\n" + block, encoding="utf-8-sig")
+
+
+def _install_fastfetch(theme: dict, log=None):
+    cands = list((LOCAL / "Microsoft" / "WinGet" / "Packages").glob("Fastfetch*/fastfetch.exe"))
+    if not cands:
+        util.winget_install("Fastfetch-cli.Fastfetch", log=log)
+        cands = list((LOCAL / "Microsoft" / "WinGet" / "Packages").glob("Fastfetch*/fastfetch.exe"))
+    if not cands and shutil.which("fastfetch"):
+        exe = shutil.which("fastfetch")
+    elif cands:
+        exe = str(cands[0])
+    else:
+        if log:
+            log("Fastfetch nicht verfügbar – Banner übersprungen.")
+        return False
+    cfg_dir = util.ensure_dir(APPDATA / "fastfetch")
+    cfg = json.loads(json.dumps(FASTFETCH_CFG).replace("#ff5bd0", theme["accent"]).replace("#35e0ff", theme["accent2"]))
+    (cfg_dir / "config.jsonc").write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+    _patch_fastfetch(Path.home() / "Documents" / "WindowsPowerShell" / "Microsoft.PowerShell_profile.ps1", exe)
+    _patch_fastfetch(Path.home() / "Documents" / "PowerShell" / "Microsoft.PowerShell_profile.ps1", exe)
+    if log:
+        log("Fastfetch-Banner installiert (erscheint in neuen Windows-Terminal-Tabs).")
+    return True
+
+
+# =========================================================================== Wallpaper Engine web wallpaper
+def wallpaper(theme: dict, log=None):
+    src = util.ASSETS / "wallpaper_engine"
+    bases = [Path(r"C:\Program Files (x86)\Steam\steamapps\common\wallpaper_engine\projects\myprojects"),
+             Path(r"C:\Program Files\Steam\steamapps\common\wallpaper_engine\projects\myprojects")]
+    base = next((p for p in bases if p.is_dir()), None)
+    if not base:
+        if log:
+            log("Wallpaper Engine nicht gefunden – Web-Wallpaper übersprungen.")
+        return False
+    dst = util.ensure_dir(base / "VaporwaveSapphire")
+    for f in ("index.html", "project.json", "preview.jpg"):
+        shutil.copy2(src / f, dst / f)
+    if log:
+        log(f"Wallpaper-Engine-Web-Wallpaper installiert: {dst} (in Wallpaper Engine unter 'Eigene Projekte' auswählen).")
+    return True
+
+
+# =========================================================================== Files context menu + system cleanup
+def files_integration(log=None):
+    ps = "(Get-AppxPackage *Files* | Where-Object { $_.Name -eq 'Files' } | Select-Object -First 1).InstallLocation"
+    r = subprocess.run(["powershell.exe", "-NoProfile", "-Command", ps], capture_output=True, text=True)
+    loc = (r.stdout or "").strip().splitlines()[-1].strip() if (r.stdout or "").strip() else ""
+    exe = Path(loc) / "Files.exe" if loc else None
+    if not exe or not exe.exists():
+        if log:
+            log("Files.exe nicht gefunden – 'In Files öffnen' übersprungen.")
+        return False
+
+    def delete_tree(path):
+        try:
+            with winreg.OpenKey(HKCU, path, 0, winreg.KEY_ALL_ACCESS) as k:
+                while True:
+                    try:
+                        sub = winreg.EnumKey(k, 0)
+                    except OSError:
+                        break
+                    delete_tree(path + "\\" + sub)
+        except FileNotFoundError:
+            return
+        try:
+            winreg.DeleteKey(HKCU, path)
+        except OSError:
+            pass
+
+    for path, ph in [(r"Software\Classes\Directory\shell\OpenInFiles", "%1"),
+                     (r"Software\Classes\Directory\Background\shell\OpenInFiles", "%V")]:
+        delete_tree(path)
+        with winreg.CreateKeyEx(HKCU, path, 0, winreg.KEY_SET_VALUE) as k:
+            winreg.SetValueEx(k, "", 0, winreg.REG_SZ, "In Files öffnen")
+            winreg.SetValueEx(k, "Icon", 0, winreg.REG_SZ, f'"{exe}",0')
+            winreg.SetValueEx(k, "Position", 0, winreg.REG_SZ, "Top")
+        with winreg.CreateKeyEx(HKCU, path + r"\command", 0, winreg.KEY_SET_VALUE) as k:
+            winreg.SetValueEx(k, "", 0, winreg.REG_SZ, f'"{exe}" "{ph}"')
+    if log:
+        log("Kontextmenü 'In Files öffnen' registriert (Ordner + freie Fläche).")
+    return True
+
+
+def system_cleanup(log=None):
+    adv = r"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
+    clean = {"Start_IrisRecommendations": 0, "ShowRecommendedFilesInStart": 0, "ShowSyncProviderNotifications": 0,
+             "ShowRecent": 0, "ShowFrequent": 0, "LaunchTo": 1}
+    bf = util.BACKUP_DIR / "cleanup.json"
+    if not bf.exists():
+        old = {}
+        for n in clean:
+            try:
+                with winreg.OpenKey(HKCU, adv) as k:
+                    v, t = winreg.QueryValueEx(k, n)
+                    old[n] = {"value": v, "type": t}
+            except Exception:
+                old[n] = {"missing": True}
+        util.save_json(bf, old)
+    done = 0
+    for n, v in clean.items():
+        try:
+            with winreg.CreateKeyEx(HKCU, adv, 0, winreg.KEY_SET_VALUE) as k:
+                winreg.SetValueEx(k, n, 0, winreg.REG_DWORD, v)
+            done += 1
+        except Exception:
+            pass
+    if log:
+        log(f"System-Cleanup: {done}/{len(clean)} Einstellungen gesetzt (Start-Empfehlungen, Verlauf, Dieser PC).")
     return True
 
 

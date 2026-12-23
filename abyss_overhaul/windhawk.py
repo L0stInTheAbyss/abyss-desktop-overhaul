@@ -31,7 +31,22 @@ MODS = [
     ("translucent-windows", "", "brave_backdrop"),
     ("lock-screen-clock-styler", "", "lockclock"),
     ("overhaulded-alt-tab", "", "alttab"),
+    ("explorer-tabs-session-saver-revamped", "", "plain"),
+    ("explorer-zebra-stripes", "", "zebra"),
+    ("explorer-details-better-file-sizes", "", "sizes"),
 ]
+
+
+def zebra_settings(theme: dict):
+    # Explorer List Zebra Stripes: subtle theme-accent striped rows
+    acc = theme["accent"].lstrip("#")
+    return [_dw("useSameThemeSettings", 1), _sz("lightColor", acc), _dw("lightAlphaPercent", 6),
+            _sz("darkColor", acc), _dw("darkAlphaPercent", 6), _dw("cornerRadius", 8)]
+
+
+def sizes_settings():
+    # Better file sizes in Explorer details: MB/GB for large files, folders stay untouched
+    return [_sz("calculateFolderSizes", "disabled"), _dw("sortSizesMixFolders", 1), _sz("disableKbOnlySizes", "1"), _dw("useIecTerms", 0)]
 
 
 def _argb(alpha, rgb):
@@ -161,6 +176,10 @@ def build_payload(theme: dict) -> dict:
             extra = backdrop_settings(theme)
         elif kind == "alttab":
             extra = alt_tab_settings(theme)
+        elif kind == "zebra":
+            extra = zebra_settings(theme)
+        elif kind == "sizes":
+            extra = sizes_settings()
         elif kind == "lockclock":
             # Lock screen clock: cyberpunk HUD style in violet/cyan
             extra = [_sz("clockStyle", "cyberpunk"), _sz("cyberpunkSettings.colorPreset", "violet"),
@@ -179,6 +198,9 @@ def build_payload(theme: dict) -> dict:
         if kind == "brave_backdrop":
             # Translucent Windows would otherwise inject into every process - scope it to brave.exe only
             entry["include"] = ["brave.exe"]
+        if mod_id == "explorer-details-better-file-sizes":
+            # the mod ships with @include * - limit it to File Explorer
+            entry["include"] = ["explorer.exe"]
         mods.append(entry)
     return {"mods": mods, "theme": theme["name"]}
 
@@ -205,7 +227,7 @@ def remove_script(log=None) -> bool:
 param([string]$LogPath)
 $marker = '__PHASE_DONE__'
 function Log([string]$m) { Add-Content -Path $LogPath -Value $m -Encoding UTF8 }
-$ids = @('windows-11-taskbar-styler','windows-11-start-menu-styler','windows-11-file-explorer-styler','windows-11-notification-center-styler','windows-11-settings-styler','window-border-customizer','translucent-taskmgr','taskmgr-tab-slide-animation','brave-acrylic','translucent-windows','lock-screen-clock-styler','overhaulded-alt-tab')
+$ids = @('windows-11-taskbar-styler','windows-11-start-menu-styler','windows-11-file-explorer-styler','windows-11-notification-center-styler','windows-11-settings-styler','window-border-customizer','translucent-taskmgr','taskmgr-tab-slide-animation','brave-acrylic','translucent-windows','lock-screen-clock-styler','overhaulded-alt-tab','explorer-tabs-session-saver-revamped','explorer-zebra-stripes','explorer-details-better-file-sizes')
 $appData = 'C:\ProgramData\Windhawk'
 foreach ($id in $ids) {
     Remove-Item ("HKLM:\SOFTWARE\Windhawk\Engine\Mods\" + $id) -Recurse -Force -ErrorAction SilentlyContinue

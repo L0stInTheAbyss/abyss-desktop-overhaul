@@ -43,7 +43,7 @@ NOTHING in C:\\Windows is patched – everything lives in HKCU, Windhawk and per
   Neon Tokyo Techwear, Ghibli Sky, Vaporwave Sapphire, Frosted Crystal, Sumi-e Midnight,
   Starlight Idol, Aqua Current
 • 7 selectable components: accent · windhawk · yasb · files · sortier · cursors · steelar
-• Windhawk: 12 official mods compiled locally (taskbar, Start menu gradient, Explorer,
+• Windhawk: 15 official mods compiled locally (taskbar, Start menu gradient, Explorer,
   notifications, Settings, window borders, acrylic Task Manager + tab animation, Brave tabs)
 • YASB top bar: clock, weather, media, CPU/RAM/disk, traffic, volume, quick launcher, power
 • Files: details view, folders first, filter bar, sort toolbar, Alt+1…0 shortcuts

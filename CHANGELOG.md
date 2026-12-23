@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.3.0 - 2026-12-24
+
+- **Windows Terminal:** Fastfetch banner (Windows ASCII logo in pink/cyan + system info) in new Windows Terminal PowerShell tabs
+- **YASB top bar:** native Audio Visualizer widget (WASAPI loopback bars between media controls and clock)
+- **Explorer QoL (Windhawk, 3 new mods → 15 total):**
+  - Explorer Tabs Session Saver Revamped (restore Explorer tabs after reopening)
+  - Explorer List Zebra Stripes (subtle theme-accent striped rows in Details/List)
+  - Better file sizes in Explorer details (MB/GB for big files, scoped to explorer.exe)
+- **Wallpaper Engine:** new animated Web wallpaper "Vaporwave Sapphire" (`assets/wallpaper_engine/`),
+  copied to `projects/myprojects/VaporwaveSapphire` by the new `wallpaper` component
+- **Files integration:** "In Files öffnen" context-menu entry for folders & folder backgrounds
+- **System cleanup:** Start recommendations / tips off, Explorer recent & frequent off, Explorer opens This PC
+- Lock screen clock styler stays part of the Windhawk payload; docs updated
+
 ## 1.2.1 - 2026-12-24
 
 - **Fix: random "budum" sounds.** The sound scheme now only uses WindowsLogon, WindowsUnlock, Minimize

@@ -40,7 +40,7 @@ bars:
       height: 46
     widgets:
       left: ["home", "quick_launch", "active_window"]
-      center: ["open_meteo", "media", "clock"]
+      center: ["open_meteo", "media", "audio_visualizer", "clock"]
       right: ["cpu", "memory", "disk", "traffic", "volume", "systray", "power_menu"]
 
 widgets:
@@ -177,6 +177,24 @@ widgets:
         thumbnail_size: 110
         show_source: true
         show_volume_slider: true
+
+  audio_visualizer:
+    type: "yasb.audio_visualizer.AudioVisualizerWidget"
+    options:
+      source: "auto"
+      style: "bars"
+      height: 16
+      smoothness: 60
+      sensitivity: 55
+      auto_gain: true
+      framerate: 60
+      hide_idle: true
+      hide_idle_after: 2000
+      channels: "mono"
+      bars:
+        count: 22
+        width: 2
+        gap: 3
 
   clock:
     type: "yasb.clock.ClockWidget"

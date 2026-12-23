@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vaporwave Sapphire</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0a0726; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+(() => {
+  const cv = document.getElementById('c');
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, DPR = 1, horizon = 0;
+  let stars = [], petals = [], ridges = [];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  function resize() {
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    horizon = Math.round(H * 0.62);
+    buildScene();
+  }
+
+  function buildScene() {
+    stars = [];
+    const n = Math.round((W * H) / 9000);
+    for (let i = 0; i < n; i++) {
+      stars.push({ x: Math.random() * W, y: Math.random() * horizon * 0.8, r: rnd(0.5, 1.8), p: Math.random() * 6.28, s: rnd(0.5, 1.6),
+                   c: Math.random() < 0.3 ? '255,170,235' : (Math.random() < 0.5 ? '170,230,255' : '255,255,255') });
+    }
+    ridges = [];
+    const mk = (baseY, amp, color, seed) => {
+      let s = seed; const rand = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+      const pts = [[0, H]]; const peaks = 22;
+      for (let i = 0; i <= peaks; i++) {
+        const x = (W * i) / peaks;
+        const frac = Math.abs(x - W / 2) / (W / 2);
+        const y = baseY - amp * (0.35 + 0.65 * rand()) * (0.45 + 0.55 * frac);
+        pts.push([x, y]);
+      }
+      pts.push([W, H]);
+      ridges.push({ pts, color });
+    };
+    mk(horizon + H * 0.008, H * 0.16, '#181048', 1234);
+    mk(horizon + H * 0.024, H * 0.105, '#0f0a34', 4321);
+    petals = [];
+    for (let i = 0; i < 26; i++) petals.push(newPetal(true));
+  }
+
+  function newPetal(anywhere) {
+    return { x: anywhere ? Math.random() * W : -30, y: anywhere ? Math.random() * H * 0.9 : Math.random() * H * 0.4,
+             s: rnd(0.6, 1.5), vx: rnd(18, 55), vy: rnd(8, 28), rot: rnd(0, 6.28), vr: rnd(-1.5, 1.5), a: rnd(0.25, 0.65), ph: rnd(0, 6.28) };
+  }
+
+  function draw(t) {
+    const time = t / 1000;
+    // sky
+    const sky = ctx.createLinearGradient(0, 0, 0, horizon);
+    sky.addColorStop(0, '#0a0726'); sky.addColorStop(0.55, '#1f1658'); sky.addColorStop(0.82, '#7a2a9a'); sky.addColorStop(1, '#ff5bd0');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, horizon + 1);
+
+    // stars
+    for (const s of stars) {
+      const tw = 0.55 + 0.45 * Math.sin(time * s.s + s.p);
+      ctx.fillStyle = `rgba(${s.c},${tw})`;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.2832); ctx.fill();
+    }
+
+    // sun
+    const cx = W / 2, cy = horizon - H * 0.16, R = Math.min(W, H) * 0.23;
+    const glow = ctx.createRadialGradient(cx, cy, R * 0.3, cx, cy, R * 2.2);
+    glow.addColorStop(0, 'rgba(255,91,208,0.38)'); glow.addColorStop(1, 'rgba(255,91,208,0)');
+    ctx.fillStyle = glow; ctx.fillRect(cx - R * 2.3, cy - R * 2.3, R * 4.6, R * 4.6);
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.clip();
+    const sg = ctx.createLinearGradient(0, cy - R, 0, cy + R);
+    sg.addColorStop(0, '#ff5bd0'); sg.addColorStop(0.5, '#ff6f9a'); sg.addColorStop(1, '#ffb15c');
+    ctx.fillStyle = sg; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+    // stripes (slowly scrolling)
+    const off = (time * 14) % (R * 0.34);
+    for (let i = 0; i < 9; i++) {
+      const y = cy + R * 0.18 + i * R * 0.13 + off * 0.35;
+      ctx.fillStyle = '#140f45';
+      ctx.fillRect(cx - R, y, R * 2, 4 + i * 1.6);
+    }
+    ctx.restore();
+
+    // mountains
+    for (const r of ridges) { ctx.fillStyle = r.color; ctx.beginPath(); ctx.moveTo(r.pts[0][0], r.pts[0][1]); for (const p of r.pts) ctx.lineTo(p[0], p[1]); ctx.closePath(); ctx.fill(); }
+
+    // ground
+    const gg = ctx.createLinearGradient(0, horizon, 0, H);
+    gg.addColorStop(0, '#120a3a'); gg.addColorStop(1, '#070520');
+    ctx.fillStyle = gg; ctx.fillRect(0, horizon, W, H - horizon);
+
+    // moving perspective grid
+    const vx = W / 2, vy = horizon + 4;
+    ctx.save(); ctx.beginPath(); ctx.rect(0, horizon, W, H - horizon); ctx.clip();
+    ctx.lineWidth = Math.max(1, H / 700);
+    ctx.strokeStyle = 'rgba(53,224,255,0.55)'; ctx.shadowColor = '#35e0ff'; ctx.shadowBlur = 10;
+    // vertical fan (fixed)
+    for (let i = -24; i <= 24; i++) {
+      ctx.beginPath(); ctx.moveTo(vx, vy); ctx.lineTo(vx + i * W * 0.075, H + 40); ctx.stroke();
+    }
+    // horizontal lines moving toward viewer
+    ctx.strokeStyle = 'rgba(255,91,208,0.7)'; ctx.shadowColor = '#ff5bd0';
+    const speed = 1.15, base = 0.002;
+    for (let k = 0; k < 26; k++) {
+      let z = ((k + (time * speed) % 1) / 26);
+      let p = Math.pow(z, 2.25);
+      let y = vy + (H - vy) * p;
+      ctx.globalAlpha = Math.min(1, 0.25 + p * 1.4);
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    ctx.restore();
+    // horizon glow line
+    ctx.save(); ctx.shadowColor = '#ff5bd0'; ctx.shadowBlur = 22; ctx.strokeStyle = 'rgba(255,140,225,0.9)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, horizon); ctx.lineTo(W, horizon); ctx.stroke(); ctx.restore();
+
+    // sakura petals
+    for (const p of petals) {
+      p.ph += 0.02; p.x += p.vx * 0.016 + Math.sin(p.ph) * 0.6; p.y += p.vy * 0.016 + Math.cos(p.ph * 0.7) * 0.3; p.rot += p.vr * 0.016;
+      if (p.x > W + 30 || p.y > H + 30) Object.assign(p, newPetal(false));
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(p.s, p.s);
+      ctx.fillStyle = `rgba(255,150,210,${p.a})`;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(9, -7, 18, 0, 0, 7); ctx.bezierCurveTo(-9, 3, -6, -3, 0, 0); ctx.fill();
+      ctx.restore();
+    }
+
+    // vignette
+    const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(4,3,16,0.55)');
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

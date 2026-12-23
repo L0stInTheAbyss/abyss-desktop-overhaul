@@ -15,6 +15,7 @@ Pick one of 12 anime theme presets and the components you want:
   sounds    Synthesized Vaporwave sound scheme
   spotify   Spicetify theme for Spotify
   discord   Vencord theme for Discord
+  wallpaper  Wallpaper Engine web wallpaper "Vaporwave Sapphire"
 
 Examples:
   python installer.py                                   # GUI
@@ -45,6 +46,7 @@ COMPONENTS = [
     ("sounds", "Sound-Scheme (synthetisierte Vaporwave-Chimes für Logon, Benachrichtigungen, Fenster)"),
     ("spotify", "Spotify-Theme via Spicetify (VaporwaveSapphire)"),
     ("discord", "Discord-Theme via Vencord (Indigo/Pink)"),
+    ("wallpaper", "Wallpaper Engine Web-Wallpaper 'Vaporwave Sapphire' (animiert, eigenes Projekt)"),
 ]
 ALL_IDS = [c[0] for c in COMPONENTS]
 
@@ -89,6 +91,8 @@ def run_install(theme, components, log, opts):
         try:
             files_app.apply(theme, log=log, dual_pane=opts.get("dual_pane", False), shortcuts=True, filter_header=True)
             files_app.shortcut(log)
+            extras.files_integration(log)
+            extras.system_cleanup(log)
             results["files"] = True
         except Exception as e:
             log(f"FEHLER Files: {e}")
@@ -136,6 +140,12 @@ def run_install(theme, components, log, opts):
         except Exception as e:
             log(f"FEHLER Discord: {e}")
             results["discord"] = False
+    if "wallpaper" in components:
+        try:
+            results["wallpaper"] = extras.wallpaper(theme, log)
+        except Exception as e:
+            log(f"FEHLER Wallpaper: {e}")
+            results["wallpaper"] = False
     if "windhawk" in components:
         try:
             results["windhawk"] = windhawk.install(theme, log)

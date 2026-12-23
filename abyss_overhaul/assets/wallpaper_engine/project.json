@@ -1,0 +1,13 @@
+{
+  "contentrating": "Everyone",
+  "description": "Animated synthwave sunset with a neon perspective grid, twinkling stars and drifting sakura petals. Part of Abyss's Desktop Overhaul.",
+  "file": "index.html",
+  "general": {
+    "properties": {},
+    "supportsaudioprocessing": false
+  },
+  "preview": "preview.jpg",
+  "tags": ["Anime", "Sci-Fi", "Relaxing"],
+  "title": "Vaporwave Sapphire",
+  "type": "web"
+}
