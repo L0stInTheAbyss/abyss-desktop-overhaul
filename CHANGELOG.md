@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.5.0 - 2026-12-24
+
+- **Rainmeter "Mond"** skin pack (Clock, Weather, Player, Recycle Bin) configured in Vaporwave colours (pink buttons, Berlin weather, 24 h clock)
+- **Auto-Theme by time of day**: `scripts/auto_theme.py` registers two daily Windows scheduled tasks -
+  08:00 light theme `Sakura Glass (01)`, 20:00 `Vaporwave Sapphire (08)`; `--uninstall` removes them
+- **Expanded neon icon pack**: `scripts/make_icons.py` now generates and registers 10 per-user icons
+  (This PC, Recycle Bin empty/full, Documents, Downloads, Music, Pictures, Videos, Network, Control Panel)
+- **VS Code / Cursor theme** "Abyss Vaporwave" (`extras/vscode/abyss-vaporwave/`): dark indigo UI, pink keywords,
+  cyan functions, mint strings, full terminal ANSI palette
+- Companion apps (installed alongside, not part of the repo build): Twinkle Tray (monitor brightness),
+  EarTrumpet (per-app volume mixer, autostart shortcut), ModernFlyouts, Microsoft PowerToys
+- Not included in this round: audio-reactive wallpaper, theme hotkey, boot logo, Steam Millennium/SteamGridDB,
+  Windhawk Acrylic Color Glows, Nilesoft Shell, Start menu background/account picture, second YASB dock
+
 ## 1.4.0 - 2026-12-24
 
 - **Abyss Theme Switcher** (`switcher.pyw`, desktop shortcut, GUI + CLI): switches the whole desktop live

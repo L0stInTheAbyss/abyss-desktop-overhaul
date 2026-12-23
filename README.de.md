@@ -15,7 +15,7 @@ gerundete **Fenster-Ränder** in der Theme-Farbe und passende Windows-Akzentpale
 
 ## 🎬 Video
 
-[![Trailer ansehen](https://img.shields.io/badge/▶%20Trailer%20ansehen-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.4.0/abyss-desktop-overhaul-trailer.mp4)
+[![Trailer ansehen](https://img.shields.io/badge/▶%20Trailer%20ansehen-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.5.0/abyss-desktop-overhaul-trailer.mp4)
 
 1:21-min-Trailer auf **Englisch** (1920×1080, alle 12 Theme-Vorschaukarten + Feature-Slides, synthetischer Synthwave-Loop):
 [`docs/promo/abyss-desktop-overhaul-trailer.mp4`](docs/promo/abyss-desktop-overhaul-trailer.mp4) ·
@@ -60,6 +60,13 @@ interaktive Galerie: [`docs/gallery.html`](docs/gallery.html).
 | **wallpaper** | **12 animierte Wallpaper-Engine-Web-Wallpapers** – eine Variante pro Theme-Palette (Sonne, bewegtes Neon-Grid, Sterne, Sakura) in `projects\myprojects\Abyss_XX_*` |
 | **switcher** | **Abyss Theme Switcher** als Desktop-Verknüpfung (GUI + CLI): alle 12 Themes live wechseln – Akzent, YASB-Bar, Files, Terminal, Cursor & Wallpaper-Engine-Wallpaper |
 | **screensaver** | **Vaporwave-Screensaver** (`AbyssVaporwave.scr`): Sonne, bewegtes Neon-Grid, Blüten, große Steelar-Uhr + Datum; 10 Min Inaktivität |
+
+### Bonus-Setup in v1.5.0 (auf dem Showcase-Rechner installiert)
+- **Rainmeter „Mond“**-Widgets (Uhr, Wetter, Player, Papierkorb) in Vaporwave-Farben
+- **Auto-Theme nach Uhrzeit**: `scripts/auto_theme.py` – 08:00 `Sakura Glass (01)`, 20:00 `Vaporwave Sapphire (08)` (zwei tägliche Aufgaben; `--uninstall` entfernt sie)
+- **10-teiliges Neon-Icon-Pack**: `scripts/make_icons.py` (Dieser PC, Papierkorb, Dokumente, Downloads, Musik, Bilder, Videos, Netzwerk, Systemsteuerung; pro Benutzer, mit Backup)
+- **VS Code-/Cursor-Theme** „Abyss Vaporwave“: `extras/vscode/abyss-vaporwave/`
+- **Begleit-Apps**: Twinkle Tray (Monitor-Helligkeit), EarTrumpet (Lautstärke pro App), ModernFlyouts (moderne OSDs), Microsoft PowerToys
 
 **Wallpaper:** wird nie angefasst (Wallpaper Engine / eigenes Bild bleibt).
 

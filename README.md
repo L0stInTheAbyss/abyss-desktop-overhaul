@@ -22,7 +22,7 @@ per-user apps, so it is fully reversible.
 
 ## 🎬 Video
 
-[![Watch the trailer](https://img.shields.io/badge/▶%20Watch%20trailer-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.4.0/abyss-desktop-overhaul-trailer.mp4)
+[![Watch the trailer](https://img.shields.io/badge/▶%20Watch%20trailer-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.5.0/abyss-desktop-overhaul-trailer.mp4)
 
 A 1:21 min promo trailer in **English** (1920×1080, built from the 12 theme previews and feature
 slides, with a synthesized synthwave loop) is available as
@@ -77,6 +77,13 @@ Open [`docs/gallery.html`](docs/gallery.html) for the interactive live gallery.*
 | **wallpaper** | **12 animated Wallpaper Engine web wallpapers** – one per theme palette (sunset, moving neon grid, stars, sakura petals) in `projects\myprojects\Abyss_XX_*` |
 | **switcher** | **Abyss Theme Switcher** desktop shortcut (GUI + CLI): switch all 12 themes live – accent, YASB bar, Files, Terminal, cursors & Wallpaper Engine wallpaper |
 | **screensaver** | **Vaporwave Screensaver** (`AbyssVaporwave.scr`): sun, animated neon grid, petals, big Steelar clock + date; 10 min idle |
+
+### Bonus setup in v1.5.0 (installed on the showcase machine)
+- **Rainmeter "Mond"** widgets (clock, weather, player, recycle bin) tuned to the Vaporwave palette
+- **Auto-Theme by time**: `scripts/auto_theme.py` - 08:00 `Sakura Glass (01)`, 20:00 `Vaporwave Sapphire (08)` (two daily scheduled tasks; `--uninstall` removes them)
+- **10-piece neon icon pack**: `scripts/make_icons.py` (This PC, Recycle Bin, Documents, Downloads, Music, Pictures, Videos, Network, Control Panel; per-user, backed up)
+- **VS Code / Cursor theme** "Abyss Vaporwave": `extras/vscode/abyss-vaporwave/`
+- **Companion apps**: Twinkle Tray (monitor brightness), EarTrumpet (per-app volume mixer), ModernFlyouts (modern OSDs), Microsoft PowerToys
 
 ### Start menu, windows & borders
 
