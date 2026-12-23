@@ -15,7 +15,7 @@ gerundete **Fenster-Ränder** in der Theme-Farbe und passende Windows-Akzentpale
 
 ## 🎬 Video
 
-[![Trailer ansehen](https://img.shields.io/badge/▶%20Trailer%20ansehen-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.1.3/abyss-desktop-overhaul-trailer.mp4)
+[![Trailer ansehen](https://img.shields.io/badge/▶%20Trailer%20ansehen-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.2.0/abyss-desktop-overhaul-trailer.mp4)
 
 1:21-min-Trailer auf **Englisch** (1920×1080, alle 12 Theme-Vorschaukarten + Feature-Slides, synthetischer Synthwave-Loop):
 [`docs/promo/abyss-desktop-overhaul-trailer.mp4`](docs/promo/abyss-desktop-overhaul-trailer.mp4) ·
@@ -46,12 +46,17 @@ interaktive Galerie: [`docs/gallery.html`](docs/gallery.html).
 | Komponente | Wirkung |
 |---|---|
 | **accent** | Windows-Akzentfarbe + 8-stufige Palette, Dunkel/Hell, Transparenz, DWM-Kolorierung |
-| **windhawk** | Windhawk + **10 offizielle Mods** (lokal aus gepinnten Quellen kompiliert): Taskbar-, Startmenü-, Explorer-, Benachrichtigungs- & Settings-Styler (Glas-Tint), **Startmenü** mit diagonalem Glas→Akzent2→Akzent-Verlauf, **Window Border Customizer** (saubere, dünne, gerundete Fenster-Ränder in Theme-Farbe – auch maximiert, dezent unfokussiert, für Menüs & Tooltips), **Translucent Task Manager** (Acryl-Task-Manager auf allen Seiten, XAML-Zeilenfont), **Task Manager Tab Slide Animation**, **Brave Acrylic** + **Translucent Windows** (nur für `brave.exe`: gläserne Tab-Leiste, Toolbar & Adressleiste, unscharfe Menüs; Webseiten bleiben deckend). |
+| **windhawk** | Windhawk + **11 offizielle Mods** (lokal aus gepinnten Quellen kompiliert): Taskbar-, Startmenü-, Explorer-, Benachrichtigungs- & Settings-Styler (Glas-Tint), **Startmenü** mit diagonalem Glas→Akzent2→Akzent-Verlauf, **Window Border Customizer** (saubere, dünne, gerundete Fenster-Ränder in Theme-Farbe – auch maximiert, dezent unfokussiert, für Menüs & Tooltips), **Translucent Task Manager** (Acryl-Task-Manager auf allen Seiten, XAML-Zeilenfont), **Task Manager Tab Slide Animation**, **Brave Acrylic** + **Translucent Windows** (nur für `brave.exe`: gläserne Tab-Leiste, Toolbar & Adressleiste, unscharfe Menüs; Webseiten bleiben deckend), **Lock Screen Clock Styler** (Cyberpunk-HUD-Uhr auf dem Sperrbildschirm). |
 | **yasb** | YASB-Top-Bar mit generiertem Stylesheet: Logo/Home-Menü, Schnellsuche (`Alt+Space`), aktives Fenster, Wetter, Medien, Uhr/Kalender, CPU, RAM, Disk, Traffic, Lautstärke, Systray, Power-Menü, Autostart |
 | **files** | Files: Acrylic, Theme-Flächenfarben, Details-Ansicht, Ordner zuerst, Filterleiste, Sortier-Toolbar, **Alt+1…0 Shortcuts** (Name/Datum/Größe/Typ/Richtung/Ordner zuerst/Dateien zuerst/gemischt/Dual-Pane/Filter) |
 | **sortier** | Sortier-Tools: nach Dateityp/Datum sortieren, Top-25-Dateien, Duplikate (MD5 → `_Duplikate`), leere Ordner entfernen, Undo – mit Vorschau & Bestätigung. Desktop-Verknüpfung + Kontextmenü (auch in **Files → Weitere Optionen**) |
 | **cursors** | 15 eigene Cursor pro Theme (Pfeil, Hand, IBeam, Warten, Fadenkreuz, Größenpfeile, Stift …) in Akzent/Sekundärfarben |
 | **steelar** | Steelar-Schrift (frei für private Nutzung, 1001fonts) für Logo & Uhr |
+| **terminal** | Windows Terminal: Theme-Farbschema, Acryl + Mica-Tabs, Oh-My-Posh-Powerline-Prompt (PowerShell-Profil) |
+| **lockscreen** | Synthwave-Sperrbildschirmbild (`Pictures\Lockscreen`) + HUD-Uhr auf dem Sperrbildschirm |
+| **sounds** | Synthetisiertes Vaporwave-Sound-Scheme (Anmelden, Entsperren, Benachrichtigungen, Fenster, Info/Alert, USB) |
+| **spotify** | [Spicetify](https://spicetify.app)-Theme `VaporwaveSapphire` für Spotify (Farben + CSS) |
+| **discord** | Vencord-Theme (Indigo-Glas, Pink/Cyan-Akzente) in `%APPDATA%\Vencord\themes`, automatisch aktiviert |
 
 **Wallpaper:** wird nie angefasst (Wallpaper Engine / eigenes Bild bleibt).
 

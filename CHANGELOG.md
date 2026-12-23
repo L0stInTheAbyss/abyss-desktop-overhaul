@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0 - 2026-12-24
+
+- **New optional components** (all toggleable in GUI & CLI):
+  - `terminal` – Windows Terminal color scheme + acrylic + tab theme + Oh My Posh powerline prompt
+  - `lockscreen` – synthwave lock screen image (CSP) + Lock Screen Clock Styler (cyberpunk HUD, violet)
+  - `sounds` – synthesized Vaporwave sound scheme (logon, unlock, notifications, minimize/maximize, info/alert, devices)
+  - `spotify` – Spicetify theme "VaporwaveSapphire" (color.ini + user.css)
+  - `discord` – Vencord theme (indigo glass, pink/cyan accents) enabled in Vencord settings
+- Windhawk payload now includes **11 official mods** (added Lock Screen Clock Styler)
+- New asset: `abyss_overhaul/assets/lockscreen/vaporwave-sapphire.png`
+
 ## 1.1.3 - 2026-12-24
 
 - **Task Manager:** Translucent Task Manager (acrylic backdrop on all pages, XAML row font, opacity 32 %)

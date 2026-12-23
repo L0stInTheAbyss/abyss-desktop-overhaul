@@ -22,7 +22,7 @@ per-user apps, so it is fully reversible.
 
 ## 🎬 Video
 
-[![Watch the trailer](https://img.shields.io/badge/▶%20Watch%20trailer-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.1.3/abyss-desktop-overhaul-trailer.mp4)
+[![Watch the trailer](https://img.shields.io/badge/▶%20Watch%20trailer-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.2.0/abyss-desktop-overhaul-trailer.mp4)
 
 A 1:21 min promo trailer in **English** (1920×1080, built from the 12 theme previews and feature
 slides, with a synthesized synthwave loop) is available as
@@ -63,12 +63,17 @@ Open [`docs/gallery.html`](docs/gallery.html) for the interactive live gallery.*
 | Component | What it does |
 |---|---|
 | **accent** | Windows accent colour + 8-shade accent palette, dark/light mode, transparency, DWM colourisation, centred taskbar |
-| **windhawk** | Installs [Windhawk](https://windhawk.net) and compiles **10 official mods** from pinned sources: **Taskbar Styler**, **Start Menu Styler** (diagonal glass → accent2 → accent gradient), **File Explorer Styler**, **Notification Center Styler**, **Settings Styler**, **Window Border Customizer** (clean rounded theme-coloured borders for normal, maximized & unfocused windows, menus & tooltips), **Translucent Task Manager** (acrylic Task Manager on all pages, XAML row font), **Task Manager Tab Slide Animation**, **Brave Acrylic** + **Translucent Windows** (scoped to `brave.exe`: glassy Brave tab strip, toolbar & address bar, blurred native menus; web pages stay opaque). |
+| **windhawk** | Installs [Windhawk](https://windhawk.net) and compiles **11 official mods** from pinned sources: **Taskbar Styler**, **Start Menu Styler** (diagonal glass → accent2 → accent gradient), **File Explorer Styler**, **Notification Center Styler**, **Settings Styler**, **Window Border Customizer** (clean rounded theme-coloured borders for normal, maximized & unfocused windows, menus & tooltips), **Translucent Task Manager** (acrylic Task Manager on all pages, XAML row font), **Task Manager Tab Slide Animation**, **Brave Acrylic** + **Translucent Windows** (scoped to `brave.exe`: glassy Brave tab strip, toolbar & address bar, blurred native menus; web pages stay opaque), **Lock Screen Clock Styler** (cyberpunk HUD clock on the lock screen). |
 | **yasb** | [YASB](https://github.com/amnweb/yasb) top bar with generated stylesheet: logo/home menu (Files, Brave, Steam, Terminal, Sortier-Tools, Wallpaper Engine, folders, Settings), quick launcher (`Alt+Space`), active window, weather (Open-Meteo), media controls, clock/calendar, CPU, RAM, disk, traffic, volume, systray, power menu + autostart |
 | **files** | [Files](https://files.community) (files.community): Acrylic backdrop, theme surface colours, Segoe UI Variable, **Details view**, folders first, filter bar, sort toolbar, **Alt+1…0 shortcuts** for Name / Date / Size / Type / direction / folders-first / files-first / mixed / dual-pane / filter |
 | **sortier** | **Sortier-Tools**: sort a folder by file type or date (YYYY-MM), top 25 biggest files, duplicate finder (MD5 → `_Duplikate`), remove empty folders, undo – with preview & confirmation. Desktop shortcut + context menu for folders and folder backgrounds (**also visible in Files → “Show more options”**) |
 | **cursors** | 15 hand-built `.cur` cursors per theme (arrow, hand, I-beam, wait, crosshair, resize arrows, pen, no…) in accent/secondary neon colours |
 | **steelar** | [Steelar](https://www.1001fonts.com/steelar-font.html) display font (free for personal use) for logo & clock |
+| **terminal** | Windows Terminal: theme color scheme, acrylic + Mica tabs, Oh My Posh powerline prompt (PowerShell profile) |
+| **lockscreen** | Synthwave lock screen image (`Pictures\Lockscreen`) + HUD clock on the lock screen |
+| **sounds** | Synthesized Vaporwave sound scheme for logon, unlock, notifications, window actions, info/alert, USB devices |
+| **spotify** | [Spicetify](https://spicetify.app) theme `VaporwaveSapphire` for Spotify (colors + CSS) |
+| **discord** | Vencord theme (indigo glass, pink/cyan accents) in `%APPDATA%\Vencord\themes`, enabled automatically |
 
 ### Start menu, windows & borders
 

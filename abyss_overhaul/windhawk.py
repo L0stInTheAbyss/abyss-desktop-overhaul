@@ -29,6 +29,7 @@ MODS = [
     ("taskmgr-tab-slide-animation", "", "tabs_anim"),
     ("brave-acrylic", "", "brave"),
     ("translucent-windows", "", "brave_backdrop"),
+    ("lock-screen-clock-styler", "", "lockclock"),
 ]
 
 
@@ -145,6 +146,10 @@ def build_payload(theme: dict) -> dict:
             extra = brave_settings()
         elif kind == "brave_backdrop":
             extra = backdrop_settings(theme)
+        elif kind == "lockclock":
+            # Lock screen clock: cyberpunk HUD style in violet/cyan
+            extra = [_sz("clockStyle", "cyberpunk"), _sz("cyberpunkSettings.colorPreset", "violet"),
+                     _dw("cyberpunkSettings.showHeaderBar", 1), _dw("showDateCapsule", 1), _dw("hideDefaultWidgets", 1)]
         if mod_id in ("windows-11-taskbar-styler", "windows-11-file-explorer-styler"):
             # block other XAML diagnostics consumers (TranslucentTB, ExplorerBlurMica, ...) instead of prompting
             extra = extra + [{"name": "xamlDiagnosticsHandling", "value": "block", "type": "sz"}]
@@ -185,7 +190,7 @@ def remove_script(log=None) -> bool:
 param([string]$LogPath)
 $marker = '__PHASE_DONE__'
 function Log([string]$m) { Add-Content -Path $LogPath -Value $m -Encoding UTF8 }
-$ids = @('windows-11-taskbar-styler','windows-11-start-menu-styler','windows-11-file-explorer-styler','windows-11-notification-center-styler','windows-11-settings-styler','window-border-customizer','translucent-taskmgr','taskmgr-tab-slide-animation','brave-acrylic','translucent-windows')
+$ids = @('windows-11-taskbar-styler','windows-11-start-menu-styler','windows-11-file-explorer-styler','windows-11-notification-center-styler','windows-11-settings-styler','window-border-customizer','translucent-taskmgr','taskmgr-tab-slide-animation','brave-acrylic','translucent-windows','lock-screen-clock-styler')
 $appData = 'C:\ProgramData\Windhawk'
 foreach ($id in $ids) {
     Remove-Item ("HKLM:\SOFTWARE\Windhawk\Engine\Mods\" + $id) -Recurse -Force -ErrorAction SilentlyContinue

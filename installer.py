@@ -10,6 +10,11 @@ Pick one of 12 anime theme presets and the components you want:
   sortier   Sortier-Tools + context menu (also in Files -> 'Show more options')
   cursors   matching pink/cyan neon cursor set (.cur)
   steelar   Steelar display font for the top bar (personal use, 1001fonts)
+  terminal  Windows Terminal theme + Oh My Posh prompt
+  lockscreen  Synthwave lock screen image + HUD clock
+  sounds    Synthesized Vaporwave sound scheme
+  spotify   Spicetify theme for Spotify
+  discord   Vencord theme for Discord
 
 Examples:
   python installer.py                                   # GUI
@@ -25,7 +30,7 @@ import threading
 import time
 import traceback
 
-from abyss_overhaul import __version__, cursors, files_app, fonts, registry, sortier, themes, util, windhawk, yasb
+from abyss_overhaul import __version__, cursors, extras, files_app, fonts, registry, sortier, themes, util, windhawk, yasb
 
 COMPONENTS = [
     ("accent", "Windows-Akzent & Modus (Akzentfarbe, Dunkel/Hell, Palette)"),
@@ -35,6 +40,11 @@ COMPONENTS = [
     ("sortier", "Sortier-Tools + Kontextmenü (auch in Files unter 'Weitere Optionen')"),
     ("cursors", "Cursor-Set (Pink/Cyan Neon, passend zum Theme)"),
     ("steelar", "Steelar-Schrift für die Top-Bar (Download, Free for personal use)"),
+    ("terminal", "Windows Terminal + Oh My Posh Prompt (Theme-Farbschema, Acryl, Powerline-Prompt)"),
+    ("lockscreen", "Sperrbildschirm (Synthwave-Bild + HUD-Uhr via Windhawk)"),
+    ("sounds", "Sound-Scheme (synthetisierte Vaporwave-Chimes für Logon, Benachrichtigungen, Fenster)"),
+    ("spotify", "Spotify-Theme via Spicetify (VaporwaveSapphire)"),
+    ("discord", "Discord-Theme via Vencord (Indigo/Pink)"),
 ]
 ALL_IDS = [c[0] for c in COMPONENTS]
 
@@ -96,6 +106,36 @@ def run_install(theme, components, log, opts):
         except Exception as e:
             log(f"FEHLER Cursor: {e}")
             results["cursors"] = False
+    if "terminal" in components:
+        try:
+            results["terminal"] = extras.terminal(theme, log)
+        except Exception as e:
+            log(f"FEHLER Terminal: {e}")
+            results["terminal"] = False
+    if "lockscreen" in components:
+        try:
+            results["lockscreen"] = extras.lockscreen(theme, log)
+        except Exception as e:
+            log(f"FEHLER Sperrbildschirm: {e}")
+            results["lockscreen"] = False
+    if "sounds" in components:
+        try:
+            results["sounds"] = extras.sounds(theme, log)
+        except Exception as e:
+            log(f"FEHLER Sounds: {e}")
+            results["sounds"] = False
+    if "spotify" in components:
+        try:
+            results["spotify"] = extras.spotify(theme, log)
+        except Exception as e:
+            log(f"FEHLER Spotify: {e}")
+            results["spotify"] = False
+    if "discord" in components:
+        try:
+            results["discord"] = extras.discord(theme, log)
+        except Exception as e:
+            log(f"FEHLER Discord: {e}")
+            results["discord"] = False
     if "windhawk" in components:
         try:
             results["windhawk"] = windhawk.install(theme, log)
