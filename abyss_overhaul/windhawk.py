@@ -30,6 +30,7 @@ MODS = [
     ("brave-acrylic", "", "brave"),
     ("translucent-windows", "", "brave_backdrop"),
     ("lock-screen-clock-styler", "", "lockclock"),
+    ("overhaulded-alt-tab", "", "alttab"),
 ]
 
 
@@ -62,6 +63,18 @@ def brave_settings():
             _dw("transparentPageBackground", 0), _dw("blurMenus", 1), _dw("blurPopups", 1),
             _dw("blurSuggestions", 1), _dw("popupOpacity", 62), _dw("hideNativeCaptionButtons", 1),
             _dw("useOnlineSymbolCache", 1), _dw("allowBraveSymbolServerFallback", 0)]
+
+
+def alt_tab_settings(theme: dict):
+    # OverhauldedWin Alt+Tab: frosted indigo cards, cinematic animation
+    g = themes.glass_rgb(theme)
+    card = themes.rgb_to_hex(themes.mix(g, (255, 255, 255), 0.06))
+    selected = themes.rgb_to_hex(themes.mix(g, themes.hex_to_rgb(theme["accent2"]), 0.22))
+    return [_sz("Appearance.Theme", "Dark"), _sz("Appearance.Cards.Normal.Color", card),
+            _sz("Appearance.Cards.Selected.Color", selected), _dw("Appearance.Cards.ExpandSelectedWindow", 1),
+            _sz("Animation.Style", "Cinematic"), _sz("Background.Mode", "frosted"),
+            _dw("Background.FrostedGlass.BlurAmount", theme["blur"]), _sz("Background.FrostedGlass.TintColor", themes.rgb_to_hex(g)),
+            _dw("Background.FrostedGlass.TintOpacity", 26), _dw("Background.FrostedGlass.CornerRadius", max(12, int(theme["radius"]) + 8))]
 
 
 def backdrop_settings(theme: dict):
@@ -146,6 +159,8 @@ def build_payload(theme: dict) -> dict:
             extra = brave_settings()
         elif kind == "brave_backdrop":
             extra = backdrop_settings(theme)
+        elif kind == "alttab":
+            extra = alt_tab_settings(theme)
         elif kind == "lockclock":
             # Lock screen clock: cyberpunk HUD style in violet/cyan
             extra = [_sz("clockStyle", "cyberpunk"), _sz("cyberpunkSettings.colorPreset", "violet"),
@@ -190,7 +205,7 @@ def remove_script(log=None) -> bool:
 param([string]$LogPath)
 $marker = '__PHASE_DONE__'
 function Log([string]$m) { Add-Content -Path $LogPath -Value $m -Encoding UTF8 }
-$ids = @('windows-11-taskbar-styler','windows-11-start-menu-styler','windows-11-file-explorer-styler','windows-11-notification-center-styler','windows-11-settings-styler','window-border-customizer','translucent-taskmgr','taskmgr-tab-slide-animation','brave-acrylic','translucent-windows','lock-screen-clock-styler')
+$ids = @('windows-11-taskbar-styler','windows-11-start-menu-styler','windows-11-file-explorer-styler','windows-11-notification-center-styler','windows-11-settings-styler','window-border-customizer','translucent-taskmgr','taskmgr-tab-slide-animation','brave-acrylic','translucent-windows','lock-screen-clock-styler','overhaulded-alt-tab')
 $appData = 'C:\ProgramData\Windhawk'
 foreach ($id in $ids) {
     Remove-Item ("HKLM:\SOFTWARE\Windhawk\Engine\Mods\" + $id) -Recurse -Force -ErrorAction SilentlyContinue

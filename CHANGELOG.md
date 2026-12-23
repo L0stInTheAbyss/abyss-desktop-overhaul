@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.1 - 2026-12-24
+
+- **Fix: random "budum" sounds.** The sound scheme now only uses WindowsLogon, WindowsUnlock, Minimize
+  and Maximize; Open/Close, notification, system-beep (SystemAsterisk/SystemExclamation) and device
+  events are back to Windows defaults (they fired in the background without any user action)
+- **New Windhawk mod: OverhauldedWin Alt+Tab** – frosted indigo card switcher with cinematic animation
+  (Windhawk payload now covers 12 mods)
+- Docs updated
+
 ## 1.2.0 - 2026-12-24
 
 - **New optional components** (all toggleable in GUI & CLI):

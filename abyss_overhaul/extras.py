@@ -398,10 +398,10 @@ def sounds(theme: dict, log=None):
                 f.seek(0); f.write(raw); f.truncate()
             tmp.unlink(missing_ok=True)
     base = r"AppEvents\Schemes\Apps\.Default"
-    assign = {"WindowsLogon": "logon.wav", "WindowsUnlock": "unlock.wav", "Notification.Default": "notify.wav", "Notification.IM": "notify.wav",
-              "Minimize": "minimize.wav", "Maximize": "maximize.wav", "RestoreUp": "restore_up.wav", "RestoreDown": "restore_down.wav",
-              "SystemAsterisk": "info.wav", "SystemExclamation": "alert.wav", "DeviceConnect": "connect.wav", "DeviceDisconnect": "disconnect.wav",
-              "Open": "maximize.wav", "Close": "minimize.wav"}
+    # Only events that are clearly tied to an explicit user/session action. (Open/Close, notification
+    # and system beep events fire in the background and caused random blips, so they stay at Windows defaults.)
+    assign = {"WindowsLogon": "logon.wav", "WindowsUnlock": "unlock.wav",
+              "Minimize": "minimize.wav", "Maximize": "maximize.wav"}
     bf = util.BACKUP_DIR / "sounds.json"
     if not bf.exists():
         old = {}
@@ -417,5 +417,5 @@ def sounds(theme: dict, log=None):
         with winreg.CreateKeyEx(HKCU, base + "\\" + ev + "\\.Current", 0, winreg.KEY_SET_VALUE) as k:
             winreg.SetValueEx(k, "", 0, winreg.REG_EXPAND_SZ, str(out / fn))
     if log:
-        log("Sound-Scheme gesetzt (Anmelden, Benachrichtigung, Minimieren/Maximieren, Geräte).")
+        log("Sound-Scheme gesetzt (Anmelden, Entsperren, Minimieren, Maximieren).")
     return True
