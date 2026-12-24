@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.10.0 - 2026-12-24
+
+- **9 Millennium plugins installed and enabled** (pinned commits from the official steambrew.app registry):
+  Easy SteamGrid 4.6.3, HLTB for Steam 2.3.0, Steam Librarian 3.0.2, Player Count 1.0.0, Achievement Groups 2.1.1,
+  Collections+ 3.1.3, Easy Restart / Reload for Steam 1.6.0, Recent Chats 0.4.1, Fullscreen Notifications Fix 1.0.1
+- Plugin docs: `docs/steam-plugins.md` (incl. IDs for star-format plugins Size on Disk, Taskbar Download progress,
+  Launch Options Shortcut that must be installed through the Millennium UI)
+- Profile artwork (avatar, avatar frame, profile background/showcases) intentionally untouched
+
 ## 1.9.0 - 2026-12-24
 
 Steam polish round (Misty Pines):
