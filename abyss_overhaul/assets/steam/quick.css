@@ -342,3 +342,38 @@ html, body, #react-root, .DesktopUI, .BasicUI {
   border: 1px solid rgba(141, 191, 232, 0.22) !important;
   border-radius: 10px !important;
 }
+
+/* ==== v1.14: sidebar category headers, grey separator band, activity input ==== */
+/* Category header rows ("FAVORITEN", "HORROR", "OHNE KATEGORIE") */
+.MSDmMwRUhl8- {
+  background: linear-gradient(90deg, rgba(23, 62, 92, 0.82) 40%, rgba(14, 40, 62, 0.40) 100%) !important;
+  color: #cfe6fb !important;
+  border-radius: 8px !important;
+  box-shadow: inset 0 1px 0 rgba(141, 191, 232, 0.12) !important;
+}
+.MSDmMwRUhl8-:hover { background: linear-gradient(90deg, rgba(34, 84, 120, 0.92) 40%, rgba(18, 52, 80, 0.55) 100%) !important; }
+.MSDmMwRUhl8- span, .MSDmMwRUhl8- div { color: #cfe6fb !important; }
+
+/* Grey strip between main nav and page content */
+._1vRnipgcEJM- {
+  background: linear-gradient(90deg, rgba(18, 54, 82, 0.95) 0%, rgba(8, 25, 40, 0.95) 100%) !important;
+  border-bottom: 1px solid rgba(141, 191, 232, 0.22) !important;
+}
+
+/* Activity / comment input box on game pages */
+textarea._3hcvNUmPUSU-, textarea[placeholder^="Sagen Sie etwas"] {
+  background: rgba(9, 30, 48, 0.75) !important;
+  border: 1px solid rgba(141, 191, 232, 0.22) !important;
+  border-radius: 10px !important;
+  color: #eaf4ff !important;
+  caret-color: #8dbfe8 !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25) !important;
+}
+textarea._3hcvNUmPUSU-::placeholder, textarea[placeholder^="Sagen Sie etwas"]::placeholder {
+  color: #9db7cf !important; opacity: 1 !important;
+}
+textarea._3hcvNUmPUSU-:focus, textarea[placeholder^="Sagen Sie etwas"]:focus {
+  border-color: #8dbfe8 !important;
+  box-shadow: 0 0 0 3px rgba(141, 191, 232, 0.16) !important;
+  outline: none !important;
+}

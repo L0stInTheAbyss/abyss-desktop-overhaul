@@ -165,8 +165,8 @@ def startmenu_constants(theme: dict):
     txt = theme["text"].lstrip("#"); mut = theme["muted"].lstrip("#")
     ar, ag, ab = int(a[0:2], 16), int(a[2:4], 16), int(a[4:6], 16)
     return [
-        "PaletteWidth=720", "PaletteHeight=520", "PaletteOffsetY=-150", "PaletteRadius=18", "EdgePadding=12", "RowRadius=10",
-        "WebPaletteRadius=18px", "WebRowRadius=10px",
+        "PaletteWidth=840", "PaletteHeight=680", "PaletteOffsetY=-390", "SearchOffsetY=-390", "PaletteRadius=20", "EdgePadding=12", "RowRadius=10",
+        "WebPaletteRadius=20px", "WebRowRadius=10px",
         f'PaletteBackground=<WindhawkBlur BlurAmount="40" TintColor="#{hx}" TintOpacity="0.86" TintSaturation="{theme["sat"]}" NoiseOpacity="0.010" FallbackColor="#E6{hx}" />',
         f'SearchPaletteBackground=<WindhawkBlur BlurAmount="40" TintColor="#{hx}" TintOpacity="0.88" TintSaturation="{theme["sat"]}" NoiseOpacity="0.010" FallbackColor="#EA{hx}" />',
         f"FlyoutBackground=#F0{hx}", f"PaletteBorder=#66{a}", f"DividerBrush=#33{a}",
@@ -191,7 +191,10 @@ def build_payload(theme: dict) -> dict:
             consts = [f"Base={tint}", f'Accent=<SolidColorBrush Color="{theme["accent"]}" Opacity="1" />']
         else:
             consts = []
-        ctrl = []  # Start menu now uses the Raycast theme (styleConstants), no custom controlStyles needed
+        ctrl = []
+        if mod_id == "windows-11-start-menu-styler":
+            # hide the Windows-style search box of the Raycast start menu
+            ctrl = [{"target": "StartMenu.SearchBoxToggleButton#SearchBoxToggleButton", "styles": ["Visibility=Collapsed"]}]
         extra = []
         if kind == "border":
             extra = border_settings(theme)

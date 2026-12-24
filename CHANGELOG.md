@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.14.0 - 2026-12-24
+
+- **Files instead of Explorer everywhere**: `scripts/set_files_default.py` sets per-user shell verbs for
+  folders (`Folder`), directories (`Directory`), drives (`Drive`) and "Dieser PC" (CLSID ...\shell) to open
+  `files-stable.exe` (with `shell:MyComputerFolder` for This PC); previous values backed up in
+  `backup\files_default.json`. Tested: opening folders, drives and This PC now opens Files.
+- **Raycast Start menu tuned**: panel enlarged to 840x680 and moved to screen centre (`PaletteOffsetY=-390`),
+  the Windows-style search box is hidden (`StartMenu.SearchBoxToggleButton#SearchBoxToggleButton` collapsed) -
+  pure app-launcher panel; `windhawk.py` updated accordingly
+- **Steam quick.css**: sidebar category header rows (`MSDmMwRUhl8-`, e.g. FAVORITEN/HORROR/OHNE KATEGORIE) now
+  navy-blue gradient instead of grey; grey separator band under the main nav (`_1vRnipgcEJM-`) themed;
+  activity/comment textarea (`_3hcvNUmPUSU-`) with navy glass background, ice border and themed placeholder;
+  all merged into `assets/steam/quick.css`
+
 ## 1.13.0 - 2026-12-24
 
 Less Windows 11, more custom look + remaining Steam surfaces themed:
