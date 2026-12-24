@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.12.0 - 2026-12-24
+
+- **New accent tone = the YASB "WINTER" pill blue `#8dbfe8`** (secondary `#b6d5f1`), dark surfaces unchanged
+  (night navy `#081725` / `#0B1D2E`, still no light mode):
+  - Windows accent, YASB bar stylesheet, Files, Terminal and new cursor files (`lonely_winter`) regenerated
+  - Windhawk all 15 mods recompiled with the new accent (Start menu gradient, window borders, notifications, Alt-Tab)
+  - Steam skin (`assets/steam/quick.css`): accent -> `#8dbfe8`, frost highlights -> `#b6d5f1`
+  - 10 icons, screensaver, Rainmeter Mond controls, lock screen `lonely-winter.png`, Vencord `lonely-winter.theme.css`
+    and VS Code / Cursor theme "Abyss Lonely Winter" retinted to the same tone
+- **Brave untouched**: horizontal tabs stay in dark mode (no light theme, no vertical tabs)
+
 ## 1.11.0 - 2026-12-24
 
 **A Lonely Winter** showcase (ice-blue snowy mountains + white snow tree wallpaper, dark mode only) + profile statistics plugins:

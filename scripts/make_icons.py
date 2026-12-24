@@ -19,8 +19,8 @@ from PIL import Image, ImageDraw
 OUT = Path(os.environ["LOCALAPPDATA"]) / "AbyssDesktopOverhaul" / "Icons"
 BK = Path(os.environ["LOCALAPPDATA"]) / "AbyssDesktopOverhaul" / "backup" / "icons.json"
 S = 256
-PINK = (207, 230, 251, 255)
-CYAN = (127, 184, 230, 255)
+PINK = (182, 213, 241, 255)
+CYAN = (141, 191, 232, 255)
 INDIGO = (11, 29, 46, 255)
 PALE = (232, 244, 255, 255)
 WHITE = (255, 255, 255, 255)

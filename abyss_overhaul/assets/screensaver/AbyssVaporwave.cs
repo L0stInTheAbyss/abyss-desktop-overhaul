@@ -81,9 +81,9 @@ namespace AbyssSaver
         {
             Graphics g = e.Graphics; g.SmoothingMode = SmoothingMode.AntiAlias;
             RectangleF r = new RectangleF(0, 0, W, horizon);
-            using (LinearGradientBrush sky = new LinearGradientBrush(r, Color.FromArgb(6, 17, 28), Color.FromArgb(140, 178, 214), 90f))
+            using (LinearGradientBrush sky = new LinearGradientBrush(r, Color.FromArgb(6, 17, 28), Color.FromArgb(141, 188, 226), 90f))
             {
-                ColorBlend cb = new ColorBlend(4); cb.Colors = new[] { Color.FromArgb(6, 16, 27), Color.FromArgb(12, 36, 56), Color.FromArgb(34, 72, 105), Color.FromArgb(140, 178, 214) }; cb.Positions = new[] { 0f, 0.55f, 0.82f, 1f };
+                ColorBlend cb = new ColorBlend(4); cb.Colors = new[] { Color.FromArgb(6, 16, 27), Color.FromArgb(12, 36, 56), Color.FromArgb(34, 72, 105), Color.FromArgb(141, 188, 226) }; cb.Positions = new[] { 0f, 0.55f, 0.82f, 1f };
                 sky.InterpolationColors = cb; g.FillRectangle(sky, 0, 0, W, horizon + 1);
             }
             Random rs = new Random(7);
@@ -97,7 +97,7 @@ namespace AbyssSaver
             using (GraphicsPath gp = new GraphicsPath())
             {
                 gp.AddEllipse(cx - R, cy - R, R * 2, R * 2);
-                using (LinearGradientBrush sun = new LinearGradientBrush(new RectangleF(cx - R, cy - R, R * 2, R * 2), Color.FromArgb(250, 253, 255), Color.FromArgb(176, 208, 236), 90f))
+                using (LinearGradientBrush sun = new LinearGradientBrush(new RectangleF(cx - R, cy - R, R * 2, R * 2), Color.FromArgb(250, 253, 255), Color.FromArgb(186, 214, 240), 90f))
                 { g.FillPath(sun, gp); }
                 g.SetClip(gp);
                 using (SolidBrush cut = new SolidBrush(Color.FromArgb(32, 66, 96)))
@@ -120,7 +120,7 @@ namespace AbyssSaver
             {
                 float z = (k + (t * 1.15f) % 1f) / 26f; float p = (float)Math.Pow(z, 2.25); float y = vy + (H - vy) * p;
                 int al = (int)(Math.Min(1f, 0.25f + p * 1.4f) * 200);
-                using (Pen pp = new Pen(Color.FromArgb(al, 127, 184, 230), Math.Max(1.2f, H / 700f))) g.DrawLine(pp, 0, y, W, y);
+                using (Pen pp = new Pen(Color.FromArgb(al, 141, 191, 232), Math.Max(1.2f, H / 700f))) g.DrawLine(pp, 0, y, W, y);
             }
             using (Pen ph = new Pen(Color.FromArgb(235, 245, 255, 255), 2f)) g.DrawLine(ph, 0, horizon, W, horizon);
             foreach (Petal p in petals)
@@ -138,7 +138,7 @@ namespace AbyssSaver
             StringFormat sf = new StringFormat { Alignment = StringAlignment.Center };
             using (SolidBrush shadow = new SolidBrush(Color.FromArgb(170, 2, 12, 24))) g.DrawString(time, clockFont, shadow, cx + 5, H * 0.13f + 5, sf);
             using (SolidBrush white = new SolidBrush(Color.FromArgb(248, 252, 255, 255))) g.DrawString(time, clockFont, white, cx, H * 0.13f, sf);
-            using (SolidBrush cyBrush = new SolidBrush(Color.FromArgb(240, 158, 205, 245))) g.DrawString(date, dateFont, cyBrush, cx, H * 0.13f + clockFont.GetHeight(g) + 24, sf);
+            using (SolidBrush cyBrush = new SolidBrush(Color.FromArgb(240, 141, 191, 232))) g.DrawString(date, dateFont, cyBrush, cx, H * 0.13f + clockFont.GetHeight(g) + 24, sf);
             using (SolidBrush pk = new SolidBrush(Color.FromArgb(220, 206, 228, 245))) g.DrawString("ABYSS'S DESKTOP OVERHAUL  ·  A LONELY WINTER", smallFont, pk, cx, H - 70, sf);
         }
 

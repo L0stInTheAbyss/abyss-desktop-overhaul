@@ -39,12 +39,12 @@
   --color-accent-3: #153a59 !important;
   --color-accent-4: #1d4d75 !important;
   --color-accent-5: #276392 !important;
-  --color-accent-6: #337bb0 !important;
-  --color-accent-7: #4d92c6 !important;
-  --color-accent-8: #68a8d8 !important;
-  --color-accent-9: #7fb8e6 !important;
-  --color-accent-10: #9ac9ef !important;
-  --color-accent-11: #c2dff8 !important;
+  --color-accent-6: #3c82b8 !important;
+  --color-accent-7: #5a9acb !important;
+  --color-accent-8: #78b1de !important;
+  --color-accent-9: #8dbfe8 !important;
+  --color-accent-10: #a8d0f2 !important;
+  --color-accent-11: #cbe3f8 !important;
   --color-accent-12: #eaf5ff !important;
   --color-accent-contrast: #06111c !important;
 
@@ -56,12 +56,12 @@
   --color-cyan-5: #2a6088 !important;
   --color-cyan-6: #3678a5 !important;
   --color-cyan-7: #4f93c0 !important;
-  --color-cyan-8: #75b2d9 !important;
-  --color-cyan-9: #cfe6fb !important;
-  --color-cyan-10: #def0ff !important;
-  --color-cyan-11: #edf7ff !important;
+  --color-cyan-8: #86bcdf !important;
+  --color-cyan-9: #b6d5f1 !important;
+  --color-cyan-10: #d7e9fb !important;
+  --color-cyan-11: #eaf4fd !important;
   --color-cyan-12: #f8fcff !important;
-  --color-blue-9: #7fb8e6 !important;
+  --color-blue-9: #8dbfe8 !important;
   --color-blue-10: #a9d1f4 !important;
 
   /* Legacy Steam variables */
@@ -75,8 +75,8 @@
 html, body, #react-root, .DesktopUI, .BasicUI {
   background-color: #081725 !important;
   background-image:
-    radial-gradient(1200px 520px at 50% -12%, rgba(207, 230, 251, 0.26), transparent 62%),
-    radial-gradient(1000px 480px at 92% 108%, rgba(127, 184, 230, 0.22), transparent 60%) !important;
+    radial-gradient(1200px 520px at 50% -12%, rgba(182, 213, 241, 0.26), transparent 62%),
+    radial-gradient(1000px 480px at 92% 108%, rgba(141, 191, 232, 0.22), transparent 60%) !important;
   background-attachment: fixed !important;
   color: #eaf4ff !important;
 }
@@ -85,12 +85,12 @@ html, body, #react-root, .DesktopUI, .BasicUI {
 /* top menu bar */
 .d6lC1DgobB8- {
   background: linear-gradient(180deg, #1a3a56 0%, #081725 100%) !important;
-  border-bottom: 1px solid rgba(207, 230, 251, 0.40) !important;
+  border-bottom: 1px solid rgba(182, 213, 241, 0.40) !important;
 }
 /* left game list sidebar */
 .jsz9DAW75D8- {
   background: linear-gradient(180deg, #16344f 0%, #0b1f31 45%, #081725 100%) !important;
-  border-right: 1px solid rgba(127, 184, 230, 0.30) !important;
+  border-right: 1px solid rgba(141, 191, 232, 0.30) !important;
 }
 /* main content pane */
 ._5vCM-W9orgY- { background: #0b1f31 !important; }
@@ -99,7 +99,7 @@ html, body, #react-root, .DesktopUI, .BasicUI {
 }
 /* library home hero + scrolled list backdrop */
 .txLryFC2Jig- {
-  background: linear-gradient(180deg, rgba(127, 184, 230, 0.30) 0%, rgba(18, 44, 66, 0.94) 55%, rgba(8, 23, 37, 0.98) 100%) !important;
+  background: linear-gradient(180deg, rgba(141, 191, 232, 0.30) 0%, rgba(18, 44, 66, 0.94) 55%, rgba(8, 23, 37, 0.98) 100%) !important;
 }
 .-Jz-lDb1AVM- {
   background: linear-gradient(180deg, rgba(24, 58, 86, 0.92) 0%, rgba(13, 35, 54, 0.95) 45%, rgba(8, 23, 37, 0.98) 100%) !important;
@@ -107,40 +107,40 @@ html, body, #react-root, .DesktopUI, .BasicUI {
 
 /* Glacial scrollbars */
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #7fb8e6, #cfe6fb) !important;
+  background: linear-gradient(180deg, #8dbfe8, #b6d5f1) !important;
   border-radius: 8px !important;
 }
 
 /* Selection + links */
-::selection { background: rgba(207, 230, 251, 0.38) !important; color: #06111c !important; }
-a:hover, a:focus { color: #cfe6fb !important; }
+::selection { background: rgba(182, 213, 241, 0.38) !important; color: #06111c !important; }
+a:hover, a:focus { color: #b6d5f1 !important; }
 
 /* ---- A Lonely Winter polish layer (library cards, buttons, inputs, menus) ---- */
-* { scrollbar-color: #cfe6fb #0a2236; }
+* { scrollbar-color: #b6d5f1 #0a2236; }
 
 /* top menu row: brighten labels, glassy hover */
 .d6lC1DgobB8- .S6nGVtyaaOo- { border-radius: 6px; transition: background .15s ease, color .15s ease; }
 .d6lC1DgobB8- .S6nGVtyaaOo- > div { color: #9fc9e2 !important; transition: color .15s ease; }
-.d6lC1DgobB8- .S6nGVtyaaOo-:hover { background: rgba(207, 230, 251, 0.10) !important; }
+.d6lC1DgobB8- .S6nGVtyaaOo-:hover { background: rgba(182, 213, 241, 0.10) !important; }
 .d6lC1DgobB8- .S6nGVtyaaOo-:hover > div { color: #eaf8ff !important; }
 
 /* main nav: glowing cyan active entry */
-._1CKlUMeUypQ-, ._1CKlUMeUypQ- * { color: #cfe6fb !important; text-shadow: 0 0 14px rgba(207, 230, 251, 0.65); }
+._1CKlUMeUypQ-, ._1CKlUMeUypQ- * { color: #b6d5f1 !important; text-shadow: 0 0 14px rgba(182, 213, 241, 0.65); }
 ._7Ncqx72nJZs- { letter-spacing: 0.3px; }
 
 /* sidebar game rows */
 .jsz9DAW75D8- .UKRxXJKPRQ4- { border-radius: 7px; transition: background .12s ease, transform .12s ease; }
-.jsz9DAW75D8- .UKRxXJKPRQ4-:hover { background: linear-gradient(90deg, rgba(127, 184, 230, 0.22), rgba(207, 230, 251, 0.08)) !important; transform: translateX(2px); }
+.jsz9DAW75D8- .UKRxXJKPRQ4-:hover { background: linear-gradient(90deg, rgba(141, 191, 232, 0.22), rgba(182, 213, 241, 0.08)) !important; transform: translateX(2px); }
 .jsz9DAW75D8- .UKRxXJKPRQ4-:hover * { color: #ffffff !important; }
 
 /* sidebar home / collections links */
 .B9s47JCLQwQ- { border-radius: 8px; transition: background .15s ease, color .15s ease; }
-.B9s47JCLQwQ-:hover { background: rgba(207, 230, 251, 0.10) !important; }
+.B9s47JCLQwQ-:hover { background: rgba(182, 213, 241, 0.10) !important; }
 .B9s47JCLQwQ-:hover * { color: #eaf8ff !important; }
 
 /* game tiles: rounded covers with hover lift + cyan glow */
 ._8yMpZzQWXLQ- { border-radius: 14px; transition: transform .18s ease, box-shadow .18s ease, filter .18s ease; }
-._8yMpZzQWXLQ-:hover { transform: translateY(-4px) scale(1.025); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(207, 230, 251, 0.55), 0 0 26px rgba(127, 184, 230, 0.42); }
+._8yMpZzQWXLQ-:hover { transform: translateY(-4px) scale(1.025); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(182, 213, 241, 0.55), 0 0 26px rgba(141, 191, 232, 0.42); }
 ._8yMpZzQWXLQ- .FMp8QXopEyQ-, ._8yMpZzQWXLQ- ._2lU-ntI3l8M- { border-radius: 12px !important; overflow: hidden; }
 
 /* news / "what's new" cards */
@@ -151,30 +151,30 @@ a:hover, a:focus { color: #cfe6fb !important; }
 /* inputs (search, filters) */
 .DialogInput, .DialogTextInputBase {
   background: rgba(4, 18, 31, 0.72) !important;
-  border: 1px solid rgba(207, 230, 251, 0.22) !important;
+  border: 1px solid rgba(182, 213, 241, 0.22) !important;
   border-radius: 999px !important;
   color: #eaf8ff !important;
   transition: border-color .15s ease, box-shadow .15s ease;
 }
-.DialogInput:focus, .DialogTextInputBase:focus { border-color: #cfe6fb !important; box-shadow: 0 0 0 3px rgba(207, 230, 251, 0.16), 0 0 16px rgba(127, 184, 230, 0.25) !important; }
+.DialogInput:focus, .DialogTextInputBase:focus { border-color: #b6d5f1 !important; box-shadow: 0 0 0 3px rgba(182, 213, 241, 0.16), 0 0 16px rgba(141, 191, 232, 0.25) !important; }
 
 /* dropdowns + dialog buttons */
 .DialogDropDown, ._DialogInputContainer {
   background: rgba(8, 30, 48, 0.86) !important;
-  border: 1px solid rgba(207, 230, 251, 0.14) !important;
+  border: 1px solid rgba(182, 213, 241, 0.14) !important;
   border-radius: 8px !important;
   color: #cfeaf8 !important;
   transition: background .15s ease, border-color .15s ease;
 }
-.DialogDropDown:hover { background: rgba(14, 48, 74, 0.96) !important; border-color: rgba(207, 230, 251, 0.5) !important; }
+.DialogDropDown:hover { background: rgba(14, 48, 74, 0.96) !important; border-color: rgba(182, 213, 241, 0.5) !important; }
 .DialogButton { border-radius: 9px !important; border: none !important; letter-spacing: 0.2px; transition: filter .15s ease, box-shadow .15s ease, background .15s ease; }
-.DialogButton.Secondary { background: rgba(9, 36, 56, 0.92) !important; color: #cfeaf8 !important; box-shadow: inset 0 0 0 1px rgba(207, 230, 251, 0.22) !important; }
-.DialogButton.Secondary:hover { background: rgba(20, 64, 96, 0.96) !important; color: #ffffff !important; box-shadow: inset 0 0 0 1px rgba(207, 230, 251, 0.55) !important; }
-.DialogButton.Primary { background: linear-gradient(90deg, #7fb8e6 0%, #cfe6fb 100%) !important; color: #03111c !important; font-weight: 700 !important; box-shadow: 0 0 16px rgba(127, 184, 230, 0.35) !important; }
-.DialogButton.Primary:hover { filter: brightness(1.08); box-shadow: 0 0 22px rgba(207, 230, 251, 0.55) !important; }
+.DialogButton.Secondary { background: rgba(9, 36, 56, 0.92) !important; color: #cfeaf8 !important; box-shadow: inset 0 0 0 1px rgba(182, 213, 241, 0.22) !important; }
+.DialogButton.Secondary:hover { background: rgba(20, 64, 96, 0.96) !important; color: #ffffff !important; box-shadow: inset 0 0 0 1px rgba(182, 213, 241, 0.55) !important; }
+.DialogButton.Primary { background: linear-gradient(90deg, #8dbfe8 0%, #b6d5f1 100%) !important; color: #03111c !important; font-weight: 700 !important; box-shadow: 0 0 16px rgba(141, 191, 232, 0.35) !important; }
+.DialogButton.Primary:hover { filter: brightness(1.08); box-shadow: 0 0 22px rgba(182, 213, 241, 0.55) !important; }
 .DialogButton.Primary.Disabled { filter: grayscale(0.6) brightness(0.7); box-shadow: none !important; }
 
-::selection { background: rgba(207, 230, 251, 0.38) !important; color: #06111c !important; }
+::selection { background: rgba(182, 213, 241, 0.38) !important; color: #06111c !important; }
 
 /* translucent library pane so the misty backdrop glows through */
 ._5vCM-W9orgY- { background: rgba(10, 34, 54, 0.74) !important; }
@@ -182,8 +182,8 @@ a:hover, a:focus { color: #cfe6fb !important; }
 .d6lC1DgobB8- { background: linear-gradient(180deg, rgba(17, 52, 79, 0.94) 0%, rgba(7, 26, 43, 0.96) 100%) !important; }
 html, body, #react-root, .DesktopUI, .BasicUI {
   background-image:
-    radial-gradient(1100px 520px at 52% -10%, rgba(207, 230, 251, 0.30), transparent 60%),
-    radial-gradient(900px 520px at 8% 105%, rgba(127, 184, 230, 0.20), transparent 60%),
-    radial-gradient(900px 520px at 95% 100%, rgba(127, 184, 230, 0.16), transparent 60%),
+    radial-gradient(1100px 520px at 52% -10%, rgba(182, 213, 241, 0.30), transparent 60%),
+    radial-gradient(900px 520px at 8% 105%, rgba(141, 191, 232, 0.20), transparent 60%),
+    radial-gradient(900px 520px at 95% 100%, rgba(141, 191, 232, 0.16), transparent 60%),
     linear-gradient(180deg, #071a2b 0%, #0a2236 45%, #04121f 100%) !important;
 }
