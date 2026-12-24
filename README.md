@@ -1,7 +1,7 @@
 # ✦ Abyss's Desktop Overhaul
 
-[![Release](https://img.shields.io/github/v/release/L0stInTheAbyss/abyss-desktop-overhaul?style=for-the-badge&logo=github&color=ff9fc4)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/latest)
-[![Windows 11](https://img.shields.io/badge/Windows-11-4fa3ff?style=for-the-badge&logo=windows11&logoColor=white)](#requirements)
+[![Release](https://img.shields.io/github/v/release/L0stInTheAbyss/abyss-desktop-overhaul?style=for-the-badge&logo=github&color=22a7ff)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/latest)
+[![Windows 11](https://img.shields.io/badge/Windows-11-7cf3ff?style=for-the-badge&logo=windows11&logoColor=white)](#requirements)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-ffd43b?style=for-the-badge&logo=python&logoColor=1a1030)](#requirements)
 [![License MIT](https://img.shields.io/badge/License-MIT-9b8cff?style=for-the-badge)](LICENSE)
 [![Safe & reversible](https://img.shields.io/badge/Safe%20%26%20reversible-no%20system%20patches-2ea043?style=for-the-badge)](#rollback)
@@ -14,15 +14,15 @@ cursors, clean rounded window borders in your theme colour and a matching Window
 palette. Nothing in `C:\Windows` is patched – everything lives in `HKCU`, Windhawk and
 per-user apps, so it is fully reversible.
 
-![Sakura Glass – UI mockup](docs/screenshots/theme-01.png)
+![Neon Tokyo Techwear – UI mockup](docs/screenshots/theme-06.png)
 
-> UI mockup of the **Sakura Glass** preset (01) – the current showcase look: sky blue, sakura pink, milky glass. Start menu, taskbar and file manager in the theme style.
+> UI mockup of preset **06 Neon Tokyo Techwear** – the palette of the current *Misty Pines* showcase look (pine navy, electric azure, glacial cyan) combined with the custom animated **Misty Pines** forest wallpaper, blue Steam/icon/screensaver skins.
 
 ---
 
 ## 🎬 Video
 
-[![Watch the trailer](https://img.shields.io/badge/▶%20Watch%20trailer-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.7.0/abyss-desktop-overhaul-trailer.mp4)
+[![Watch the trailer](https://img.shields.io/badge/▶%20Watch%20trailer-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.8.0/abyss-desktop-overhaul-trailer.mp4)
 
 A 1:21 min promo trailer in **English** (1920×1080, built from the 12 theme previews and feature
 slides, with a synthesized synthwave loop) is available as
@@ -75,14 +75,15 @@ Open [`docs/gallery.html`](docs/gallery.html) for the interactive live gallery.*
 | **discord** | Vencord theme (indigo glass, pink/cyan accents) in `%APPDATA%\Vencord\themes`, enabled automatically |
 | **wallpaper** | **12 animated Wallpaper Engine web wallpapers** – one per theme palette (sunset, moving neon grid, stars, sakura petals) in `projects\myprojects\Abyss_XX_*` |
 | **switcher** | **Abyss Theme Switcher** desktop shortcut (GUI + CLI): switch all 12 themes live – accent, YASB bar, Files, Terminal, cursors & Wallpaper Engine wallpaper |
-| **screensaver** | **Sakura Screensaver** (`AbyssVaporwave.scr`): pastel sky, pink sun, animated grid, petals, big clock + date; 10 min idle |
+| **screensaver** | **Misty Pines Screensaver** (`AbyssVaporwave.scr`): deep-blue misty night sky, pale moon, dark pine ridges, glowing snow motes, big Steelar clock + date; 10 min idle |
 
-### Bonus setup (showcase machine – current look: Sakura Glass)
-- **Rainmeter "Mond"** widgets (clock, weather, player, recycle bin) tuned to the Sakura palette (dark-indigo text, pink buttons)
-- **10-piece sakura icon pack**: `scripts/make_icons.py` (This PC, Recycle Bin, Documents, Downloads, Music, Pictures, Videos, Network, Control Panel; per-user, backed up)
-- **VS Code / Cursor themes**: "Abyss Sakura" (light, current look) in `extras/vscode/abyss-sakura/` and "Abyss Vaporwave" in `extras/vscode/abyss-vaporwave/`
+### Bonus setup (showcase machine – current look: Misty Pines)
+- **Rainmeter "Mond"** widgets (clock, weather, player, recycle bin) tuned to Misty Pines: white Steelar clock centred above the glowing forest, cyan media controls
+- **10-piece Misty Pines icon pack**: `scripts/make_icons.py` (This PC, Recycle Bin, Documents, Downloads, Music, Pictures, Videos, Network, Control Panel; per-user, backed up)
+- **VS Code / Cursor themes**: "Abyss Misty Pines" (dark pine navy, current look) in `extras/vscode/abyss-misty-pines/`, plus "Abyss Sakura" (`extras/vscode/abyss-sakura/`) and "Abyss Vaporwave" (`extras/vscode/abyss-vaporwave/`)
 - **Companion apps**: Twinkle Tray (monitor brightness), EarTrumpet (per-app volume mixer), ModernFlyouts (modern OSDs), Microsoft PowerToys
-- **Steam Millennium v3.8.0 + Abyss Sakura skin**: `assets/steam/quick.css` (dusk plum library, sakura pink accents, sky-blue highlights, gradient scrollbars); install by extracting the official `millennium-v3.8.0-windows-x86_64.zip` into the Steam folder and copying `quick.css` to `Steam\millennium\config\quick.css`
+- **Steam Millennium v3.8.0 + Abyss Misty Pines skin**: `assets/steam/quick.css` (deep pine-navy library, electric azure accents, glacial-cyan highlights, blue-to-cyan gradient scrollbars); install by extracting the official `millennium-v3.8.0-windows-x86_64.zip` into the Steam folder and copying `quick.css` to `Steam\millennium\config\quick.css`
+- **Misty Pines animated wallpaper**: custom Wallpaper Engine web project `assets/wallpaper_engine/misty_pines/` (foggy blue pine forest, drifting mist, light rays, glowing snow motes) installed to `myprojects\Abyss_MistyPines`; `scripts/make_misty_pines.py` also renders its preview and the `misty-pines.png` lock-screen image
 - **Steam library artwork**: `scripts/steam_grid_covers.py` fills `userdata\<id>\config\grid` with official Steam CDN portraits, heroes and logos for the whole library (SteamGridDB-compatible file layout)
 
 ### Start menu, windows & borders

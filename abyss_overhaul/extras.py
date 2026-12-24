@@ -508,7 +508,8 @@ def discord(theme: dict, log=None):
             d = {}
         enabled = d.get("enabledThemes") if isinstance(d.get("enabledThemes"), list) else []
         # keep only the newly written Abyss theme active among our generated themes
-        enabled = [n for n in enabled if n not in ("vaporwave-sapphire.theme.css",) and n != theme_path.name]
+        generated = {"vaporwave-sapphire.theme.css"} | {th["key"].replace("_", "-") + ".theme.css" for th in themes.THEMES}
+        enabled = [n for n in enabled if n not in generated]
         enabled.append(theme_path.name)
         d["enabledThemes"] = enabled
         settings.write_text(json.dumps(d, indent=4, ensure_ascii=False), encoding="utf-8")
@@ -519,7 +520,7 @@ def discord(theme: dict, log=None):
 
 # =========================================================================== Lock screen
 def lockscreen(theme: dict, log=None):
-    asset = "sakura-glass.png" if theme["key"] == "sakura_glass" else "vaporwave-sapphire.png"
+    asset = {"sakura_glass": "sakura-glass.png", "neon_tokyo_techwear": "misty-pines.png"}.get(theme["key"], "vaporwave-sapphire.png")
     src = util.ASSETS / "lockscreen" / asset
     dst_dir = util.ensure_dir(Path.home() / "Pictures" / "Lockscreen")
     dst = dst_dir / asset

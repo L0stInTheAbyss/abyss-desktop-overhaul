@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.8.0 - 2026-12-24
+
+**Misty Pines** conversion (reference: blue foggy pine forest, glowing snow motes, white Steelar clock):
+
+- Core look switched to preset **06 Neon Tokyo Techwear** palette (electric azure `#22a7ff`, glacial cyan `#7cf3ff`,
+  pine-navy glass, Steelar display font) through `switcher.pyw --theme 06` - accent, YASB bar, Files, Terminal,
+  cursors and Windhawk (all 15 mods recompiled, light-cold tint, new Start gradient/borders/Alt+Tab).
+- **New animated Wallpaper Engine wallpaper "Misty Pines"** (`assets/wallpaper_engine/misty_pines/`,
+  installed to `myprojects/Abyss_MistyPines`): procedural foggy blue spruce forest, cyan haze, light rays,
+  drifting mist banks and 150 glowing snow/light motes; `scripts/make_misty_pines.py` renders the preview,
+  the `misty-pines.png` lock screen and installs/opens the project.
+- **Rainmeter Mond**: white Steelar clock centred over the forest, cyan media controls, shifted layout.
+- **Screensaver** recoloured: deep-blue night sky, pale moon, dark pine ridges, cyan-blue grid, snow motes, white clock.
+- **Icon pack** recoloured to pine navy / azure / glacial cyan (10 icons regenerated).
+- **Steam skin** (`assets/steam/quick.css`): pine-navy library, azure accents, glacial-cyan highlights,
+  azure-to-cyan gradient scrollbars.
+- **Vencord** theme generated for preset 06 (`neon-tokyo-techwear.theme.css`; `discord()` now disables all
+  previously generated Abyss themes cleanly); **lock screen** uses `misty-pines.png`.
+- **VS Code / Cursor theme "Abyss Misty Pines"** (`extras/vscode/abyss-misty-pines/`).
+- YASB logo reads **PINES** / tooltip **MISTY PINES**; docs showcase updated.
+
 ## 1.7.0 - 2026-12-24
 
 Full **Sakura Glass (01)** conversion of the showcase machine and repo assets:

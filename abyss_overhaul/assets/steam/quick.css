@@ -1,116 +1,116 @@
 /* ============================================================
-   Abyss Sakura Glass - Millennium Quick CSS
-   Abyss's Desktop Overhaul (Sakura Glass 01)
-   Dusk plum base + sakura pink accent + sky blue highlights
+   Abyss Misty Pines - Millennium Quick CSS
+   Abyss's Desktop Overhaul (preset 06 palette, Misty Pines look)
+   Deep pine-navy base + electric azure accent + glacial cyan
    NOTE: the library shell rules below target Steam's current
    hashed CSS-module classes; if a Steam update changes them
    only the bonus library skin is lost, nothing breaks.
    ============================================================ */
 :root {
-  /* Neutral / interface surfaces -> dusk plum */
-  --color-dull-1: #140a1e !important;
-  --color-dull-2: #1d102b !important;
-  --color-dull-3: #2a163c !important;
-  --color-dull-4: #341c4c !important;
-  --color-dull-5: #3f235a !important;
-  --color-dull-6: #4a2a69 !important;
-  --color-dull-7: #58347b !important;
-  --color-dull-8: #6c4394 !important;
-  --color-dull-9: #8f5bb5 !important;
-  --color-dull-10: #b98ad8 !important;
-  --color-dull-11: #f2c9e6 !important;
-  --color-dull-12: #fff0f8 !important;
-  --color-greyneutral-1: #140a1e !important;
-  --color-greyneutral-2: #1d102b !important;
-  --color-greyneutral-3: #2a163c !important;
-  --color-greyneutral-4: #341c4c !important;
-  --color-greyneutral-5: #3f235a !important;
-  --color-greyneutral-6: #4a2a69 !important;
-  --color-greyneutral-7: #58347b !important;
-  --color-greyneutral-8: #6c4394 !important;
-  --color-greyneutral-9: #8f5bb5 !important;
-  --color-greyneutral-10: #b98ad8 !important;
-  --color-greyneutral-11: #f2c9e6 !important;
-  --color-greyneutral-12: #fff0f8 !important;
+  /* Neutral / interface surfaces -> pine navy */
+  --color-dull-1: #04121f !important;
+  --color-dull-2: #071a2b !important;
+  --color-dull-3: #0a2236 !important;
+  --color-dull-4: #0d2b42 !important;
+  --color-dull-5: #11344f !important;
+  --color-dull-6: #163f5e !important;
+  --color-dull-7: #1c4b6f !important;
+  --color-dull-8: #255d88 !important;
+  --color-dull-9: #3580b3 !important;
+  --color-dull-10: #5aa8d8 !important;
+  --color-dull-11: #a8d8f0 !important;
+  --color-dull-12: #eaf8ff !important;
+  --color-greyneutral-1: #04121f !important;
+  --color-greyneutral-2: #071a2b !important;
+  --color-greyneutral-3: #0a2236 !important;
+  --color-greyneutral-4: #0d2b42 !important;
+  --color-greyneutral-5: #11344f !important;
+  --color-greyneutral-6: #163f5e !important;
+  --color-greyneutral-7: #1c4b6f !important;
+  --color-greyneutral-8: #255d88 !important;
+  --color-greyneutral-9: #3580b3 !important;
+  --color-greyneutral-10: #5aa8d8 !important;
+  --color-greyneutral-11: #a8d8f0 !important;
+  --color-greyneutral-12: #eaf8ff !important;
 
-  /* Accent -> sakura pink */
-  --color-accent-1: #2a1024 !important;
-  --color-accent-2: #3b1633 !important;
-  --color-accent-3: #551c47 !important;
-  --color-accent-4: #6f255c !important;
-  --color-accent-5: #8a2e70 !important;
-  --color-accent-6: #a63a85 !important;
-  --color-accent-7: #c24a9b !important;
-  --color-accent-8: #e05fb4 !important;
-  --color-accent-9: #ff9fc4 !important;
-  --color-accent-10: #ffb8d4 !important;
-  --color-accent-11: #ffd3e6 !important;
-  --color-accent-12: #fff0f7 !important;
-  --color-accent-contrast: #2a163c !important;
+  /* Accent -> electric azure */
+  --color-accent-1: #041a2e !important;
+  --color-accent-2: #082b46 !important;
+  --color-accent-3: #0c3f63 !important;
+  --color-accent-4: #10547f !important;
+  --color-accent-5: #156b9c !important;
+  --color-accent-6: #1b83bc !important;
+  --color-accent-7: #2096d9 !important;
+  --color-accent-8: #22a7ff !important;
+  --color-accent-9: #3bb6ff !important;
+  --color-accent-10: #6fcbff !important;
+  --color-accent-11: #a9e2ff !important;
+  --color-accent-12: #e2f6ff !important;
+  --color-accent-contrast: #04121f !important;
 
-  /* Secondary palette -> sky blue */
-  --color-cyan-1: #0b1424 !important;
-  --color-cyan-2: #10203a !important;
-  --color-cyan-3: #17335c !important;
-  --color-cyan-4: #1f4a82 !important;
-  --color-cyan-5: #2a62a8 !important;
-  --color-cyan-6: #357dcc !important;
-  --color-cyan-7: #4fa3ff !important;
-  --color-cyan-8: #6fb6ff !important;
-  --color-cyan-9: #7cbcff !important;
-  --color-cyan-10: #9dcdff !important;
-  --color-cyan-11: #c4e2ff !important;
-  --color-cyan-12: #eaf5ff !important;
-  --color-blue-9: #4fa3ff !important;
-  --color-blue-10: #7cbcff !important;
+  /* Secondary palette -> glacial cyan */
+  --color-cyan-1: #041f28 !important;
+  --color-cyan-2: #08303d !important;
+  --color-cyan-3: #0c4456 !important;
+  --color-cyan-4: #105a70 !important;
+  --color-cyan-5: #15738f !important;
+  --color-cyan-6: #1a8dae !important;
+  --color-cyan-7: #20a8cd !important;
+  --color-cyan-8: #2cc6ea !important;
+  --color-cyan-9: #7cf3ff !important;
+  --color-cyan-10: #a0f7ff !important;
+  --color-cyan-11: #c9fbff !important;
+  --color-cyan-12: #e9fdff !important;
+  --color-blue-9: #22a7ff !important;
+  --color-blue-10: #6fcbff !important;
 
   /* Legacy Steam variables */
-  --main-bg-color: #2a163c !important;
-  --main-dark-bg-color: #140a1e !important;
-  --main-light-bg-color: #4a2a69 !important;
-  --header-bg-color: rgba(42, 22, 60, 0.92) !important;
+  --main-bg-color: #0a2236 !important;
+  --main-dark-bg-color: #04121f !important;
+  --main-light-bg-color: #163f5e !important;
+  --header-bg-color: rgba(7, 26, 43, 0.92) !important;
 }
 
-/* Overall window backdrop: soft sakura dusk glow */
+/* Overall window backdrop: misty blue forest glow */
 html, body, #react-root, .DesktopUI, .BasicUI {
-  background-color: #1d102b !important;
+  background-color: #071a2b !important;
   background-image:
-    radial-gradient(1200px 520px at 12% -8%, rgba(255, 159, 196, 0.22), transparent 62%),
-    radial-gradient(1000px 480px at 92% 108%, rgba(79, 163, 255, 0.18), transparent 60%) !important;
+    radial-gradient(1200px 520px at 50% -12%, rgba(124, 243, 255, 0.24), transparent 62%),
+    radial-gradient(1000px 480px at 92% 108%, rgba(34, 167, 255, 0.20), transparent 60%) !important;
   background-attachment: fixed !important;
-  color: #fff0f8 !important;
+  color: #eaf8ff !important;
 }
 
 /* ---- Desktop library shell (current Steam client) ---- */
 /* top menu bar */
 .d6lC1DgobB8- {
-  background: linear-gradient(180deg, #3f235a 0%, #2a163c 100%) !important;
-  border-bottom: 1px solid rgba(255, 159, 196, 0.42) !important;
+  background: linear-gradient(180deg, #11344f 0%, #071a2b 100%) !important;
+  border-bottom: 1px solid rgba(124, 243, 255, 0.38) !important;
 }
 /* left game list sidebar */
 .jsz9DAW75D8- {
-  background: linear-gradient(180deg, #3a1f52 0%, #2a163c 45%, #1d102b 100%) !important;
-  border-right: 1px solid rgba(79, 163, 255, 0.28) !important;
+  background: linear-gradient(180deg, #0e3350 0%, #0a2236 45%, #071a2b 100%) !important;
+  border-right: 1px solid rgba(34, 167, 255, 0.28) !important;
 }
 /* main content pane */
-._5vCM-W9orgY- { background: #2a163c !important; }
+._5vCM-W9orgY- { background: #0a2236 !important; }
 .CejrUD0B-k8-._4jbG0oe2QO4- {
-  background: linear-gradient(180deg, #4b2668 0%, #341c4c 42%, #1d102b 100%) !important;
+  background: linear-gradient(180deg, #103f5e 0%, #0a2236 42%, #071a2b 100%) !important;
 }
 /* library home hero + scrolled list backdrop */
 .txLryFC2Jig- {
-  background: linear-gradient(180deg, rgba(255, 159, 196, 0.34) 0%, rgba(63, 35, 90, 0.92) 55%, rgba(29, 16, 43, 0.98) 100%) !important;
+  background: linear-gradient(180deg, rgba(60, 183, 255, 0.30) 0%, rgba(13, 43, 66, 0.94) 55%, rgba(7, 26, 43, 0.98) 100%) !important;
 }
 .-Jz-lDb1AVM- {
-  background: linear-gradient(180deg, rgba(63, 35, 90, 0.92) 0%, rgba(42, 22, 60, 0.95) 45%, rgba(29, 16, 43, 0.98) 100%) !important;
+  background: linear-gradient(180deg, rgba(16, 63, 94, 0.92) 0%, rgba(10, 34, 54, 0.95) 45%, rgba(7, 26, 43, 0.98) 100%) !important;
 }
 
-/* Neon sakura scrollbars */
+/* Glacial scrollbars */
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #ff9fc4, #4fa3ff) !important;
+  background: linear-gradient(180deg, #22a7ff, #7cf3ff) !important;
   border-radius: 8px !important;
 }
 
 /* Selection + links */
-::selection { background: rgba(255, 159, 196, 0.50) !important; color: #fff !important; }
-a:hover, a:focus { color: #4fa3ff !important; }
+::selection { background: rgba(124, 243, 255, 0.38) !important; color: #fff !important; }
+a:hover, a:focus { color: #7cf3ff !important; }
