@@ -1,5 +1,5 @@
 """Optional extras: Windows Terminal + Oh My Posh, Spotify (Spicetify), Discord (Vencord theme),
-lock screen (synthwave image + CSP), and a synthesized Vaporwave sound scheme."""
+and lock screen (synthwave image + CSP)."""
 from __future__ import annotations
 
 import json
@@ -525,94 +525,4 @@ def lockscreen(theme: dict, log=None):
         winreg.SetValueEx(k, "LockScreenImageUrl", 0, winreg.REG_SZ, str(dst))
     if log:
         log("Sperrbildschirm-Bild gesetzt (erscheint beim nächsten Sperren/Abmelden).")
-    return True
-
-
-# =========================================================================== Sound scheme
-def _wav(notes, total, peak=0.62, sr=44100):
-    n = int(total * sr)
-    buf = [0.0] * n
-    for (freq, start, dur, amp, kind) in notes:
-        i0 = int(start * sr); m = int(dur * sr)
-        for k in range(m):
-            t = k / sr
-            if kind == "bell":
-                env = min(1.0, t / 0.004) * math.exp(-5.5 * t / dur)
-                s = (math.sin(2 * math.pi * freq * t) + 0.38 * math.sin(2 * math.pi * freq * 2.01 * t) * math.exp(-2.0 * t / dur)
-                     + 0.16 * math.sin(2 * math.pi * freq * 3.02 * t) * math.exp(-3.5 * t / dur))
-            elif kind == "soft":
-                env = min(1.0, t / 0.01) * math.exp(-3.2 * t / dur)
-                s = math.sin(2 * math.pi * freq * t) + 0.22 * math.sin(2 * math.pi * freq * 2 * t) + 0.08 * math.sin(2 * math.pi * freq * 3 * t)
-            elif kind == "down":
-                env = min(1.0, t / 0.008) * math.exp(-4.5 * t / dur)
-                s = math.sin(2 * math.pi * freq * t) + 0.12 * math.sin(2 * math.pi * freq * 1.5 * t)
-            else:
-                env = min(1.0, t / 0.008) * math.exp(-3.4 * t / dur)
-                s = (math.sin(2 * math.pi * freq * t) + 0.30 * math.sin(2 * math.pi * freq * 2 * t) * math.exp(-1.5 * t / dur)
-                     + 0.10 * math.sin(2 * math.pi * freq * 3 * t))
-            if i0 + k < n:
-                buf[i0 + k] += s * env * amp
-    mx = max(1e-9, max(abs(v) for v in buf)); gain = peak / mx
-    frames = bytearray(); fade = int(0.03 * sr)
-    for i, v in enumerate(buf):
-        v *= gain
-        if i > n - fade:
-            v *= (n - i) / fade
-        frames += struct.pack("<h", int(max(-1.0, min(1.0, v)) * 32000))
-    return frames
-
-
-def sounds(theme: dict, log=None):
-    out = util.ensure_dir(util.DATA_DIR / "Sounds")
-    A4, Cs5, E5, A5, B5, C6, D5, E6, G5, G6, F4 = 440.0, 554.37, 659.25, 880.0, 987.77, 1046.5, 587.33, 1318.51, 783.99, 1567.98, 349.23
-    defs = {
-        "logon.wav": ([(A4, 0, .7, .55, "pluck"), (Cs5, .13, .7, .55, "pluck"), (E5, .26, .75, .58, "pluck"), (A5, .40, 1.05, .72, "bell"), (E6, .58, .85, .30, "bell"), (A5, .66, 1.1, .22, "soft")], 1.95),
-        "unlock.wav": ([(E5, 0, .45, .55, "bell"), (A5, .11, .75, .65, "bell"), (E6, .22, .5, .18, "bell")], 1.0),
-        "notify.wav": ([(B5, 0, .30, .55, "bell"), (E6, .09, .5, .62, "bell")], 0.65),
-        "minimize.wav": ([(G5, 0, .16, .5, "down"), (D5, .06, .20, .5, "down")], 0.30),
-        "maximize.wav": ([(D5, 0, .16, .5, "down"), (G5, .06, .22, .5, "down")], 0.32),
-        "restore_up.wav": ([(D5, 0, .13, .45, "down"), (G5, .05, .13, .45, "down"), (B5, .10, .22, .5, "down")], 0.36),
-        "restore_down.wav": ([(B5, 0, .13, .45, "down"), (G5, .05, .13, .45, "down"), (D5, .10, .22, .5, "down")], 0.36),
-        "error.wav": ([(A4 * .9, 0, .30, .6, "down"), (F4, .16, .42, .6, "down")], 0.62),
-        "info.wav": ([(C6, 0, .35, .5, "bell"), (G6, .10, .35, .32, "bell")], 0.50),
-        "alert.wav": ([(E5, 0, .28, .55, "bell"), (B5, .13, .42, .55, "bell")], 0.58),
-        "connect.wav": ([(C6, 0, .14, .45, "down"), (G6, .07, .24, .45, "down")], 0.34),
-        "disconnect.wav": ([(G6, 0, .14, .42, "down"), (C6, .07, .24, .42, "down")], 0.34),
-    }
-    for name, (notes, total) in defs.items():
-        frames = _wav(notes, total)
-        target = out / name
-        tmp = out / (name + ".tmp")
-        with wave.open(str(tmp), "wb") as w:
-            w.setnchannels(1); w.setsampwidth(2); w.setframerate(44100)
-            w.writeframes(frames)
-        try:
-            os.replace(tmp, target)
-        except OSError:
-            # target may be memory-mapped by Windows (truncate via O_TRUNC fails) -> overwrite in place
-            raw = tmp.read_bytes()
-            with open(target, "r+b") as f:
-                f.seek(0); f.write(raw); f.truncate()
-            tmp.unlink(missing_ok=True)
-    base = r"AppEvents\Schemes\Apps\.Default"
-    # Only events that are clearly tied to an explicit user/session action. (Open/Close, notification
-    # and system beep events fire in the background and caused random blips, so they stay at Windows defaults.)
-    assign = {"WindowsLogon": "logon.wav", "WindowsUnlock": "unlock.wav",
-              "Minimize": "minimize.wav", "Maximize": "maximize.wav"}
-    bf = util.BACKUP_DIR / "sounds.json"
-    if not bf.exists():
-        old = {}
-        for ev in assign:
-            try:
-                with winreg.OpenKey(HKCU, base + "\\" + ev + "\\.Current") as k:
-                    v, t = winreg.QueryValueEx(k, "")
-                    old[ev] = {"value": v, "type": t}
-            except Exception:
-                old[ev] = {"missing": True}
-        util.save_json(bf, old)
-    for ev, fn in assign.items():
-        with winreg.CreateKeyEx(HKCU, base + "\\" + ev + "\\.Current", 0, winreg.KEY_SET_VALUE) as k:
-            winreg.SetValueEx(k, "", 0, winreg.REG_EXPAND_SZ, str(out / fn))
-    if log:
-        log("Sound-Scheme gesetzt (Anmelden, Entsperren, Minimieren, Maximieren).")
     return True

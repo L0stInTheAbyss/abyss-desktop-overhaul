@@ -22,7 +22,7 @@ per-user apps, so it is fully reversible.
 
 ## 🎬 Video
 
-[![Watch the trailer](https://img.shields.io/badge/▶%20Watch%20trailer-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.6.0/abyss-desktop-overhaul-trailer.mp4)
+[![Watch the trailer](https://img.shields.io/badge/▶%20Watch%20trailer-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.6.1/abyss-desktop-overhaul-trailer.mp4)
 
 A 1:21 min promo trailer in **English** (1920×1080, built from the 12 theme previews and feature
 slides, with a synthesized synthwave loop) is available as
@@ -71,7 +71,6 @@ Open [`docs/gallery.html`](docs/gallery.html) for the interactive live gallery.*
 | **steelar** | [Steelar](https://www.1001fonts.com/steelar-font.html) display font (free for personal use) for logo & clock |
 | **terminal** | Windows Terminal: theme color scheme, acrylic + Mica tabs, Oh My Posh powerline prompt and a Fastfetch banner (Windows logo in pink/cyan + system info) in new tabs |
 | **lockscreen** | Synthwave lock screen image (`Pictures\Lockscreen`) + HUD clock on the lock screen |
-| **sounds** | Synthesized Vaporwave sound scheme for logon, unlock, minimize and maximize only (no background blips) |
 | **spotify** | [Spicetify](https://spicetify.app) theme `VaporwaveSapphire` for Spotify (colors + CSS) |
 | **discord** | Vencord theme (indigo glass, pink/cyan accents) in `%APPDATA%\Vencord\themes`, enabled automatically |
 | **wallpaper** | **12 animated Wallpaper Engine web wallpapers** – one per theme palette (sunset, moving neon grid, stars, sakura petals) in `projects\myprojects\Abyss_XX_*` |

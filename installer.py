@@ -12,7 +12,6 @@ Pick one of 12 anime theme presets and the components you want:
   steelar   Steelar display font for the top bar (personal use, 1001fonts)
   terminal  Windows Terminal theme + Oh My Posh prompt
   lockscreen  Synthwave lock screen image + HUD clock
-  sounds    Synthesized Vaporwave sound scheme
   spotify   Spicetify theme for Spotify
   discord   Vencord theme for Discord
   wallpaper  12 Wallpaper Engine web wallpapers (one per theme)
@@ -45,7 +44,6 @@ COMPONENTS = [
     ("steelar", "Steelar-Schrift für die Top-Bar (Download, Free for personal use)"),
     ("terminal", "Windows Terminal + Oh My Posh Prompt (Theme-Farbschema, Acryl, Powerline-Prompt)"),
     ("lockscreen", "Sperrbildschirm (Synthwave-Bild + HUD-Uhr via Windhawk)"),
-    ("sounds", "Sound-Scheme (synthetisierte Vaporwave-Chimes für Logon, Benachrichtigungen, Fenster)"),
     ("spotify", "Spotify-Theme via Spicetify (VaporwaveSapphire)"),
     ("discord", "Discord-Theme via Vencord (Indigo/Pink)"),
     ("wallpaper", "12 Wallpaper-Engine-Web-Wallpapers (eine animierte Variante pro Theme)"),
@@ -126,12 +124,6 @@ def run_install(theme, components, log, opts):
         except Exception as e:
             log(f"FEHLER Sperrbildschirm: {e}")
             results["lockscreen"] = False
-    if "sounds" in components:
-        try:
-            results["sounds"] = extras.sounds(theme, log)
-        except Exception as e:
-            log(f"FEHLER Sounds: {e}")
-            results["sounds"] = False
     if "spotify" in components:
         try:
             results["spotify"] = extras.spotify(theme, log)

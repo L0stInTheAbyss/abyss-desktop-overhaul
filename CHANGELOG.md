@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.1 - 2026-12-24
+
+- **Removed the custom sound scheme** (`sounds` component): Windows default sounds restored
+  (Windows Logon, Windows Unlock; Minimize/Maximize silent as before), generated WAV folder deleted,
+  `sounds` dropped from installer/README/docs
+
 ## 1.6.0 - 2026-12-24
 
 - **Steam Millennium v3.8.0** (open-source Steam modding framework) installed into the Steam folder
