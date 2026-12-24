@@ -3,7 +3,7 @@
 Misty Pines look for Steam: Millennium with the quick.css skin, library artwork and the plugins below.
 Profile artwork (avatar, avatar frame, profile background/showcases) is intentionally left untouched.
 
-## Installed Millennium plugins (v1.11.0 - 15 plugins)
+## Installed Millennium plugins (v1.12.1 - 10 general-purpose plugins)
 
 | Plugin | Version | ID (steambrew.app/plugins) | What it adds |
 |---|---|---|---|
@@ -16,16 +16,7 @@ Profile artwork (avatar, avatar frame, profile background/showcases) is intentio
 | **Easy Restart / Reload for Steam** | 1.6.0 | `af2b8c89d682` | Restart / Reload UI entries in the Steam menu |
 | **Recent Chats** | 0.4.1 | `702184fff38e` | Recent conversations in the Friends window |
 | **Fullscreen Notifications Fix** | 1.0.1 | `84b2f76a6f1a` | Steam notifications while fullscreen non-Steam apps are focused |
-
-### Profile statistics plugins (v1.11.0; avatar / profile artwork untouched)
-| Plugin | Version | ID | What it adds |
-|---|---|---|---|
-| **FaceIt Stats** | - | `57c553750f61` | FaceIt statistics on Steam profiles |
-| **Leetify Extension** | 2.2.3 | `ee88f1c52005` | Leetify CS2 stats on profiles |
-| **CSStats.gg Extension** | 1.1.3 | `5a3b3a83840f` | CSStats.gg integration on profiles |
-| **CS2 Profile Stats** | 0.4.5 | `1013755aa494` | Leetify / FaceIt / Steam CS2 stats on profiles |
-| **CSWatch Plugin** | 1.0.0 | `c0f9737e4a5b` | CSWat.ch button on profiles |
-| **Dota 2 Stats** | 2.0.0 | `f73f8fd41cdd` | Dota 2 statistics on profiles |
+| **Sortium** | 2.2.1 | `3ea0f87035a7` | Advanced library sorting based on global completion metrics |
 
 Plugins live in `Steam\millennium\plugins\<name>\` and are enabled in `Steam\millennium\config\config.json`
 under `plugins.enabledPlugins`.
@@ -45,3 +36,7 @@ These are distributed as compressed `.star` bundles and have to be installed thr
 - Startup movie: `abyss_overhaul\assets\steam\misty_pines_startup.webm` → `Steam\steamui\movies\misty_pines_startup.webm`
   (rendered by `scripts/make_startup_movie.py`)
 - Library artwork: `scripts/steam_grid_covers.py` fills `userdata\<id>\config\grid\`
+
+## Removed game-specific profile plugins
+FaceIt Stats, Leetify Extension, CSStats.gg Extension, CS2 Profile Stats, CSWatch Plugin and Dota 2 Stats (all CS / Dota-only)
+were removed in v1.12.1. General stats are covered by Achievement Groups (SteamHunters), HLTB, Player Count and Sortium.

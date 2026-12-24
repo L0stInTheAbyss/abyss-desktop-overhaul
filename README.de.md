@@ -17,7 +17,7 @@ gerundete **Fenster-Ränder** in der Theme-Farbe und passende Windows-Akzentpale
 
 ## 🎬 Video
 
-[![Trailer ansehen](https://img.shields.io/badge/▶%20Trailer%20ansehen-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.12.0/abyss-desktop-overhaul-trailer.mp4)
+[![Trailer ansehen](https://img.shields.io/badge/▶%20Trailer%20ansehen-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.12.1/abyss-desktop-overhaul-trailer.mp4)
 
 1:21-min-Trailer auf **Englisch** (1920×1080, alle 12 Theme-Vorschaukarten + Feature-Slides, synthetischer Synthwave-Loop):
 [`docs/promo/abyss-desktop-overhaul-trailer.mp4`](docs/promo/abyss-desktop-overhaul-trailer.mp4) ·
@@ -70,7 +70,7 @@ interaktive Galerie: [`docs/gallery.html`](docs/gallery.html).
 - **Steam Millennium v3.8.0 + Abyss-A-Lonely-Winter-Skin (aufpoliert)**: `assets/steam/quick.css` - tiefe Nachtblau-Bibliothek, Gletscherblau-Akzente, Frostweiß-Highlights, halbtransparente Glasflächen, abgerundete Cover mit Hover-Lift + Frost-Glow, leuchtender aktiver Nav-Eintrag, Pill-Suchfelder, Navy-Dropdowns, Gletscherblau-zu-Frost-Gradient-Buttons, Glas-Hover für Seitenleisten-Zeilen/Menüpunkte, Gradient-Scrollbars
 - **Misty-Pines-Steam-Startvideo**: `assets/steam/misty_pines_startup.webm` (VP9, 1280x720, 6,8 s, 525 KB) gerendert mit `scripts/make_startup_movie.py` - ziehender Nebel, leuchtende Schneepartikel und animierter Steelar-Titel „MISTY PINES“; installiert unter `Steam\steamui\movies\misty_pines_startup.webm`; Installation durch Entpacken des offiziellen `millennium-v3.8.0-windows-x86_64.zip` in den Steam-Ordner und Kopieren von `quick.css` nach `Steam\millennium\config\quick.css`
 - **Animiertes Misty-Pines-Wallpaper**: eigenes Wallpaper-Engine-Web-Projekt `assets/wallpaper_engine/misty_pines/` (dunstiger blauer Tannenwald, ziehender Nebel, Lichtstrahlen, leuchtende Schneepartikel) installiert nach `myprojects\Abyss_MistyPines`; `scripts/make_misty_pines.py` rendert außerdem Preview und das Sperrbild `misty-pines.png`
-- **15 Millennium-Plugins** (Details: [`docs/steam-plugins.md`](docs/steam-plugins.md)): Easy SteamGrid (SGDB-Button), HLTB for Steam, Steam Librarian, Player Count, Achievement Groups, Collections+, Easy Restart / Reload, Recent Chats, Fullscreen Notifications Fix + **Profil-Statistiken** (FaceIt Stats, Leetify Extension, CSStats.gg Extension, CS2 Profile Stats, CSWatch Plugin, Dota 2 Stats) - Avatar / Profil-Artwork bleibt unangetastet
+- **10 Millennium-Plugins** (Details: [`docs/steam-plugins.md`](docs/steam-plugins.md)): Easy SteamGrid (SGDB-Button), HLTB for Steam, Steam Librarian, Player Count, Achievement Groups (SteamHunters), Collections+, Easy Restart / Reload, Recent Chats, Fullscreen Notifications Fix, Sortium (Bibliotheks-Sortierung nach Completion-Metriken) - keine CS-/Dota-only-Profil-Plugins; Avatar / Profil-Artwork bleibt unangetastet
 - **Steam-Bibliotheks-Artworks**: `scripts/steam_grid_covers.py` füllt `userdata\<id>\config\grid` mit offiziellen Steam-CDN-Portraits, Hero-Bildern und Logos für die ganze Bibliothek (SteamGridDB-kompatibles Dateiformat)
 
 **Wallpaper:** wird nie angefasst (Wallpaper Engine / eigenes Bild bleibt).

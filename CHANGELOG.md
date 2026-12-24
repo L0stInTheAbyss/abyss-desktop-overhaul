@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.12.1 - 2026-12-24
+
+- **Removed the 6 game-specific profile plugins** (FaceIt Stats, Leetify Extension, CSStats.gg Extension,
+  CS2 Profile Stats, CSWatch Plugin, Dota 2 Stats) - they were all CS / Dota-only, no general profile stats
+- **Added Sortium 2.2.1** (`3ea0f87035a7`): advanced library sorting based on global completion metrics
+- General stats keep covered by the already installed Achievement Groups (SteamHunters), HLTB, Player Count and Sortium;
+  10 Millennium plugins remain enabled
+
 ## 1.12.0 - 2026-12-24
 
 - **New accent tone = the YASB "WINTER" pill blue `#8dbfe8`** (secondary `#b6d5f1`), dark surfaces unchanged
