@@ -22,7 +22,7 @@ per-user apps, so it is fully reversible.
 
 ## 🎬 Video
 
-[![Watch the trailer](https://img.shields.io/badge/▶%20Watch%20trailer-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.15.0/abyss-desktop-overhaul-trailer.mp4)
+[![Watch the trailer](https://img.shields.io/badge/▶%20Watch%20trailer-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.15.1/abyss-desktop-overhaul-trailer.mp4)
 
 A 1:21 min promo trailer in **English** (1920×1080, built from the 12 theme previews and feature
 slides, with a synthesized synthwave loop) is available as

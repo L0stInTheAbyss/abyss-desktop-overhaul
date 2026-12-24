@@ -165,7 +165,7 @@ def startmenu_constants(theme: dict):
     txt = theme["text"].lstrip("#"); mut = theme["muted"].lstrip("#")
     ar, ag, ab = int(a[0:2], 16), int(a[2:4], 16), int(a[4:6], 16)
     return [
-        "PaletteWidth=840", "PaletteHeight=680", "PaletteOffsetY=-390", "SearchOffsetY=-390", "PaletteRadius=20", "EdgePadding=12", "RowRadius=10",
+        "PaletteWidth=840", "PaletteHeight=680", "PaletteOffsetY=-120", "SearchOffsetY=0", "SearchWidth=840", "PaletteRadius=20", "EdgePadding=12", "RowRadius=10",
         "WebPaletteRadius=20px", "WebRowRadius=10px",
         f'PaletteBackground=<WindhawkBlur BlurAmount="40" TintColor="#{hx}" TintOpacity="0.86" TintSaturation="{theme["sat"]}" NoiseOpacity="0.010" FallbackColor="#E6{hx}" />',
         f'SearchPaletteBackground=<WindhawkBlur BlurAmount="40" TintColor="#{hx}" TintOpacity="0.88" TintSaturation="{theme["sat"]}" NoiseOpacity="0.010" FallbackColor="#EA{hx}" />',

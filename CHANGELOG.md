@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.15.1 - 2026-12-24
+
+- **Raycast Start menu moved lower**: `PaletteOffsetY=-120` (sits near the taskbar instead of the middle of the screen)
+- **Search view fixed**: `SearchOffsetY=0`, `SearchWidth=840` - typing in the Start menu now opens the Raycast-styled
+  Windows Search flyout properly with visible search bar and local results (no clipped top, no huge empty panel);
+  `windhawk.py` startmenu constants updated to match
+
 ## 1.15.0 - 2026-12-24
 
 - **Start menu search restored**: the Raycast Start menu keeps its search bar again (the earlier hidden-search
