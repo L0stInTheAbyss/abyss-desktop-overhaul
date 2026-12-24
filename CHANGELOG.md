@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.15.2 - 2026-12-25
+
+- **Cleaner Raycast search flyout**: Search page height reduced from 680 to 540 px
+  (`Cortana.UI.Views.TaskbarSearchPage` + RootGrid + OuterBorderGrid, `Height/MinHeight/MaxHeight=540`)
+  and result titles set to 15 px - less empty space below the results; start menu panel stays 840x680 at
+  `PaletteOffsetY=-120`; `windhawk.py` updated with the compact-search controlStyles
+
 ## 1.15.1 - 2026-12-24
 
 - **Raycast Start menu moved lower**: `PaletteOffsetY=-120` (sits near the taskbar instead of the middle of the screen)

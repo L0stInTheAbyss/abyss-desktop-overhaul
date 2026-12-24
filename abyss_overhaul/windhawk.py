@@ -191,7 +191,16 @@ def build_payload(theme: dict) -> dict:
             consts = [f"Base={tint}", f'Accent=<SolidColorBrush Color="{theme["accent"]}" Opacity="1" />']
         else:
             consts = []
-        ctrl = []  # Raycast start menu keeps its search bar (styleConstants only)
+        ctrl = []
+        if mod_id == "windows-11-start-menu-styler":
+            # keep the search flyout compact (540 px) and titles slightly smaller
+            for target in (
+                "Cortana.UI.Views.TaskbarSearchPage",
+                "Cortana.UI.Views.TaskbarSearchPage > Grid#RootGrid",
+                "Cortana.UI.Views.TaskbarSearchPage > Grid#RootGrid > Grid#OuterBorderGrid",
+            ):
+                ctrl.append({"target": target, "styles": ["Height=540", "MinHeight=540", "MaxHeight=540"]})
+            ctrl.append({"target": "TextBlock#Title", "styles": ["FontSize=15"]})
         extra = []
         if kind == "border":
             extra = border_settings(theme)
