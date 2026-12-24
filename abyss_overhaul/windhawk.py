@@ -191,10 +191,7 @@ def build_payload(theme: dict) -> dict:
             consts = [f"Base={tint}", f'Accent=<SolidColorBrush Color="{theme["accent"]}" Opacity="1" />']
         else:
             consts = []
-        ctrl = []
-        if mod_id == "windows-11-start-menu-styler":
-            # hide the Windows-style search box of the Raycast start menu
-            ctrl = [{"target": "StartMenu.SearchBoxToggleButton#SearchBoxToggleButton", "styles": ["Visibility=Collapsed"]}]
+        ctrl = []  # Raycast start menu keeps its search bar (styleConstants only)
         extra = []
         if kind == "border":
             extra = border_settings(theme)

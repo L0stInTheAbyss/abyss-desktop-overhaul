@@ -17,7 +17,7 @@ gerundete **Fenster-Ränder** in der Theme-Farbe und passende Windows-Akzentpale
 
 ## 🎬 Video
 
-[![Trailer ansehen](https://img.shields.io/badge/▶%20Trailer%20ansehen-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.14.0/abyss-desktop-overhaul-trailer.mp4)
+[![Trailer ansehen](https://img.shields.io/badge/▶%20Trailer%20ansehen-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.15.0/abyss-desktop-overhaul-trailer.mp4)
 
 1:21-min-Trailer auf **Englisch** (1920×1080, alle 12 Theme-Vorschaukarten + Feature-Slides, synthetischer Synthwave-Loop):
 [`docs/promo/abyss-desktop-overhaul-trailer.mp4`](docs/promo/abyss-desktop-overhaul-trailer.mp4) ·
@@ -70,6 +70,7 @@ interaktive Galerie: [`docs/gallery.html`](docs/gallery.html).
 - **Steam Millennium v3.8.0 + Abyss-A-Lonely-Winter-Skin (aufpoliert)**: `assets/steam/quick.css` - tiefe Nachtblau-Bibliothek, Gletscherblau-Akzente, Frostweiß-Highlights, halbtransparente Glasflächen, abgerundete Cover mit Hover-Lift + Frost-Glow, leuchtender aktiver Nav-Eintrag, Pill-Suchfelder, Navy-Dropdowns, Gletscherblau-zu-Frost-Gradient-Buttons, Glas-Hover für Seitenleisten-Zeilen/Menüpunkte, Gradient-Scrollbars
 - **Misty-Pines-Steam-Startvideo**: `assets/steam/misty_pines_startup.webm` (VP9, 1280x720, 6,8 s, 525 KB) gerendert mit `scripts/make_startup_movie.py` - ziehender Nebel, leuchtende Schneepartikel und animierter Steelar-Titel „MISTY PINES“; installiert unter `Steam\steamui\movies\misty_pines_startup.webm`; Installation durch Entpacken des offiziellen `millennium-v3.8.0-windows-x86_64.zip` in den Steam-Ordner und Kopieren von `quick.css` nach `Steam\millennium\config\quick.css`
 - **Animiertes Misty-Pines-Wallpaper**: eigenes Wallpaper-Engine-Web-Projekt `assets/wallpaper_engine/misty_pines/` (dunstiger blauer Tannenwald, ziehender Nebel, Lichtstrahlen, leuchtende Schneepartikel) installiert nach `myprojects\Abyss_MistyPines`; `scripts/make_misty_pines.py` rendert außerdem Preview und das Sperrbild `misty-pines.png`
+- **Windows-Suche ohne Bing-Ballast**: `scripts/disable_search_web.py` deaktiviert Web-/Cloud-Vorschläge per HKCU-Policies (Backup: `backup\search_web.json`); das Startmenü (Raycast) behält seine eigene Suchleiste
 - **Files als Standard-Dateimanager**: `scripts/set_files_default.py` registriert Shell-Verben pro Benutzer, sodass Ordner, Laufwerke und „Dieser PC“ in Files öffnen (Backup: `backup\files_default.json`)
 - **Eigene Windows-Optik**: Taskleiste nutzt das Windhawk-Taskbar-Styler-Theme **DockLike** mit getöntem Glas-Dock; Startmenü nutzt das **Raycast**-Command-Palette-Theme (kompaktes Glas-Panel, Theme-Akzente) - beides wird in `windhawk.py` aus den Theme-Farben erzeugt
 - **10 Millennium-Plugins** (Details: [`docs/steam-plugins.md`](docs/steam-plugins.md)): Easy SteamGrid (SGDB-Button), HLTB for Steam, Steam Librarian, Player Count, Achievement Groups (SteamHunters), Collections+, Easy Restart / Reload, Recent Chats, Fullscreen Notifications Fix, Sortium (Bibliotheks-Sortierung nach Completion-Metriken) - keine CS-/Dota-only-Profil-Plugins; Avatar / Profil-Artwork bleibt unangetastet

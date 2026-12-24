@@ -22,7 +22,7 @@ per-user apps, so it is fully reversible.
 
 ## 🎬 Video
 
-[![Watch the trailer](https://img.shields.io/badge/▶%20Watch%20trailer-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.14.0/abyss-desktop-overhaul-trailer.mp4)
+[![Watch the trailer](https://img.shields.io/badge/▶%20Watch%20trailer-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.15.0/abyss-desktop-overhaul-trailer.mp4)
 
 A 1:21 min promo trailer in **English** (1920×1080, built from the 12 theme previews and feature
 slides, with a synthesized synthwave loop) is available as
@@ -85,6 +85,7 @@ Open [`docs/gallery.html`](docs/gallery.html) for the interactive live gallery.*
 - **Steam Millennium v3.8.0 + Abyss A Lonely Winter skin (polished)**: `assets/steam/quick.css` - deep night-navy library, glacier-blue accents, frost-white highlights, translucent glass panes, rounded covers with hover-lift + frost glow, glowing active nav entry, pill inputs, navy dropdowns, glacier-to-frost gradient primary buttons, glass hover states for sidebar rows/menu items, gradient scrollbars
 - **Misty Pines Steam startup movie**: `assets/steam/misty_pines_startup.webm` (VP9, 1280x720, 6.8 s, 525 KB) rendered by `scripts/make_startup_movie.py` - drifting fog, glowing snow motes and an animated Steelar "MISTY PINES" title; installed to `Steam\steamui\movies\misty_pines_startup.webm`; install by extracting the official `millennium-v3.8.0-windows-x86_64.zip` into the Steam folder and copying `quick.css` to `Steam\millennium\config\quick.css`
 - **Misty Pines animated wallpaper**: custom Wallpaper Engine web project `assets/wallpaper_engine/misty_pines/` (foggy blue pine forest, drifting mist, light rays, glowing snow motes) installed to `myprojects\Abyss_MistyPines`; `scripts/make_misty_pines.py` also renders its preview and the `misty-pines.png` lock-screen image
+- **Windows Search without Bing clutter**: `scripts/disable_search_web.py` disables web/cloud suggestions via HKCU policies (backup: `backup\search_web.json`); Start menu (Raycast) keeps its own search bar
 - **Files as default file manager**: `scripts/set_files_default.py` registers per-user shell verbs so folders, drives and This PC open in Files (backup: `backup\files_default.json`)
 - **Custom Windows chrome**: taskbar uses Windhawk Taskbar Styler theme **DockLike** with a tinted glass dock; Start menu uses the **Raycast** command-palette theme (compact glass panel, theme-coloured accents) - both built from the active theme colours by `windhawk.py`
 - **10 Millennium plugins** (details: [`docs/steam-plugins.md`](docs/steam-plugins.md)): Easy SteamGrid (SGDB button), HLTB for Steam, Steam Librarian, Player Count, Achievement Groups (SteamHunters), Collections+, Easy Restart / Reload, Recent Chats, Fullscreen Notifications Fix, Sortium (completion-metric library sorting) - no CS/Dota-only profile plugins; avatar / profile artwork untouched

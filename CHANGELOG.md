@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.15.0 - 2026-12-24
+
+- **Start menu search restored**: the Raycast Start menu keeps its search bar again (the earlier hidden-search
+  controlStyle was removed); panel stays 840x680 and centred (`PaletteOffsetY=-390`)
+- **Windows Search de-Binged**: `scripts/disable_search_web.py` disables Bing/web search, cloud search content and
+  search box suggestions via HKCU policies (`DisableSearchBoxSuggestions`, `DisableWebSearch`,
+  `ConnectedSearchUseWeb=0`, `BingSearchEnabled=0`, `IsMSACloudSearchEnabled=0`, `IsAADCloudSearchEnabled=0`,
+  `IsDynamicSearchBoxEnabled=0`, ...) - the Win search flyout now only shows local apps/settings/files instead of the
+  big Bing web-suggestion page; previous values backed up in `backup\search_web.json`
+- Steam quick.css v1.14 fixes included: sidebar category headers, separator band under main nav, activity textarea
+
 ## 1.14.0 - 2026-12-24
 
 - **Files instead of Explorer everywhere**: `scripts/set_files_default.py` sets per-user shell verbs for
