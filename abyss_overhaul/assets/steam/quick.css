@@ -1,0 +1,116 @@
+/* ============================================================
+   Abyss Vaporwave - Millennium Quick CSS
+   Abyss's Desktop Overhaul (Vaporwave Sapphire 08)
+   Indigo base + neon pink accent + cyan highlights
+   NOTE: the library shell rules below target Steam's current
+   hashed CSS-module classes; if a Steam update changes them
+   only the bonus library skin is lost, nothing breaks.
+   ============================================================ */
+:root {
+  /* Neutral / interface surfaces -> Abyss indigo */
+  --color-dull-1: #0a0726 !important;
+  --color-dull-2: #100c38 !important;
+  --color-dull-3: #151046 !important;
+  --color-dull-4: #1a1452 !important;
+  --color-dull-5: #1f1860 !important;
+  --color-dull-6: #261e6e !important;
+  --color-dull-7: #2f267e !important;
+  --color-dull-8: #3b3194 !important;
+  --color-dull-9: #4d41b4 !important;
+  --color-dull-10: #6a5ed6 !important;
+  --color-dull-11: #ada6e8 !important;
+  --color-dull-12: #f0ecff !important;
+  --color-greyneutral-1: #0a0726 !important;
+  --color-greyneutral-2: #100c38 !important;
+  --color-greyneutral-3: #151046 !important;
+  --color-greyneutral-4: #1a1452 !important;
+  --color-greyneutral-5: #1f1860 !important;
+  --color-greyneutral-6: #261e6e !important;
+  --color-greyneutral-7: #2f267e !important;
+  --color-greyneutral-8: #3b3194 !important;
+  --color-greyneutral-9: #4d41b4 !important;
+  --color-greyneutral-10: #6a5ed6 !important;
+  --color-greyneutral-11: #ada6e8 !important;
+  --color-greyneutral-12: #f0ecff !important;
+
+  /* Accent -> Vaporwave pink */
+  --color-accent-1: #1c0a2e !important;
+  --color-accent-2: #26103d !important;
+  --color-accent-3: #3a1450 !important;
+  --color-accent-4: #4d1866 !important;
+  --color-accent-5: #5f1c7a !important;
+  --color-accent-6: #73248f !important;
+  --color-accent-7: #8e30a8 !important;
+  --color-accent-8: #b03cc0 !important;
+  --color-accent-9: #ff5bd0 !important;
+  --color-accent-10: #ff7ad9 !important;
+  --color-accent-11: #ff9fe6 !important;
+  --color-accent-12: #ffe0f6 !important;
+  --color-accent-contrast: #120e3f !important;
+
+  /* Secondary palette -> neon cyan */
+  --color-cyan-1: #06131c !important;
+  --color-cyan-2: #0a1c2b !important;
+  --color-cyan-3: #0c2a3d !important;
+  --color-cyan-4: #103a52 !important;
+  --color-cyan-5: #144a68 !important;
+  --color-cyan-6: #195d80 !important;
+  --color-cyan-7: #1f759c !important;
+  --color-cyan-8: #2792bd !important;
+  --color-cyan-9: #35e0ff !important;
+  --color-cyan-10: #6be8ff !important;
+  --color-cyan-11: #a5f1ff !important;
+  --color-cyan-12: #dcf9ff !important;
+  --color-blue-9: #35a7ff !important;
+  --color-blue-10: #6fc2ff !important;
+
+  /* Legacy Steam variables */
+  --main-bg-color: #120e3f !important;
+  --main-dark-bg-color: #0a0726 !important;
+  --main-light-bg-color: #1f1860 !important;
+  --header-bg-color: rgba(18, 14, 63, 0.92) !important;
+}
+
+/* Overall window backdrop: soft Vaporwave vignette */
+html, body, #react-root, .DesktopUI, .BasicUI {
+  background-color: #0d0a30 !important;
+  background-image:
+    radial-gradient(1200px 520px at 12% -8%, rgba(255, 91, 208, 0.20), transparent 62%),
+    radial-gradient(1000px 480px at 92% 108%, rgba(53, 224, 255, 0.16), transparent 60%) !important;
+  background-attachment: fixed !important;
+  color: #f0ecff !important;
+}
+
+/* ---- Desktop library shell (current Steam client) ---- */
+/* top menu bar */
+.d6lC1DgobB8- {
+  background: linear-gradient(180deg, #1b1550 0%, #100c38 100%) !important;
+  border-bottom: 1px solid rgba(255, 91, 208, 0.35) !important;
+}
+/* left game list sidebar */
+.jsz9DAW75D8- {
+  background: linear-gradient(180deg, #21195f 0%, #151046 45%, #0d0a30 100%) !important;
+  border-right: 1px solid rgba(53, 224, 255, 0.22) !important;
+}
+/* main content pane */
+._5vCM-W9orgY- { background: #100c38 !important; }
+.CejrUD0B-k8-._4jbG0oe2QO4- {
+  background: linear-gradient(180deg, #2a1e7a 0%, #1a1452 42%, #0d0a30 100%) !important;
+}
+/* library home hero + scrolled list backdrop */
+.txLryFC2Jig- {
+  background: linear-gradient(180deg, rgba(255, 91, 208, 0.30) 0%, rgba(31, 24, 96, 0.92) 55%, rgba(13, 10, 48, 0.98) 100%) !important;
+}
+.-Jz-lDb1AVM- {
+  background: linear-gradient(180deg, rgba(27, 21, 80, 0.90) 0%, rgba(16, 12, 56, 0.94) 45%, rgba(13, 10, 48, 0.98) 100%) !important;
+}
+
+/* Neon scrollbars */
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff5bd0, #35e0ff) !important;
+  border-radius: 8px !important;
+}
+
+/* Selection + links */
+::selection { background: rgba(255, 91, 208, 0.45) !important; color: #fff !important; }
+a:hover, a:focus { color: #35e0ff !important; }

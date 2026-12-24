@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.6.0 - 2026-12-24
+
+- **Steam Millennium v3.8.0** (open-source Steam modding framework) installed into the Steam folder
+  (`wsock32.dll` + `millennium/`, verified SHA-256 of the release ZIP; reversible by deleting both)
+- **Abyss Vaporwave Steam skin**: `assets/steam/quick.css` - Millennium Quick CSS restyling the current Steam
+  client (top bar, library sidebar, library home, content panes) in indigo with pink accent, cyan highlights,
+  neon gradient scrollbars and glossy radial backdrop; device-token palette overrides included
+- **Steam library artwork for 100 apps** via `scripts/steam_grid_covers.py`: downloads official Steam CDN
+  portrait capsules (`<appid>p.jpg`), heroes (`_hero.jpg`), logos (`_logo.png`) and wide capsules (`<appid>.jpg`)
+  into `userdata/<id>/config/grid` - the same SteamGridDB-compatible layout; 375 artwork files (39.7 MB)
+  (SteamGridDB's own API requires a personal API key, so official Steam artwork is used)
+
 ## 1.5.0 - 2026-12-24
 
 - **Rainmeter "Mond"** skin pack (Clock, Weather, Player, Recycle Bin) configured in Vaporwave colours (pink buttons, Berlin weather, 24 h clock)

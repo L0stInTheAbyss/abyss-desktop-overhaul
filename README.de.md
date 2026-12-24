@@ -15,7 +15,7 @@ gerundete **Fenster-Ränder** in der Theme-Farbe und passende Windows-Akzentpale
 
 ## 🎬 Video
 
-[![Trailer ansehen](https://img.shields.io/badge/▶%20Trailer%20ansehen-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.5.0/abyss-desktop-overhaul-trailer.mp4)
+[![Trailer ansehen](https://img.shields.io/badge/▶%20Trailer%20ansehen-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.6.0/abyss-desktop-overhaul-trailer.mp4)
 
 1:21-min-Trailer auf **Englisch** (1920×1080, alle 12 Theme-Vorschaukarten + Feature-Slides, synthetischer Synthwave-Loop):
 [`docs/promo/abyss-desktop-overhaul-trailer.mp4`](docs/promo/abyss-desktop-overhaul-trailer.mp4) ·
@@ -67,6 +67,8 @@ interaktive Galerie: [`docs/gallery.html`](docs/gallery.html).
 - **10-teiliges Neon-Icon-Pack**: `scripts/make_icons.py` (Dieser PC, Papierkorb, Dokumente, Downloads, Musik, Bilder, Videos, Netzwerk, Systemsteuerung; pro Benutzer, mit Backup)
 - **VS Code-/Cursor-Theme** „Abyss Vaporwave“: `extras/vscode/abyss-vaporwave/`
 - **Begleit-Apps**: Twinkle Tray (Monitor-Helligkeit), EarTrumpet (Lautstärke pro App), ModernFlyouts (moderne OSDs), Microsoft PowerToys
+- **Steam Millennium v3.8.0 + Abyss-Vaporwave-Skin**: `assets/steam/quick.css` (Indigo/Pink/Cyan-Bibliothek, Neon-Scrollbars); Installation durch Entpacken des offiziellen `millennium-v3.8.0-windows-x86_64.zip` in den Steam-Ordner und Kopieren von `quick.css` nach `Steam\millennium\config\quick.css`
+- **Steam-Bibliotheks-Artworks**: `scripts/steam_grid_covers.py` füllt `userdata\<id>\config\grid` mit offiziellen Steam-CDN-Portraits, Hero-Bildern und Logos für die ganze Bibliothek (SteamGridDB-kompatibles Dateiformat)
 
 **Wallpaper:** wird nie angefasst (Wallpaper Engine / eigenes Bild bleibt).
 
