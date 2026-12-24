@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.13.0 - 2026-12-24
+
+Less Windows 11, more custom look + remaining Steam surfaces themed:
+
+- **Taskbar**: Windhawk Taskbar Styler now uses the **DockLike** theme with a custom dark-glass tint built from
+  the active theme glass colour (floating centred dock + separate rounded tray pill instead of the full-width
+  Windows 11 bar); installer payload (`windhawk.py`) builds `DockBackground` from the theme
+- **Start menu**: Windhawk Start Menu Styler now uses the **Raycast** theme - compact 720x500 command-palette
+  style glass panel with search bar and app grid, tinted in theme colours via styleConstants (glass tint,
+  accent border/hover/selection, text colours); no longer the standard Windows 11 Start layout
+- **Steam library leftovers**: themed the sidebar "Startseite" strip (`OMX-rn-oGME-`), the "Spiele und Software"
+  category dropdown (`RcfQhG7l5pc-`), the library bottom bar ("Spiel hinzufügen", "Downloads verwalten",
+  "Freunde & Chat" - `_--1xTZwIX4E-`), the "Hochscrollen" button (`e8-rf3Iuvpw-`) and white default text/scrollbars
+- **Steam Friends window**: full theme for the separate Freundesliste window (header gradient, tabs, friends list
+  background, section titles, footer, friend rows + hover, text colours, scrollbar)
+- **Steam game/app details page**: removed grey default page background, themed hero gradient, "SPIELEN/INSTALLIEREN"
+  button in glacier-blue gradient with dark text, sub-navigation tab row, news/featured cards, right-column panels
+  (Notizen, Sammelkarten, DLC ...), plugin boxes (HLTB info)
+- `assets/steam/quick.css` now includes all of the above (Steam Millennium Quick CSS)
+
 ## 1.12.1 - 2026-12-24
 
 - **Removed the 6 game-specific profile plugins** (FaceIt Stats, Leetify Extension, CSStats.gg Extension,

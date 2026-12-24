@@ -19,8 +19,8 @@ PINNED_COMMIT = "10366d1d2d9742804b5424d96451671b1ba42248"
 RAW = f"https://raw.githubusercontent.com/ramensoftware/windhawk-mods/{PINNED_COMMIT}/mods"
 
 MODS = [
-    ("windows-11-taskbar-styler", "TintedGlass", "common"),
-    ("windows-11-start-menu-styler", "TintedGlass", "common"),
+    ("windows-11-taskbar-styler", "DockLike", "taskbar"),
+    ("windows-11-start-menu-styler", "Raycast", "startmenu"),
     ("windows-11-file-explorer-styler", "TintedGlass", "common"),
     ("windows-11-notification-center-styler", "TintedGlass", "notification"),
     ("windows-11-settings-styler", "Translucent_Settings11", "plain"),
@@ -152,17 +152,46 @@ def start_menu_styles(theme: dict):
     }]
 
 
+def taskbar_constants(theme: dict):
+    """DockLike theme: floating dark-glass dock in the theme glass colour."""
+    hx = _hex(themes.glass_rgb(theme))
+    return [f'DockBackground=<WindhawkBlur BlurAmount="{theme["blur"]}" TintColor="#{hx}" TintOpacity="0.86" TintSaturation="{theme["sat"]}" NoiseOpacity="0.010" FallbackColor="#E6{hx}" />']
+
+
+def startmenu_constants(theme: dict):
+    """Raycast theme (command-palette style Start menu) tinted in the theme colours."""
+    hx = _hex(themes.glass_rgb(theme))
+    a = theme["accent"].lstrip("#"); a2 = theme["accent2"].lstrip("#")
+    txt = theme["text"].lstrip("#"); mut = theme["muted"].lstrip("#")
+    ar, ag, ab = int(a[0:2], 16), int(a[2:4], 16), int(a[4:6], 16)
+    return [
+        "PaletteWidth=720", "PaletteHeight=520", "PaletteOffsetY=-150", "PaletteRadius=18", "EdgePadding=12", "RowRadius=10",
+        "WebPaletteRadius=18px", "WebRowRadius=10px",
+        f'PaletteBackground=<WindhawkBlur BlurAmount="40" TintColor="#{hx}" TintOpacity="0.86" TintSaturation="{theme["sat"]}" NoiseOpacity="0.010" FallbackColor="#E6{hx}" />',
+        f'SearchPaletteBackground=<WindhawkBlur BlurAmount="40" TintColor="#{hx}" TintOpacity="0.88" TintSaturation="{theme["sat"]}" NoiseOpacity="0.010" FallbackColor="#EA{hx}" />',
+        f"FlyoutBackground=#F0{hx}", f"PaletteBorder=#66{a}", f"DividerBrush=#33{a}",
+        f"RowHover=#26{a}", f"RowSelected=#3A{a}", f"RowPressed=#4D{a}",
+        f"WebRowHover=rgba({ar},{ag},{ab},0.14)", f"WebRowSelected=rgba({ar},{ag},{ab},0.22)",
+        f"WebScrollbar=rgba({ar},{ag},{ab},0.35)",
+        f"TextPrimary=#{txt}", f"TextSecondary=#{a2}", f"TextMuted=#{mut}", f"TextIcon=#{a2}", f"AccentColor=#{a}",
+    ]
+
+
 def build_payload(theme: dict) -> dict:
     tint = themes.windhawk_tint(theme)
     mods = []
     for mod_id, th, kind in MODS:
         if kind == "common":
             consts = [f"CommonBgBrush={tint}"]
+        elif kind == "taskbar":
+            consts = taskbar_constants(theme)
+        elif kind == "startmenu":
+            consts = startmenu_constants(theme)
         elif kind == "notification":
             consts = [f"Base={tint}", f'Accent=<SolidColorBrush Color="{theme["accent"]}" Opacity="1" />']
         else:
             consts = []
-        ctrl = start_menu_styles(theme) if mod_id == "windows-11-start-menu-styler" else []
+        ctrl = []  # Start menu now uses the Raycast theme (styleConstants), no custom controlStyles needed
         extra = []
         if kind == "border":
             extra = border_settings(theme)

@@ -187,3 +187,158 @@ html, body, #react-root, .DesktopUI, .BasicUI {
     radial-gradient(900px 520px at 95% 100%, rgba(141, 191, 232, 0.16), transparent 60%),
     linear-gradient(180deg, #071a2b 0%, #0a2236 45%, #04121f 100%) !important;
 }
+
+/* ==== v1.13: library sidebar, category dropdown, bottom bar, scroll-top, friends window ==== */
+/* Sidebar home tab + top strip */
+.OMX-rn-oGME- {
+  background: linear-gradient(180deg, rgba(18, 54, 82, 0.78) 0%, rgba(8, 25, 40, 0.84) 100%) !important;
+  box-shadow: inset 0 -1px 0 rgba(141, 191, 232, 0.22) !important;
+  border-bottom: 1px solid rgba(141, 191, 232, 0.20) !important;
+}
+.OMX-rn-oGME- .B9s47JCLQwQ- { border-radius: 10px; transition: background .15s ease; }
+.OMX-rn-oGME- .B9s47JCLQwQ- * { color: #cfe6fb !important; }
+.OMX-rn-oGME- .B9s47JCLQwQ-:hover { background: rgba(141, 191, 232, 0.16) !important; }
+.OMX-rn-oGME- .B9s47JCLQwQ-:hover * { color: #ffffff !important; }
+.OMX-rn-oGME- svg { color: #b6d5f1 !important; }
+.OMX-rn-oGME- svg path { fill: #b6d5f1 !important; }
+.OMX-rn-oGME- .YNaQwPd6Wdg- { color: #b6d5f1 !important; }
+
+/* "Spiele und Software" dropdown + its icon buttons */
+.RcfQhG7l5pc- {
+  background: rgba(9, 30, 48, 0.88) !important;
+  border: 1px solid rgba(141, 191, 232, 0.26) !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  color: #d6e8fb !important;
+  transition: background .15s ease, border-color .15s ease;
+}
+.RcfQhG7l5pc- * { color: #d6e8fb !important; }
+.RcfQhG7l5pc-:hover { background: rgba(20, 56, 86, 0.96) !important; border-color: rgba(182, 213, 241, 0.55) !important; }
+._74kpZ34FrZw- svg, .M0pBDlYp5GI- svg { color: #b6d5f1 !important; }
+.M0pBDlYp5GI- > div { border-radius: 9px; }
+
+/* Library bottom bar ("Spiel hinzufügen", "Downloads verwalten", "Freunde & Chat") */
+._--1xTZwIX4E- {
+  background: linear-gradient(180deg, rgba(15, 48, 74, 0.94) 0%, rgba(6, 22, 36, 0.98) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(141, 191, 232, 0.25) !important;
+  border-top: 1px solid rgba(141, 191, 232, 0.24) !important;
+}
+._--1xTZwIX4E- .XdrecRFvT7Y-, ._--1xTZwIX4E- .qg0CaUcZgx0- { color: #b6d5f1 !important; }
+._--1xTZwIX4E- .zxdpjCqJYFQ- { color: #8dbfe8 !important; }
+._--1xTZwIX4E- .HlivdmRReCw-, ._--1xTZwIX4E- .sefPSwJDinI-, ._--1xTZwIX4E- .h6ztqgqtW-M- { border-radius: 9px; transition: background .15s ease; }
+._--1xTZwIX4E- .HlivdmRReCw-:hover, ._--1xTZwIX4E- .sefPSwJDinI-:hover, ._--1xTZwIX4E- .h6ztqgqtW-M-:hover { background: rgba(141, 191, 232, 0.14) !important; }
+._--1xTZwIX4E- .HlivdmRReCw-:hover .XdrecRFvT7Y-, ._--1xTZwIX4E- .sefPSwJDinI-:hover .qg0CaUcZgx0-, ._--1xTZwIX4E- .h6ztqgqtW-M-:hover .XdrecRFvT7Y- { color: #ffffff !important; }
+.DzHIT5Uwdts-, .sVA9AvgOey4- { background: transparent !important; }
+
+/* "Hochscrollen" button */
+.e8-rf3Iuvpw- > div {
+  background: linear-gradient(180deg, rgba(141, 191, 232, 0.94) 0%, rgba(54, 102, 144, 0.96) 100%) !important;
+  color: #06111c !important;
+  border-radius: 9px 9px 0 0 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 16px rgba(141, 191, 232, 0.35) !important;
+}
+.e8-rf3Iuvpw- > div:hover { filter: brightness(1.08); color: #06111c !important; }
+
+/* ================= Friends list window ================= */
+.friendsui-container, .friendsui-container .WindowFocus {
+  background-color: #081725 !important;
+  background-image: radial-gradient(900px 420px at 50% -10%, rgba(182, 213, 241, 0.22), transparent 62%), linear-gradient(180deg, #0a1c2e 0%, #061320 100%) !important;
+  color: #eaf4ff !important;
+}
+.friendListHeaderContainer {
+  background: linear-gradient(180deg, #123a59 0%, #0a2136 100%) !important;
+  border-bottom: 1px solid rgba(141, 191, 232, 0.28) !important;
+}
+.title-area-highlight, .singleWindowFocusBar, .chatSingleWindowFocusBar {
+  background: linear-gradient(90deg, #1d5478 0%, #12395a 50%, #2d6b96 100%) !important;
+}
+.friendTab.socialListTab {
+  background: rgba(11, 34, 54, 0.86) !important;
+  color: #b6d5f1 !important;
+  border-radius: 8px 8px 0 0 !important;
+}
+.friendTab.socialListTab .tabLabel { color: #b6d5f1 !important; }
+.friendTab.socialListTab.activeTab {
+  background: linear-gradient(180deg, rgba(141, 191, 232, 0.96), rgba(94, 149, 198, 0.96)) !important;
+  color: #06111c !important;
+}
+.friendTab.socialListTab.activeTab .tabLabel, .friendTab.socialListTab.activeTab .tabCount { color: #06111c !important; }
+.friendlistListContainer {
+  background: radial-gradient(at 50% 25%, rgba(21, 57, 88, 0.85) 0%, rgba(10, 31, 50, 0.92) 55%, rgba(6, 20, 34, 0.96) 100%) !important;
+}
+.friendsListSectionTitle, .friendsListSectionTitle.chatSectionTitle {
+  background: linear-gradient(180deg, #16405f 0%, #0c2740 100%) !important;
+  color: #cfe6fb !important;
+  border-top: 1px solid rgba(141, 191, 232, 0.22) !important;
+  border-bottom: 1px solid rgba(141, 191, 232, 0.16) !important;
+}
+.friendsListSectionTitle *, .friendsListSectionTitle .groupChatSectionTitle { color: #cfe6fb !important; }
+.friendListFooter {
+  background: linear-gradient(180deg, #0e2a41 0%, #071829 100%) !important;
+  border-top: 1px solid rgba(141, 191, 232, 0.22) !important;
+  color: #b6d5f1 !important;
+}
+.friend { background: rgba(9, 29, 47, 0.45) !important; border-radius: 9px !important; margin: 2px 6px !important; }
+.friend:hover { background: linear-gradient(90deg, rgba(141, 191, 232, 0.22), rgba(141, 191, 232, 0.07)) !important; }
+.friend .playerName, .friend .DiM-YEuAiRQ- { color: #dcecfb !important; }
+.friend.offline .playerName, .friend.offline .DiM-YEuAiRQ- { color: #8faec7 !important; }
+.friend .-rLUGeiOB5k- { color: #9db7cf !important; }
+.friend:hover .playerName, .friend:hover .DiM-YEuAiRQ-, .friend:hover .-rLUGeiOB5k- { color: #ffffff !important; }
+.friendListHeaderContainer .DiM-YEuAiRQ- { color: #8dbfe8 !important; }
+.friendListHeaderContainer .-rLUGeiOB5k- { color: #9ecdf0 !important; }
+.playerNameQuickAccessContainer .playerName { color: #b6d5f1 !important; }
+.groupHeader, .groupName, .groupCount { color: #b6d5f1 !important; }
+.friendsui-container ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #8dbfe8, #b6d5f1) !important; }
+
+/* ==== v1.13: app/game details page ==== */
+.xJCu416q0eo-, .xOfwJtO8ewM- { background: transparent !important; }
+.nXL8r1X8zLo- { background: transparent !important; box-shadow: none !important; }
+.PbWfCuawz0Q- { background: linear-gradient(180deg, rgba(8, 23, 37, 0) 0%, rgba(8, 23, 37, 0.86) 100%) !important; }
+.KdVXoRuMVqo- {
+  background: linear-gradient(90deg, #8dbfe8 0%, #4f8fc4 100%) !important;
+  color: #06111c !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 18px rgba(141, 191, 232, 0.35) !important;
+}
+.KdVXoRuMVqo- * { color: #06111c !important; }
+.KdVXoRuMVqo-:hover { filter: brightness(1.08); }
+/* sub-navigation tabs row (Shopseite, Zusatzinhalte, Communityhub, ...) */
+._7f4Zwi0wQiQ- {
+  background: rgba(9, 29, 47, 0.55) !important;
+  border: 1px solid rgba(141, 191, 232, 0.16) !important;
+  border-radius: 10px !important;
+}
+.uvXRQ054wNo- { color: #b6d5f1 !important; border-radius: 8px; transition: background .15s ease, color .15s ease; }
+.uvXRQ054wNo-:hover { background: rgba(141, 191, 232, 0.16) !important; color: #ffffff !important; }
+/* featured / news / activity cards */
+.iu02kPaiRx4- {
+  background: rgba(9, 30, 48, 0.72) !important;
+  border: 1px solid rgba(141, 191, 232, 0.18) !important;
+  border-radius: 12px !important;
+}
+.gD19oc1L2Rg- {
+  background: linear-gradient(90deg, rgba(141, 191, 232, 0.26) 0%, rgba(141, 191, 232, 0.04) 100%) !important;
+  color: #eaf4ff !important;
+  border-radius: 11px 11px 0 0 !important;
+}
+.ZuNCnLlCLBQ- { background: transparent !important; }
+/* right column panels (Notizen, Sammelkarten, Erfolge ...) */
+.EbDIB4Z1fD4- {
+  background: rgba(9, 30, 48, 0.52) !important;
+  border: 1px solid rgba(141, 191, 232, 0.14) !important;
+  border-radius: 12px !important;
+}
+.xHIANR30EtQ- {
+  background: linear-gradient(90deg, #17466a 0%, #0c253c 95%) !important;
+  color: #eaf4ff !important;
+  border-radius: 10px !important;
+}
+.xtBr-L5Owus- { color: #cfe6fb !important; }
+/* plugin boxes on app page */
+.hltb-info {
+  background: rgba(8, 25, 40, 0.88) !important;
+  border: 1px solid rgba(141, 191, 232, 0.22) !important;
+  border-radius: 10px !important;
+}
