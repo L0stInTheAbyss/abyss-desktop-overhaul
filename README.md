@@ -16,13 +16,13 @@ per-user apps, so it is fully reversible.
 
 ![Neon Tokyo Techwear – UI mockup](docs/screenshots/theme-06.png)
 
-> UI mockup of preset **06 Neon Tokyo Techwear** – the palette of the current *Misty Pines* showcase look (pine navy, electric azure, glacial cyan) combined with the custom animated **Misty Pines** forest wallpaper, blue Steam/icon/screensaver skins.
+> UI mockup of preset **06 Neon Tokyo Techwear** (dark, Steelar display font). The current showcase look **A Lonely Winter** (v1.11.0) refines this into a cold night-navy / glacier-blue / frost-white palette matched to the icy mountain & white snow-tree wallpaper - dark mode only, no light mode.
 
 ---
 
 ## 🎬 Video
 
-[![Watch the trailer](https://img.shields.io/badge/▶%20Watch%20trailer-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.10.0/abyss-desktop-overhaul-trailer.mp4)
+[![Watch the trailer](https://img.shields.io/badge/▶%20Watch%20trailer-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.11.0/abyss-desktop-overhaul-trailer.mp4)
 
 A 1:21 min promo trailer in **English** (1920×1080, built from the 12 theme previews and feature
 slides, with a synthesized synthwave loop) is available as
@@ -77,15 +77,15 @@ Open [`docs/gallery.html`](docs/gallery.html) for the interactive live gallery.*
 | **switcher** | **Abyss Theme Switcher** desktop shortcut (GUI + CLI): switch all 12 themes live – accent, YASB bar, Files, Terminal, cursors & Wallpaper Engine wallpaper |
 | **screensaver** | **Misty Pines Screensaver** (`AbyssVaporwave.scr`): deep-blue misty night sky, pale moon, dark pine ridges, glowing snow motes, big Steelar clock + date; 10 min idle |
 
-### Bonus setup (showcase machine – current look: Misty Pines)
-- **Rainmeter "Mond"** widgets (clock, weather, player, recycle bin) tuned to Misty Pines: white Steelar clock centred above the glowing forest, cyan media controls
-- **10-piece Misty Pines icon pack**: `scripts/make_icons.py` (This PC, Recycle Bin, Documents, Downloads, Music, Pictures, Videos, Network, Control Panel; per-user, backed up)
-- **VS Code / Cursor themes**: "Abyss Misty Pines" (dark pine navy, current look) in `extras/vscode/abyss-misty-pines/`, plus "Abyss Sakura" (`extras/vscode/abyss-sakura/`) and "Abyss Vaporwave" (`extras/vscode/abyss-vaporwave/`)
+### Bonus setup (showcase machine – current look: A Lonely Winter)
+- **Rainmeter "Mond"** widgets (clock, weather, player, recycle bin) tuned to A Lonely Winter: white Steelar clock centred above the snow scene, frost-blue media controls
+- **10-piece A Lonely Winter icon pack**: `scripts/make_icons.py` (This PC, Recycle Bin, Documents, Downloads, Music, Pictures, Videos, Network, Control Panel; per-user, backed up)
+- **VS Code / Cursor themes**: "Abyss Lonely Winter" (night navy / glacier blue, current look) in `extras/vscode/abyss-lonely-winter/`, plus "Abyss Misty Pines", "Abyss Sakura" and "Abyss Vaporwave"
 - **Companion apps**: Twinkle Tray (monitor brightness), EarTrumpet (per-app volume mixer), ModernFlyouts (modern OSDs), Microsoft PowerToys
-- **Steam Millennium v3.8.0 + Abyss Misty Pines skin (polished)**: `assets/steam/quick.css` - deep pine-navy library, electric azure accents, glacial-cyan highlights, translucent glass panes, rounded covers with hover-lift + cyan glow, glowing active nav entry, pill inputs, navy dropdowns, azure-to-cyan gradient primary buttons, glass hover states for sidebar rows/menu items, gradient scrollbars
+- **Steam Millennium v3.8.0 + Abyss A Lonely Winter skin (polished)**: `assets/steam/quick.css` - deep night-navy library, glacier-blue accents, frost-white highlights, translucent glass panes, rounded covers with hover-lift + frost glow, glowing active nav entry, pill inputs, navy dropdowns, glacier-to-frost gradient primary buttons, glass hover states for sidebar rows/menu items, gradient scrollbars
 - **Misty Pines Steam startup movie**: `assets/steam/misty_pines_startup.webm` (VP9, 1280x720, 6.8 s, 525 KB) rendered by `scripts/make_startup_movie.py` - drifting fog, glowing snow motes and an animated Steelar "MISTY PINES" title; installed to `Steam\steamui\movies\misty_pines_startup.webm`; install by extracting the official `millennium-v3.8.0-windows-x86_64.zip` into the Steam folder and copying `quick.css` to `Steam\millennium\config\quick.css`
 - **Misty Pines animated wallpaper**: custom Wallpaper Engine web project `assets/wallpaper_engine/misty_pines/` (foggy blue pine forest, drifting mist, light rays, glowing snow motes) installed to `myprojects\Abyss_MistyPines`; `scripts/make_misty_pines.py` also renders its preview and the `misty-pines.png` lock-screen image
-- **9 Millennium plugins** (details: [`docs/steam-plugins.md`](docs/steam-plugins.md)): Easy SteamGrid (SGDB button), HLTB for Steam, Steam Librarian, Player Count, Achievement Groups, Collections+, Easy Restart / Reload, Recent Chats, Fullscreen Notifications Fix - profile artwork untouched
+- **15 Millennium plugins** (details: [`docs/steam-plugins.md`](docs/steam-plugins.md)): Easy SteamGrid (SGDB button), HLTB for Steam, Steam Librarian, Player Count, Achievement Groups, Collections+, Easy Restart / Reload, Recent Chats, Fullscreen Notifications Fix + **profile statistics** (FaceIt Stats, Leetify Extension, CSStats.gg Extension, CS2 Profile Stats, CSWatch Plugin, Dota 2 Stats) - avatar / profile artwork untouched
 - **Steam library artwork**: `scripts/steam_grid_covers.py` fills `userdata\<id>\config\grid` with official Steam CDN portraits, heroes and logos for the whole library (SteamGridDB-compatible file layout)
 
 ### Start menu, windows & borders

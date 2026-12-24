@@ -1,0 +1,22 @@
+{
+  "name": "abyss-lonely-winter",
+  "displayName": "Abyss Lonely Winter",
+  "description": "Icy winter night colour theme for Abyss's Desktop Overhaul (night navy, glacier blue, snow white).",
+  "version": "1.0.0",
+  "publisher": "abyss-overhaul",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Abyss Lonely Winter",
+        "uiTheme": "vs-dark",
+        "path": "./themes/abyss-lonely-winter-color-theme.json"
+      }
+    ]
+  }
+}

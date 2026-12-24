@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.11.0 - 2026-12-24
+
+**A Lonely Winter** showcase (ice-blue snowy mountains + white snow tree wallpaper, dark mode only) + profile statistics plugins:
+
+- Custom dark theme palette **A Lonely Winter**: night navy `#081725` / `#0B1D2E` surfaces, glacier blue `#7fb8e6` accent,
+  frost white `#cfe6fb` secondary, ice-white text `#eaf4ff`, Steelar display font - applied via Theme Switcher to
+  Windows accent, YASB bar, Files, Terminal and Windhawk (all 15 mods recompiled with cold navy tint)
+- New cursor set `assets/cursors/lonely_winter/` (15 `.cur` files) generated with `scripts/make_cursors.py`
+- **Steam skin** (`assets/steam/quick.css`) recoloured: deep night-navy library, glacier-blue accents, frost-white
+  highlights, upgraded polish layer (rounded glow covers, pill inputs, gradient buttons, translucent panes)
+- **10 icons** recoloured to night navy / glacier blue / snow white; **screensaver** recoloured (snow moon, icy ridges,
+  falling snow, white clock "A LONELY WINTER"); **lock screen** `lonely-winter.png`; **Vencord** theme
+  `lonely-winter.theme.css`; **VS Code / Cursor** theme "Abyss Lonely Winter"; Rainmeter Mond frost-blue controls
+- YASB logo reads **WINTER** / tooltip **A LONELY WINTER**
+- **6 profile statistics plugins** installed & enabled (FaceIt Stats, Leetify Extension, CSStats.gg Extension,
+  CS2 Profile Stats, CSWatch Plugin, Dota 2 Stats) - 15 Millennium plugins in total; avatar / profile artwork untouched
+- The showcase wallpaper is Wallpaper Engine workshop item "A Lonely Winter" (1851524277, artwork by Binu Balan);
+  it is not bundled in this repo. The generated Misty Pines web wallpaper remains available as an asset.
+
 ## 1.10.0 - 2026-12-24
 
 - **9 Millennium plugins installed and enabled** (pinned commits from the official steambrew.app registry):

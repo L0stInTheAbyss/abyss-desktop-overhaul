@@ -47,7 +47,7 @@ widgets:
   home:
     type: "yasb.home.HomeWidget"
     options:
-      label: "<span class='logo-star'>✦</span> <span class='logo-text'>PINES</span>"
+      label: "<span class='logo-star'>✦</span> <span class='logo-text'>WINTER</span>"
       menu_list:
         - { title: "\ue8b7  Dateien (Files)", command: "explorer.exe", args: ["shell:AppsFolder\\Files_1y0xx7n9077q4!App"] }
         - { title: "\ue774  Brave Browser", path: "C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe" }
@@ -97,7 +97,7 @@ widgets:
     type: "yasb.active_window.ActiveWindowWidget"
     options:
       label: "{win[title]}"
-      label_no_window: "デスクトップ ・ MISTY PINES"
+      label_no_window: "デスクトップ ・ A LONELY WINTER"
       label_icon: true
       label_icon_size: 14
       max_length: 46

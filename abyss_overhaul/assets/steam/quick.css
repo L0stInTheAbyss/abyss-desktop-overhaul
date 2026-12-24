@@ -1,146 +1,146 @@
 /* ============================================================
-   Abyss Misty Pines - Millennium Quick CSS
-   Abyss's Desktop Overhaul (preset 06 palette, Misty Pines look)
-   Deep pine-navy base + electric azure accent + glacial cyan
+   Abyss A Lonely Winter - Millennium Quick CSS
+   Abyss's Desktop Overhaul (custom winter theme: icy mountains, snow tree)
+   Deep night-navy base + glacier blue accent + frost-white highlights
    NOTE: the library shell rules below target Steam's current
    hashed CSS-module classes; if a Steam update changes them
    only the bonus library skin is lost, nothing breaks.
    ============================================================ */
 :root {
-  /* Neutral / interface surfaces -> pine navy */
-  --color-dull-1: #04121f !important;
-  --color-dull-2: #071a2b !important;
-  --color-dull-3: #0a2236 !important;
-  --color-dull-4: #0d2b42 !important;
-  --color-dull-5: #11344f !important;
-  --color-dull-6: #163f5e !important;
-  --color-dull-7: #1c4b6f !important;
-  --color-dull-8: #255d88 !important;
-  --color-dull-9: #3580b3 !important;
-  --color-dull-10: #5aa8d8 !important;
-  --color-dull-11: #a8d8f0 !important;
-  --color-dull-12: #eaf8ff !important;
-  --color-greyneutral-1: #04121f !important;
-  --color-greyneutral-2: #071a2b !important;
-  --color-greyneutral-3: #0a2236 !important;
-  --color-greyneutral-4: #0d2b42 !important;
-  --color-greyneutral-5: #11344f !important;
-  --color-greyneutral-6: #163f5e !important;
-  --color-greyneutral-7: #1c4b6f !important;
-  --color-greyneutral-8: #255d88 !important;
-  --color-greyneutral-9: #3580b3 !important;
-  --color-greyneutral-10: #5aa8d8 !important;
-  --color-greyneutral-11: #a8d8f0 !important;
-  --color-greyneutral-12: #eaf8ff !important;
+  /* Neutral / interface surfaces -> icy night navy */
+  --color-dull-1: #050f18 !important;
+  --color-dull-2: #081725 !important;
+  --color-dull-3: #0b1f31 !important;
+  --color-dull-4: #0f273c !important;
+  --color-dull-5: #143049 !important;
+  --color-dull-6: #1a3a56 !important;
+  --color-dull-7: #224763 !important;
+  --color-dull-8: #2d587a !important;
+  --color-dull-9: #3f7096 !important;
+  --color-dull-10: #6395bd !important;
+  --color-dull-11: #a9c6e0 !important;
+  --color-dull-12: #eaf4ff !important;
+  --color-greyneutral-1: #050f18 !important;
+  --color-greyneutral-2: #081725 !important;
+  --color-greyneutral-3: #0b1f31 !important;
+  --color-greyneutral-4: #0f273c !important;
+  --color-greyneutral-5: #143049 !important;
+  --color-greyneutral-6: #1a3a56 !important;
+  --color-greyneutral-7: #224763 !important;
+  --color-greyneutral-8: #2d587a !important;
+  --color-greyneutral-9: #3f7096 !important;
+  --color-greyneutral-10: #6395bd !important;
+  --color-greyneutral-11: #a9c6e0 !important;
+  --color-greyneutral-12: #eaf4ff !important;
 
-  /* Accent -> electric azure */
-  --color-accent-1: #041a2e !important;
-  --color-accent-2: #082b46 !important;
-  --color-accent-3: #0c3f63 !important;
-  --color-accent-4: #10547f !important;
-  --color-accent-5: #156b9c !important;
-  --color-accent-6: #1b83bc !important;
-  --color-accent-7: #2096d9 !important;
-  --color-accent-8: #22a7ff !important;
-  --color-accent-9: #3bb6ff !important;
-  --color-accent-10: #6fcbff !important;
-  --color-accent-11: #a9e2ff !important;
-  --color-accent-12: #e2f6ff !important;
-  --color-accent-contrast: #04121f !important;
+  /* Accent -> glacier blue */
+  --color-accent-1: #0a1a29 !important;
+  --color-accent-2: #0f283e !important;
+  --color-accent-3: #153a59 !important;
+  --color-accent-4: #1d4d75 !important;
+  --color-accent-5: #276392 !important;
+  --color-accent-6: #337bb0 !important;
+  --color-accent-7: #4d92c6 !important;
+  --color-accent-8: #68a8d8 !important;
+  --color-accent-9: #7fb8e6 !important;
+  --color-accent-10: #9ac9ef !important;
+  --color-accent-11: #c2dff8 !important;
+  --color-accent-12: #eaf5ff !important;
+  --color-accent-contrast: #06111c !important;
 
-  /* Secondary palette -> glacial cyan */
-  --color-cyan-1: #041f28 !important;
-  --color-cyan-2: #08303d !important;
-  --color-cyan-3: #0c4456 !important;
-  --color-cyan-4: #105a70 !important;
-  --color-cyan-5: #15738f !important;
-  --color-cyan-6: #1a8dae !important;
-  --color-cyan-7: #20a8cd !important;
-  --color-cyan-8: #2cc6ea !important;
-  --color-cyan-9: #7cf3ff !important;
-  --color-cyan-10: #a0f7ff !important;
-  --color-cyan-11: #c9fbff !important;
-  --color-cyan-12: #e9fdff !important;
-  --color-blue-9: #22a7ff !important;
-  --color-blue-10: #6fcbff !important;
+  /* Secondary palette -> frost white-blue */
+  --color-cyan-1: #0a1824 !important;
+  --color-cyan-2: #102536 !important;
+  --color-cyan-3: #17364e !important;
+  --color-cyan-4: #204a6a !important;
+  --color-cyan-5: #2a6088 !important;
+  --color-cyan-6: #3678a5 !important;
+  --color-cyan-7: #4f93c0 !important;
+  --color-cyan-8: #75b2d9 !important;
+  --color-cyan-9: #cfe6fb !important;
+  --color-cyan-10: #def0ff !important;
+  --color-cyan-11: #edf7ff !important;
+  --color-cyan-12: #f8fcff !important;
+  --color-blue-9: #7fb8e6 !important;
+  --color-blue-10: #a9d1f4 !important;
 
   /* Legacy Steam variables */
-  --main-bg-color: #0a2236 !important;
-  --main-dark-bg-color: #04121f !important;
-  --main-light-bg-color: #163f5e !important;
-  --header-bg-color: rgba(7, 26, 43, 0.92) !important;
+  --main-bg-color: #0b1f31 !important;
+  --main-dark-bg-color: #050f18 !important;
+  --main-light-bg-color: #1a3a56 !important;
+  --header-bg-color: rgba(8, 23, 37, 0.92) !important;
 }
 
-/* Overall window backdrop: misty blue forest glow */
+/* Overall window backdrop: cold snowy glow */
 html, body, #react-root, .DesktopUI, .BasicUI {
-  background-color: #071a2b !important;
+  background-color: #081725 !important;
   background-image:
-    radial-gradient(1200px 520px at 50% -12%, rgba(124, 243, 255, 0.24), transparent 62%),
-    radial-gradient(1000px 480px at 92% 108%, rgba(34, 167, 255, 0.20), transparent 60%) !important;
+    radial-gradient(1200px 520px at 50% -12%, rgba(207, 230, 251, 0.26), transparent 62%),
+    radial-gradient(1000px 480px at 92% 108%, rgba(127, 184, 230, 0.22), transparent 60%) !important;
   background-attachment: fixed !important;
-  color: #eaf8ff !important;
+  color: #eaf4ff !important;
 }
 
 /* ---- Desktop library shell (current Steam client) ---- */
 /* top menu bar */
 .d6lC1DgobB8- {
-  background: linear-gradient(180deg, #11344f 0%, #071a2b 100%) !important;
-  border-bottom: 1px solid rgba(124, 243, 255, 0.38) !important;
+  background: linear-gradient(180deg, #1a3a56 0%, #081725 100%) !important;
+  border-bottom: 1px solid rgba(207, 230, 251, 0.40) !important;
 }
 /* left game list sidebar */
 .jsz9DAW75D8- {
-  background: linear-gradient(180deg, #0e3350 0%, #0a2236 45%, #071a2b 100%) !important;
-  border-right: 1px solid rgba(34, 167, 255, 0.28) !important;
+  background: linear-gradient(180deg, #16344f 0%, #0b1f31 45%, #081725 100%) !important;
+  border-right: 1px solid rgba(127, 184, 230, 0.30) !important;
 }
 /* main content pane */
-._5vCM-W9orgY- { background: #0a2236 !important; }
+._5vCM-W9orgY- { background: #0b1f31 !important; }
 .CejrUD0B-k8-._4jbG0oe2QO4- {
-  background: linear-gradient(180deg, #103f5e 0%, #0a2236 42%, #071a2b 100%) !important;
+  background: linear-gradient(180deg, #1e4566 0%, #0f273c 42%, #081725 100%) !important;
 }
 /* library home hero + scrolled list backdrop */
 .txLryFC2Jig- {
-  background: linear-gradient(180deg, rgba(60, 183, 255, 0.30) 0%, rgba(13, 43, 66, 0.94) 55%, rgba(7, 26, 43, 0.98) 100%) !important;
+  background: linear-gradient(180deg, rgba(127, 184, 230, 0.30) 0%, rgba(18, 44, 66, 0.94) 55%, rgba(8, 23, 37, 0.98) 100%) !important;
 }
 .-Jz-lDb1AVM- {
-  background: linear-gradient(180deg, rgba(16, 63, 94, 0.92) 0%, rgba(10, 34, 54, 0.95) 45%, rgba(7, 26, 43, 0.98) 100%) !important;
+  background: linear-gradient(180deg, rgba(24, 58, 86, 0.92) 0%, rgba(13, 35, 54, 0.95) 45%, rgba(8, 23, 37, 0.98) 100%) !important;
 }
 
 /* Glacial scrollbars */
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #22a7ff, #7cf3ff) !important;
+  background: linear-gradient(180deg, #7fb8e6, #cfe6fb) !important;
   border-radius: 8px !important;
 }
 
 /* Selection + links */
-::selection { background: rgba(124, 243, 255, 0.38) !important; color: #fff !important; }
-a:hover, a:focus { color: #7cf3ff !important; }
+::selection { background: rgba(207, 230, 251, 0.38) !important; color: #06111c !important; }
+a:hover, a:focus { color: #cfe6fb !important; }
 
-/* ---- Misty Pines polish layer (library cards, buttons, inputs, menus) ---- */
-* { scrollbar-color: #7cf3ff #0a2236; }
+/* ---- A Lonely Winter polish layer (library cards, buttons, inputs, menus) ---- */
+* { scrollbar-color: #cfe6fb #0a2236; }
 
 /* top menu row: brighten labels, glassy hover */
 .d6lC1DgobB8- .S6nGVtyaaOo- { border-radius: 6px; transition: background .15s ease, color .15s ease; }
 .d6lC1DgobB8- .S6nGVtyaaOo- > div { color: #9fc9e2 !important; transition: color .15s ease; }
-.d6lC1DgobB8- .S6nGVtyaaOo-:hover { background: rgba(124, 243, 255, 0.10) !important; }
+.d6lC1DgobB8- .S6nGVtyaaOo-:hover { background: rgba(207, 230, 251, 0.10) !important; }
 .d6lC1DgobB8- .S6nGVtyaaOo-:hover > div { color: #eaf8ff !important; }
 
 /* main nav: glowing cyan active entry */
-._1CKlUMeUypQ-, ._1CKlUMeUypQ- * { color: #7cf3ff !important; text-shadow: 0 0 14px rgba(124, 243, 255, 0.65); }
+._1CKlUMeUypQ-, ._1CKlUMeUypQ- * { color: #cfe6fb !important; text-shadow: 0 0 14px rgba(207, 230, 251, 0.65); }
 ._7Ncqx72nJZs- { letter-spacing: 0.3px; }
 
 /* sidebar game rows */
 .jsz9DAW75D8- .UKRxXJKPRQ4- { border-radius: 7px; transition: background .12s ease, transform .12s ease; }
-.jsz9DAW75D8- .UKRxXJKPRQ4-:hover { background: linear-gradient(90deg, rgba(34, 167, 255, 0.22), rgba(124, 243, 255, 0.08)) !important; transform: translateX(2px); }
+.jsz9DAW75D8- .UKRxXJKPRQ4-:hover { background: linear-gradient(90deg, rgba(127, 184, 230, 0.22), rgba(207, 230, 251, 0.08)) !important; transform: translateX(2px); }
 .jsz9DAW75D8- .UKRxXJKPRQ4-:hover * { color: #ffffff !important; }
 
 /* sidebar home / collections links */
 .B9s47JCLQwQ- { border-radius: 8px; transition: background .15s ease, color .15s ease; }
-.B9s47JCLQwQ-:hover { background: rgba(124, 243, 255, 0.10) !important; }
+.B9s47JCLQwQ-:hover { background: rgba(207, 230, 251, 0.10) !important; }
 .B9s47JCLQwQ-:hover * { color: #eaf8ff !important; }
 
 /* game tiles: rounded covers with hover lift + cyan glow */
 ._8yMpZzQWXLQ- { border-radius: 14px; transition: transform .18s ease, box-shadow .18s ease, filter .18s ease; }
-._8yMpZzQWXLQ-:hover { transform: translateY(-4px) scale(1.025); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(124, 243, 255, 0.55), 0 0 26px rgba(34, 167, 255, 0.42); }
+._8yMpZzQWXLQ-:hover { transform: translateY(-4px) scale(1.025); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(207, 230, 251, 0.55), 0 0 26px rgba(127, 184, 230, 0.42); }
 ._8yMpZzQWXLQ- .FMp8QXopEyQ-, ._8yMpZzQWXLQ- ._2lU-ntI3l8M- { border-radius: 12px !important; overflow: hidden; }
 
 /* news / "what's new" cards */
@@ -151,30 +151,30 @@ a:hover, a:focus { color: #7cf3ff !important; }
 /* inputs (search, filters) */
 .DialogInput, .DialogTextInputBase {
   background: rgba(4, 18, 31, 0.72) !important;
-  border: 1px solid rgba(124, 243, 255, 0.22) !important;
+  border: 1px solid rgba(207, 230, 251, 0.22) !important;
   border-radius: 999px !important;
   color: #eaf8ff !important;
   transition: border-color .15s ease, box-shadow .15s ease;
 }
-.DialogInput:focus, .DialogTextInputBase:focus { border-color: #7cf3ff !important; box-shadow: 0 0 0 3px rgba(124, 243, 255, 0.16), 0 0 16px rgba(34, 167, 255, 0.25) !important; }
+.DialogInput:focus, .DialogTextInputBase:focus { border-color: #cfe6fb !important; box-shadow: 0 0 0 3px rgba(207, 230, 251, 0.16), 0 0 16px rgba(127, 184, 230, 0.25) !important; }
 
 /* dropdowns + dialog buttons */
 .DialogDropDown, ._DialogInputContainer {
   background: rgba(8, 30, 48, 0.86) !important;
-  border: 1px solid rgba(124, 243, 255, 0.14) !important;
+  border: 1px solid rgba(207, 230, 251, 0.14) !important;
   border-radius: 8px !important;
   color: #cfeaf8 !important;
   transition: background .15s ease, border-color .15s ease;
 }
-.DialogDropDown:hover { background: rgba(14, 48, 74, 0.96) !important; border-color: rgba(124, 243, 255, 0.5) !important; }
+.DialogDropDown:hover { background: rgba(14, 48, 74, 0.96) !important; border-color: rgba(207, 230, 251, 0.5) !important; }
 .DialogButton { border-radius: 9px !important; border: none !important; letter-spacing: 0.2px; transition: filter .15s ease, box-shadow .15s ease, background .15s ease; }
-.DialogButton.Secondary { background: rgba(9, 36, 56, 0.92) !important; color: #cfeaf8 !important; box-shadow: inset 0 0 0 1px rgba(124, 243, 255, 0.22) !important; }
-.DialogButton.Secondary:hover { background: rgba(20, 64, 96, 0.96) !important; color: #ffffff !important; box-shadow: inset 0 0 0 1px rgba(124, 243, 255, 0.55) !important; }
-.DialogButton.Primary { background: linear-gradient(90deg, #22a7ff 0%, #7cf3ff 100%) !important; color: #03111c !important; font-weight: 700 !important; box-shadow: 0 0 16px rgba(34, 167, 255, 0.35) !important; }
-.DialogButton.Primary:hover { filter: brightness(1.08); box-shadow: 0 0 22px rgba(124, 243, 255, 0.55) !important; }
+.DialogButton.Secondary { background: rgba(9, 36, 56, 0.92) !important; color: #cfeaf8 !important; box-shadow: inset 0 0 0 1px rgba(207, 230, 251, 0.22) !important; }
+.DialogButton.Secondary:hover { background: rgba(20, 64, 96, 0.96) !important; color: #ffffff !important; box-shadow: inset 0 0 0 1px rgba(207, 230, 251, 0.55) !important; }
+.DialogButton.Primary { background: linear-gradient(90deg, #7fb8e6 0%, #cfe6fb 100%) !important; color: #03111c !important; font-weight: 700 !important; box-shadow: 0 0 16px rgba(127, 184, 230, 0.35) !important; }
+.DialogButton.Primary:hover { filter: brightness(1.08); box-shadow: 0 0 22px rgba(207, 230, 251, 0.55) !important; }
 .DialogButton.Primary.Disabled { filter: grayscale(0.6) brightness(0.7); box-shadow: none !important; }
 
-::selection { background: rgba(124, 243, 255, 0.38) !important; color: #fff !important; }
+::selection { background: rgba(207, 230, 251, 0.38) !important; color: #06111c !important; }
 
 /* translucent library pane so the misty backdrop glows through */
 ._5vCM-W9orgY- { background: rgba(10, 34, 54, 0.74) !important; }
@@ -182,8 +182,8 @@ a:hover, a:focus { color: #7cf3ff !important; }
 .d6lC1DgobB8- { background: linear-gradient(180deg, rgba(17, 52, 79, 0.94) 0%, rgba(7, 26, 43, 0.96) 100%) !important; }
 html, body, #react-root, .DesktopUI, .BasicUI {
   background-image:
-    radial-gradient(1100px 520px at 52% -10%, rgba(124, 243, 255, 0.30), transparent 60%),
-    radial-gradient(900px 520px at 8% 105%, rgba(34, 167, 255, 0.20), transparent 60%),
-    radial-gradient(900px 520px at 95% 100%, rgba(34, 167, 255, 0.16), transparent 60%),
+    radial-gradient(1100px 520px at 52% -10%, rgba(207, 230, 251, 0.30), transparent 60%),
+    radial-gradient(900px 520px at 8% 105%, rgba(127, 184, 230, 0.20), transparent 60%),
+    radial-gradient(900px 520px at 95% 100%, rgba(127, 184, 230, 0.16), transparent 60%),
     linear-gradient(180deg, #071a2b 0%, #0a2236 45%, #04121f 100%) !important;
 }

@@ -13,11 +13,11 @@ gerundete **Fenster-Ränder** in der Theme-Farbe und passende Windows-Akzentpale
 
 ![Neon Tokyo Techwear – UI-Mockup](docs/screenshots/theme-06.png)
 
-> UI-Mockup des Presets **06 Neon Tokyo Techwear** – die Palette des aktuellen *Misty Pines*-Showcase-Looks (Piniennacht-Blau, elektrisches Azur, Gletscher-Cyan) kombiniert mit dem eigenen animierten **Misty-Pines**-Wald-Wallpaper sowie blauen Steam-/Icon-/Screensaver-Skins.
+> UI-Mockup des Presets **06 Neon Tokyo Techwear** (dunkel, Steelar-Schrift). Der aktuelle Showcase-Look **A Lonely Winter** (v1.11.0) verfeinert das zu einer kalten Nachtblau-/Gletscherblau-/Schneeweiß-Palette passend zum eisigen Berg-Wallpaper mit weißem Schneebaum - nur Dunkelmodus, kein Hellmodus.
 
 ## 🎬 Video
 
-[![Trailer ansehen](https://img.shields.io/badge/▶%20Trailer%20ansehen-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.10.0/abyss-desktop-overhaul-trailer.mp4)
+[![Trailer ansehen](https://img.shields.io/badge/▶%20Trailer%20ansehen-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.11.0/abyss-desktop-overhaul-trailer.mp4)
 
 1:21-min-Trailer auf **Englisch** (1920×1080, alle 12 Theme-Vorschaukarten + Feature-Slides, synthetischer Synthwave-Loop):
 [`docs/promo/abyss-desktop-overhaul-trailer.mp4`](docs/promo/abyss-desktop-overhaul-trailer.mp4) ·
@@ -62,15 +62,15 @@ interaktive Galerie: [`docs/gallery.html`](docs/gallery.html).
 | **switcher** | **Abyss Theme Switcher** als Desktop-Verknüpfung (GUI + CLI): alle 12 Themes live wechseln – Akzent, YASB-Bar, Files, Terminal, Cursor & Wallpaper-Engine-Wallpaper |
 | **screensaver** | **Misty-Pines-Screensaver** (`AbyssVaporwave.scr`): tiefblauer Dunst-Nachthimmel, blasser Mond, dunkle Tannenkämme, leuchtende Schneepartikel, große Steelar-Uhr + Datum; 10 Min Inaktivität |
 
-### Bonus-Setup (Showcase-Rechner – aktueller Look: Misty Pines)
-- **Rainmeter „Mond“**-Widgets (Uhr, Wetter, Player, Papierkorb) im Misty-Pines-Look: weiße Steelar-Uhr zentriert über dem leuchtenden Wald, cyanfarbene Mediensteuerung
-- **10-teiliges Misty-Pines-Icon-Pack**: `scripts/make_icons.py` (Dieser PC, Papierkorb, Dokumente, Downloads, Musik, Bilder, Videos, Netzwerk, Systemsteuerung; pro Benutzer, mit Backup)
-- **VS Code-/Cursor-Themes**: „Abyss Misty Pines“ (dunkles Piniennacht-Blau, aktueller Look) in `extras/vscode/abyss-misty-pines/`, dazu „Abyss Sakura“ (`extras/vscode/abyss-sakura/`) und „Abyss Vaporwave“ (`extras/vscode/abyss-vaporwave/`)
+### Bonus-Setup (Showcase-Rechner – aktueller Look: A Lonely Winter)
+- **Rainmeter „Mond“**-Widgets (Uhr, Wetter, Player, Papierkorb) im A-Lonely-Winter-Look: weiße Steelar-Uhr zentriert über der Schneeszene, frostblaue Mediensteuerung
+- **10-teiliges A-Lonely-Winter-Icon-Pack**: `scripts/make_icons.py` (Dieser PC, Papierkorb, Dokumente, Downloads, Musik, Bilder, Videos, Netzwerk, Systemsteuerung; pro Benutzer, mit Backup)
+- **VS Code-/Cursor-Themes**: „Abyss Lonely Winter“ (Nachtblau / Gletscherblau, aktueller Look) in `extras/vscode/abyss-lonely-winter/`, dazu „Abyss Misty Pines“, „Abyss Sakura“ und „Abyss Vaporwave“
 - **Begleit-Apps**: Twinkle Tray (Monitor-Helligkeit), EarTrumpet (Lautstärke pro App), ModernFlyouts (moderne OSDs), Microsoft PowerToys
-- **Steam Millennium v3.8.0 + Abyss-Misty-Pines-Skin (aufpoliert)**: `assets/steam/quick.css` - tiefe Piniennacht-Bibliothek, elektrisch-azure Akzente, Gletscher-Cyan-Highlights, halbtransparente Glasflächen, abgerundete Cover mit Hover-Lift + Cyan-Glow, leuchtender aktiver Nav-Eintrag, Pill-Suchfelder, Navy-Dropdowns, Azur-zu-Cyan-Gradient-Buttons, Glas-Hover für Seitenleisten-Zeilen/Menüpunkte, Gradient-Scrollbars
+- **Steam Millennium v3.8.0 + Abyss-A-Lonely-Winter-Skin (aufpoliert)**: `assets/steam/quick.css` - tiefe Nachtblau-Bibliothek, Gletscherblau-Akzente, Frostweiß-Highlights, halbtransparente Glasflächen, abgerundete Cover mit Hover-Lift + Frost-Glow, leuchtender aktiver Nav-Eintrag, Pill-Suchfelder, Navy-Dropdowns, Gletscherblau-zu-Frost-Gradient-Buttons, Glas-Hover für Seitenleisten-Zeilen/Menüpunkte, Gradient-Scrollbars
 - **Misty-Pines-Steam-Startvideo**: `assets/steam/misty_pines_startup.webm` (VP9, 1280x720, 6,8 s, 525 KB) gerendert mit `scripts/make_startup_movie.py` - ziehender Nebel, leuchtende Schneepartikel und animierter Steelar-Titel „MISTY PINES“; installiert unter `Steam\steamui\movies\misty_pines_startup.webm`; Installation durch Entpacken des offiziellen `millennium-v3.8.0-windows-x86_64.zip` in den Steam-Ordner und Kopieren von `quick.css` nach `Steam\millennium\config\quick.css`
 - **Animiertes Misty-Pines-Wallpaper**: eigenes Wallpaper-Engine-Web-Projekt `assets/wallpaper_engine/misty_pines/` (dunstiger blauer Tannenwald, ziehender Nebel, Lichtstrahlen, leuchtende Schneepartikel) installiert nach `myprojects\Abyss_MistyPines`; `scripts/make_misty_pines.py` rendert außerdem Preview und das Sperrbild `misty-pines.png`
-- **9 Millennium-Plugins** (Details: [`docs/steam-plugins.md`](docs/steam-plugins.md)): Easy SteamGrid (SGDB-Button), HLTB for Steam, Steam Librarian, Player Count, Achievement Groups, Collections+, Easy Restart / Reload, Recent Chats, Fullscreen Notifications Fix - Profil-Artwork bleibt unangetastet
+- **15 Millennium-Plugins** (Details: [`docs/steam-plugins.md`](docs/steam-plugins.md)): Easy SteamGrid (SGDB-Button), HLTB for Steam, Steam Librarian, Player Count, Achievement Groups, Collections+, Easy Restart / Reload, Recent Chats, Fullscreen Notifications Fix + **Profil-Statistiken** (FaceIt Stats, Leetify Extension, CSStats.gg Extension, CS2 Profile Stats, CSWatch Plugin, Dota 2 Stats) - Avatar / Profil-Artwork bleibt unangetastet
 - **Steam-Bibliotheks-Artworks**: `scripts/steam_grid_covers.py` füllt `userdata\<id>\config\grid` mit offiziellen Steam-CDN-Portraits, Hero-Bildern und Logos für die ganze Bibliothek (SteamGridDB-kompatibles Dateiformat)
 
 **Wallpaper:** wird nie angefasst (Wallpaper Engine / eigenes Bild bleibt).

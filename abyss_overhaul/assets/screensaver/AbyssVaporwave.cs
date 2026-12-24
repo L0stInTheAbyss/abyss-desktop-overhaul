@@ -42,7 +42,7 @@ namespace AbyssSaver
             Bounds = Screen.PrimaryScreen.Bounds;
             TopMost = true;
             ShowInTaskbar = false;
-            BackColor = Color.FromArgb(7, 26, 44);
+            BackColor = Color.FromArgb(6, 17, 28);
             DoubleBuffered = true;
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint, true);
             try
@@ -81,9 +81,9 @@ namespace AbyssSaver
         {
             Graphics g = e.Graphics; g.SmoothingMode = SmoothingMode.AntiAlias;
             RectangleF r = new RectangleF(0, 0, W, horizon);
-            using (LinearGradientBrush sky = new LinearGradientBrush(r, Color.FromArgb(7, 26, 44), Color.FromArgb(46, 150, 184), 90f))
+            using (LinearGradientBrush sky = new LinearGradientBrush(r, Color.FromArgb(6, 17, 28), Color.FromArgb(140, 178, 214), 90f))
             {
-                ColorBlend cb = new ColorBlend(4); cb.Colors = new[] { Color.FromArgb(6, 22, 38), Color.FromArgb(13, 54, 82), Color.FromArgb(28, 104, 138), Color.FromArgb(72, 186, 216) }; cb.Positions = new[] { 0f, 0.55f, 0.82f, 1f };
+                ColorBlend cb = new ColorBlend(4); cb.Colors = new[] { Color.FromArgb(6, 16, 27), Color.FromArgb(12, 36, 56), Color.FromArgb(34, 72, 105), Color.FromArgb(140, 178, 214) }; cb.Positions = new[] { 0f, 0.55f, 0.82f, 1f };
                 sky.InterpolationColors = cb; g.FillRectangle(sky, 0, 0, W, horizon + 1);
             }
             Random rs = new Random(7);
@@ -97,10 +97,10 @@ namespace AbyssSaver
             using (GraphicsPath gp = new GraphicsPath())
             {
                 gp.AddEllipse(cx - R, cy - R, R * 2, R * 2);
-                using (LinearGradientBrush sun = new LinearGradientBrush(new RectangleF(cx - R, cy - R, R * 2, R * 2), Color.FromArgb(236, 252, 255), Color.FromArgb(150, 230, 255), 90f))
+                using (LinearGradientBrush sun = new LinearGradientBrush(new RectangleF(cx - R, cy - R, R * 2, R * 2), Color.FromArgb(250, 253, 255), Color.FromArgb(176, 208, 236), 90f))
                 { g.FillPath(sun, gp); }
                 g.SetClip(gp);
-                using (SolidBrush cut = new SolidBrush(Color.FromArgb(30, 110, 144)))
+                using (SolidBrush cut = new SolidBrush(Color.FromArgb(32, 66, 96)))
                 {
                     float off = (t * 16f) % (R * 0.34f);
                     for (int i = 0; i < 9; i++) { float y = cy + R * 0.16f + i * R * 0.13f + off * 0.35f; g.FillRectangle(cut, cx - R, y, R * 2, 4 + i * 1.7f); }
@@ -109,20 +109,20 @@ namespace AbyssSaver
             }
             PointF[][] ridges = new[] {
                 Ridge(horizon + 8, H * 0.16f, 1234), Ridge(horizon + 26, H * 0.105f, 4321) };
-            using (SolidBrush b1 = new SolidBrush(Color.FromArgb(16, 54, 78))) g.FillPolygon(b1, ridges[0]);
-            using (SolidBrush b2 = new SolidBrush(Color.FromArgb(9, 38, 58))) g.FillPolygon(b2, ridges[1]);
-            using (LinearGradientBrush gg = new LinearGradientBrush(new PointF(0, horizon), new PointF(0, H), Color.FromArgb(10, 42, 66), Color.FromArgb(4, 18, 30)))
+            using (SolidBrush b1 = new SolidBrush(Color.FromArgb(56, 88, 120))) g.FillPolygon(b1, ridges[0]);
+            using (SolidBrush b2 = new SolidBrush(Color.FromArgb(26, 50, 74))) g.FillPolygon(b2, ridges[1]);
+            using (LinearGradientBrush gg = new LinearGradientBrush(new PointF(0, horizon), new PointF(0, H), Color.FromArgb(30, 54, 78), Color.FromArgb(6, 16, 27)))
                 g.FillRectangle(gg, 0, horizon, W, H - horizon);
             float vx = W / 2, vy = horizon + 4;
-            using (Pen pc = new Pen(Color.FromArgb(160, 124, 243, 255), Math.Max(1.2f, H / 700f)))
+            using (Pen pc = new Pen(Color.FromArgb(150, 168, 200, 235), Math.Max(1.2f, H / 700f)))
                 for (int i = -24; i <= 24; i++) g.DrawLine(pc, vx, vy, vx + i * W * 0.075f, H + 40);
             for (int k = 0; k < 26; k++)
             {
                 float z = (k + (t * 1.15f) % 1f) / 26f; float p = (float)Math.Pow(z, 2.25); float y = vy + (H - vy) * p;
                 int al = (int)(Math.Min(1f, 0.25f + p * 1.4f) * 200);
-                using (Pen pp = new Pen(Color.FromArgb(al, 34, 167, 255), Math.Max(1.2f, H / 700f))) g.DrawLine(pp, 0, y, W, y);
+                using (Pen pp = new Pen(Color.FromArgb(al, 127, 184, 230), Math.Max(1.2f, H / 700f))) g.DrawLine(pp, 0, y, W, y);
             }
-            using (Pen ph = new Pen(Color.FromArgb(215, 190, 242, 255), 2f)) g.DrawLine(ph, 0, horizon, W, horizon);
+            using (Pen ph = new Pen(Color.FromArgb(235, 245, 255, 255), 2f)) g.DrawLine(ph, 0, horizon, W, horizon);
             foreach (Petal p in petals)
             {
                 p.Ph += 0.06f; p.X += p.VX * 0.033f + (float)Math.Sin(p.Ph) * 0.8f; p.Y += p.VY * 0.033f + (float)Math.Cos(p.Ph * 0.7f) * 0.4f; p.Rot += p.VR * 0.033f;
@@ -137,9 +137,9 @@ namespace AbyssSaver
             string time = DateTime.Now.ToString("HH:mm"); string date = DateTime.Now.ToString("dddd, d. MMMM yyyy", new System.Globalization.CultureInfo("de-DE"));
             StringFormat sf = new StringFormat { Alignment = StringAlignment.Center };
             using (SolidBrush shadow = new SolidBrush(Color.FromArgb(170, 2, 12, 24))) g.DrawString(time, clockFont, shadow, cx + 5, H * 0.13f + 5, sf);
-            using (SolidBrush white = new SolidBrush(Color.FromArgb(250, 238, 250, 255))) g.DrawString(time, clockFont, white, cx, H * 0.13f, sf);
-            using (SolidBrush cyBrush = new SolidBrush(Color.FromArgb(240, 124, 243, 255))) g.DrawString(date, dateFont, cyBrush, cx, H * 0.13f + clockFont.GetHeight(g) + 24, sf);
-            using (SolidBrush pk = new SolidBrush(Color.FromArgb(210, 190, 242, 255))) g.DrawString("ABYSS'S DESKTOP OVERHAUL  ·  MISTY PINES", smallFont, pk, cx, H - 70, sf);
+            using (SolidBrush white = new SolidBrush(Color.FromArgb(248, 252, 255, 255))) g.DrawString(time, clockFont, white, cx, H * 0.13f, sf);
+            using (SolidBrush cyBrush = new SolidBrush(Color.FromArgb(240, 158, 205, 245))) g.DrawString(date, dateFont, cyBrush, cx, H * 0.13f + clockFont.GetHeight(g) + 24, sf);
+            using (SolidBrush pk = new SolidBrush(Color.FromArgb(220, 206, 228, 245))) g.DrawString("ABYSS'S DESKTOP OVERHAUL  ·  A LONELY WINTER", smallFont, pk, cx, H - 70, sf);
         }
 
         PointF[] Ridge(float baseY, float amp, int seed)

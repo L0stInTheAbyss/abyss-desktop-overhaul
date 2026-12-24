@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Misty Pines desktop icon pack (per-user, reversible via backup/icons.json).
+"""A Lonely Winter desktop icon pack (per-user, reversible via backup/icons.json).
 
 Generates .ico files in %LOCALAPPDATA%\\AbyssDesktopOverhaul\\Icons and registers them for
 This PC, Recycle Bin (empty/full), Documents, Downloads, Music, Pictures, Videos, Network and
@@ -19,13 +19,13 @@ from PIL import Image, ImageDraw
 OUT = Path(os.environ["LOCALAPPDATA"]) / "AbyssDesktopOverhaul" / "Icons"
 BK = Path(os.environ["LOCALAPPDATA"]) / "AbyssDesktopOverhaul" / "backup" / "icons.json"
 S = 256
-PINK = (124, 243, 255, 255)
-CYAN = (34, 167, 255, 255)
-INDIGO = (12, 38, 62, 255)
-PALE = (232, 248, 255, 255)
+PINK = (207, 230, 251, 255)
+CYAN = (127, 184, 230, 255)
+INDIGO = (11, 29, 46, 255)
+PALE = (232, 244, 255, 255)
 WHITE = (255, 255, 255, 255)
-WARM = (255, 236, 179, 255)
-MINT = (110, 232, 214, 255)
+WARM = (255, 228, 190, 255)
+MINT = (168, 214, 240, 255)
 
 FOLDERS = {
     "documents": "{450D8FBA-AD25-11D0-98A8-0800361B1103}",
