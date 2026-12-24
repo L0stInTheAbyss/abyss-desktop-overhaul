@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.9.0 - 2026-12-24
+
+Steam polish round (Misty Pines):
+
+- **Library polish layer** in `assets/steam/quick.css`: translucent glass main pane / sidebar / top bar so the misty
+  backdrop glows through, rounded game covers with hover-lift and cyan glow, rounded news cards, glowing cyan active
+  nav entry, brightened glass-hover top menu items, glass hover for sidebar game rows and home/collections links,
+  pill-shaped inputs with focus glow, navy dropdowns, azure-to-cyan gradient primary buttons + navy secondary buttons,
+  blue-to-cyan gradient scrollbars
+- **Misty Pines Steam startup movie** (`assets/steam/misty_pines_startup.webm`): 6.8 s VP9 720p, rendered by
+  `scripts/make_startup_movie.py` (PIL frames + ffmpeg): drifting fog, glowing snow motes and an animated Steelar
+  "MISTY PINES" title; installed to `Steam\steamui\movies\misty_pines_startup.webm`
+
 ## 1.8.0 - 2026-12-24
 
 **Misty Pines** conversion (reference: blue foggy pine forest, glowing snow motes, white Steelar clock):

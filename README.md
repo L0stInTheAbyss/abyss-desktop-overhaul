@@ -22,7 +22,7 @@ per-user apps, so it is fully reversible.
 
 ## 🎬 Video
 
-[![Watch the trailer](https://img.shields.io/badge/▶%20Watch%20trailer-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.8.0/abyss-desktop-overhaul-trailer.mp4)
+[![Watch the trailer](https://img.shields.io/badge/▶%20Watch%20trailer-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.9.0/abyss-desktop-overhaul-trailer.mp4)
 
 A 1:21 min promo trailer in **English** (1920×1080, built from the 12 theme previews and feature
 slides, with a synthesized synthwave loop) is available as
@@ -82,7 +82,8 @@ Open [`docs/gallery.html`](docs/gallery.html) for the interactive live gallery.*
 - **10-piece Misty Pines icon pack**: `scripts/make_icons.py` (This PC, Recycle Bin, Documents, Downloads, Music, Pictures, Videos, Network, Control Panel; per-user, backed up)
 - **VS Code / Cursor themes**: "Abyss Misty Pines" (dark pine navy, current look) in `extras/vscode/abyss-misty-pines/`, plus "Abyss Sakura" (`extras/vscode/abyss-sakura/`) and "Abyss Vaporwave" (`extras/vscode/abyss-vaporwave/`)
 - **Companion apps**: Twinkle Tray (monitor brightness), EarTrumpet (per-app volume mixer), ModernFlyouts (modern OSDs), Microsoft PowerToys
-- **Steam Millennium v3.8.0 + Abyss Misty Pines skin**: `assets/steam/quick.css` (deep pine-navy library, electric azure accents, glacial-cyan highlights, blue-to-cyan gradient scrollbars); install by extracting the official `millennium-v3.8.0-windows-x86_64.zip` into the Steam folder and copying `quick.css` to `Steam\millennium\config\quick.css`
+- **Steam Millennium v3.8.0 + Abyss Misty Pines skin (polished)**: `assets/steam/quick.css` - deep pine-navy library, electric azure accents, glacial-cyan highlights, translucent glass panes, rounded covers with hover-lift + cyan glow, glowing active nav entry, pill inputs, navy dropdowns, azure-to-cyan gradient primary buttons, glass hover states for sidebar rows/menu items, gradient scrollbars
+- **Misty Pines Steam startup movie**: `assets/steam/misty_pines_startup.webm` (VP9, 1280x720, 6.8 s, 525 KB) rendered by `scripts/make_startup_movie.py` - drifting fog, glowing snow motes and an animated Steelar "MISTY PINES" title; installed to `Steam\steamui\movies\misty_pines_startup.webm`; install by extracting the official `millennium-v3.8.0-windows-x86_64.zip` into the Steam folder and copying `quick.css` to `Steam\millennium\config\quick.css`
 - **Misty Pines animated wallpaper**: custom Wallpaper Engine web project `assets/wallpaper_engine/misty_pines/` (foggy blue pine forest, drifting mist, light rays, glowing snow motes) installed to `myprojects\Abyss_MistyPines`; `scripts/make_misty_pines.py` also renders its preview and the `misty-pines.png` lock-screen image
 - **Steam library artwork**: `scripts/steam_grid_covers.py` fills `userdata\<id>\config\grid` with official Steam CDN portraits, heroes and logos for the whole library (SteamGridDB-compatible file layout)
 
