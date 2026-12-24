@@ -1,7 +1,7 @@
 # ✦ Abyss's Desktop Overhaul
 
-[![Release](https://img.shields.io/github/v/release/L0stInTheAbyss/abyss-desktop-overhaul?style=for-the-badge&logo=github&color=ff5bd0)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/latest)
-[![Windows 11](https://img.shields.io/badge/Windows-11-35e0ff?style=for-the-badge&logo=windows11&logoColor=white)](#voraussetzungen)
+[![Release](https://img.shields.io/github/v/release/L0stInTheAbyss/abyss-desktop-overhaul?style=for-the-badge&logo=github&color=ff9fc4)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/latest)
+[![Windows 11](https://img.shields.io/badge/Windows-11-4fa3ff?style=for-the-badge&logo=windows11&logoColor=white)](#voraussetzungen)
 [![License MIT](https://img.shields.io/badge/License-MIT-9b8cff?style=for-the-badge)](LICENSE)
 
 **Ein Installer. 12 Anime-Themes. Du entscheidest, was installiert wird.**
@@ -11,11 +11,13 @@ Komplettes, umkehrbares Windows-11-Overhaul: gläserne Taskbar & Startmenü, **Y
 gerundete **Fenster-Ränder** in der Theme-Farbe und passende Windows-Akzentpalette. Es wird
 **nichts in `C:\Windows` gepatcht** – alles liegt in `HKCU`, Windhawk und Per-User-Apps.
 
-![Vaporwave Sapphire – UI-Mockup](docs/screenshots/theme-08.png)
+![Sakura Glass – UI-Mockup](docs/screenshots/theme-01.png)
+
+> UI-Mockup des **Sakura Glass**-Presets (01) – der aktuelle Showcase-Look: Himmelblau, Sakura-Pink, Milchglas. Startmenü, Taskleiste und Dateimanager im Theme-Stil.
 
 ## 🎬 Video
 
-[![Trailer ansehen](https://img.shields.io/badge/▶%20Trailer%20ansehen-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.6.1/abyss-desktop-overhaul-trailer.mp4)
+[![Trailer ansehen](https://img.shields.io/badge/▶%20Trailer%20ansehen-MP4%201%3A21-ff5bd0?style=for-the-badge&logo=github)](https://github.com/L0stInTheAbyss/abyss-desktop-overhaul/releases/download/v1.7.0/abyss-desktop-overhaul-trailer.mp4)
 
 1:21-min-Trailer auf **Englisch** (1920×1080, alle 12 Theme-Vorschaukarten + Feature-Slides, synthetischer Synthwave-Loop):
 [`docs/promo/abyss-desktop-overhaul-trailer.mp4`](docs/promo/abyss-desktop-overhaul-trailer.mp4) ·
@@ -58,15 +60,14 @@ interaktive Galerie: [`docs/gallery.html`](docs/gallery.html).
 | **discord** | Vencord-Theme (Indigo-Glas, Pink/Cyan-Akzente) in `%APPDATA%\Vencord\themes`, automatisch aktiviert |
 | **wallpaper** | **12 animierte Wallpaper-Engine-Web-Wallpapers** – eine Variante pro Theme-Palette (Sonne, bewegtes Neon-Grid, Sterne, Sakura) in `projects\myprojects\Abyss_XX_*` |
 | **switcher** | **Abyss Theme Switcher** als Desktop-Verknüpfung (GUI + CLI): alle 12 Themes live wechseln – Akzent, YASB-Bar, Files, Terminal, Cursor & Wallpaper-Engine-Wallpaper |
-| **screensaver** | **Vaporwave-Screensaver** (`AbyssVaporwave.scr`): Sonne, bewegtes Neon-Grid, Blüten, große Steelar-Uhr + Datum; 10 Min Inaktivität |
+| **screensaver** | **Sakura-Screensaver** (`AbyssVaporwave.scr`): Pastellhimmel, rosa Sonne, bewegtes Grid, Blüten, große Uhr + Datum; 10 Min Inaktivität |
 
-### Bonus-Setup in v1.5.0 (auf dem Showcase-Rechner installiert)
-- **Rainmeter „Mond“**-Widgets (Uhr, Wetter, Player, Papierkorb) in Vaporwave-Farben
-- **Auto-Theme nach Uhrzeit**: `scripts/auto_theme.py` – 08:00 `Sakura Glass (01)`, 20:00 `Vaporwave Sapphire (08)` (zwei tägliche Aufgaben; `--uninstall` entfernt sie)
-- **10-teiliges Neon-Icon-Pack**: `scripts/make_icons.py` (Dieser PC, Papierkorb, Dokumente, Downloads, Musik, Bilder, Videos, Netzwerk, Systemsteuerung; pro Benutzer, mit Backup)
-- **VS Code-/Cursor-Theme** „Abyss Vaporwave“: `extras/vscode/abyss-vaporwave/`
+### Bonus-Setup (Showcase-Rechner – aktueller Look: Sakura Glass)
+- **Rainmeter „Mond“**-Widgets (Uhr, Wetter, Player, Papierkorb) in Sakura-Farben (dunkelindigo Text, pinke Buttons)
+- **10-teiliges Sakura-Icon-Pack**: `scripts/make_icons.py` (Dieser PC, Papierkorb, Dokumente, Downloads, Musik, Bilder, Videos, Netzwerk, Systemsteuerung; pro Benutzer, mit Backup)
+- **VS Code-/Cursor-Themes**: „Abyss Sakura“ (hell, aktueller Look) in `extras/vscode/abyss-sakura/` und „Abyss Vaporwave“ in `extras/vscode/abyss-vaporwave/`
 - **Begleit-Apps**: Twinkle Tray (Monitor-Helligkeit), EarTrumpet (Lautstärke pro App), ModernFlyouts (moderne OSDs), Microsoft PowerToys
-- **Steam Millennium v3.8.0 + Abyss-Vaporwave-Skin**: `assets/steam/quick.css` (Indigo/Pink/Cyan-Bibliothek, Neon-Scrollbars); Installation durch Entpacken des offiziellen `millennium-v3.8.0-windows-x86_64.zip` in den Steam-Ordner und Kopieren von `quick.css` nach `Steam\millennium\config\quick.css`
+- **Steam Millennium v3.8.0 + Abyss-Sakura-Skin**: `assets/steam/quick.css` (Dusk-Plum-Bibliothek, Sakura-Pink-Akzente, Himmelblau-Highlights, Gradient-Scrollbars); Installation durch Entpacken des offiziellen `millennium-v3.8.0-windows-x86_64.zip` in den Steam-Ordner und Kopieren von `quick.css` nach `Steam\millennium\config\quick.css`
 - **Steam-Bibliotheks-Artworks**: `scripts/steam_grid_covers.py` füllt `userdata\<id>\config\grid` mit offiziellen Steam-CDN-Portraits, Hero-Bildern und Logos für die ganze Bibliothek (SteamGridDB-kompatibles Dateiformat)
 
 **Wallpaper:** wird nie angefasst (Wallpaper Engine / eigenes Bild bleibt).

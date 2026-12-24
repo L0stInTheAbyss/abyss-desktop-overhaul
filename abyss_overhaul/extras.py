@@ -424,11 +424,11 @@ VENCORD_CSS = string.Template("""/**
   --text-normal: $text;
   --text-muted: $muted;
   --text-link: $a2;
-  --header-primary: #ffffff;
+  --header-primary: $heading;
   --header-secondary: $muted;
   --interactive-normal: $text;
-  --interactive-hover: #ffffff;
-  --interactive-active: #ffffff;
+  --interactive-hover: $heading;
+  --interactive-active: $heading;
   --interactive-muted: $muted;
   --brand-260: $a2;
   --brand-360: $a;
@@ -468,14 +468,34 @@ def discord(theme: dict, log=None):
     tdir = util.ensure_dir(ven / "themes")
     g = themes.glass_rgb(theme)
     a_rgb, a2_rgb = themes.hex_to_rgb(theme["accent"]), themes.hex_to_rgb(theme["accent2"])
+    white = (255, 255, 255)
+    a = themes.hex_to_rgb(theme["accent"])
+    a2 = themes.hex_to_rgb(theme["accent2"])
+    light = theme.get("mode") == "light"
+    if light:
+        # pastel glass theme (e.g. Sakura Glass): blush-white panels, dark ink text, sky-blue & pink accents
+        vals = dict(
+            bg=themes.rgb_to_hex(themes.mix(white, a2, 0.10)),
+            bg2=themes.rgb_to_hex(themes.mix(white, a2, 0.20)),
+            bg3=themes.rgb_to_hex(themes.mix(white, a2, 0.30)),
+            elev=themes.rgb_to_hex(themes.mix(white, a, 0.10)),
+            elev2=themes.rgb_to_hex(themes.mix(white, a, 0.22)),
+            hover=themes.rgba(a_rgb, 0.14), sel=themes.rgba(a2_rgb, 0.30), line=themes.rgba(a2_rgb, 0.30),
+            heading=theme["text"],
+            glow_a=themes.rgba(a2_rgb, 0.22), glow_b=themes.rgba(a_rgb, 0.16),
+        )
+    else:
+        vals = dict(
+            bg=themes.rgb_to_hex(themes.scale(g, 1.06)), bg2=themes.rgb_to_hex(themes.scale(g, 0.92)),
+            bg3=themes.rgb_to_hex(themes.scale(g, 0.80)),
+            elev=themes.rgb_to_hex(themes.mix(g, (255, 255, 255), 0.08)), elev2=themes.rgb_to_hex(themes.mix(g, (255, 255, 255), 0.16)),
+            hover=themes.rgba(a_rgb, 0.12), sel=themes.rgba(a_rgb, 0.22), line=themes.rgba(a2_rgb, 0.18),
+            heading="#ffffff",
+            glow_a=themes.rgba(a_rgb, 0.10), glow_b=themes.rgba(a2_rgb, 0.09),
+        )
     css = VENCORD_CSS.safe_substitute(
-        name="Vaporwave Sapphire" if theme["key"] == "vaporwave_sapphire" else theme["name"],
-        bg=themes.rgb_to_hex(themes.scale(g, 1.06)), bg2=themes.rgb_to_hex(themes.scale(g, 0.92)), bg3=themes.rgb_to_hex(themes.scale(g, 0.80)),
-        elev=themes.rgb_to_hex(themes.mix(g, (255, 255, 255), 0.08)), elev2=themes.rgb_to_hex(themes.mix(g, (255, 255, 255), 0.16)),
-        hover=themes.rgba(a_rgb, 0.12), sel=themes.rgba(a_rgb, 0.22), line=themes.rgba(a2_rgb, 0.18),
-        text=theme["text"], muted=theme["muted"], a=theme["accent"], a2=theme["accent2"],
-        glow_a=themes.rgba(a_rgb, 0.10), glow_b=themes.rgba(a2_rgb, 0.09))
-    theme_path = tdir / "vaporwave-sapphire.theme.css"
+        name=theme["name"], text=theme["text"], muted=theme["muted"], a=theme["accent"], a2=theme["accent2"], **vals)
+    theme_path = tdir / (theme["key"].replace("_", "-") + ".theme.css")
     theme_path.write_text(css, encoding="utf-8")
     settings = ven / "settings" / "settings.json"
     if settings.exists():
@@ -487,20 +507,22 @@ def discord(theme: dict, log=None):
         except Exception:
             d = {}
         enabled = d.get("enabledThemes") if isinstance(d.get("enabledThemes"), list) else []
-        if theme_path.name not in enabled:
-            enabled.append(theme_path.name)
+        # keep only the newly written Abyss theme active among our generated themes
+        enabled = [n for n in enabled if n not in ("vaporwave-sapphire.theme.css",) and n != theme_path.name]
+        enabled.append(theme_path.name)
         d["enabledThemes"] = enabled
         settings.write_text(json.dumps(d, indent=4, ensure_ascii=False), encoding="utf-8")
     if log:
-        log("Discord/Vencord-Theme geschrieben & aktiviert (in Discord Strg+R drücken).")
+        log(f"Discord/Vencord-Theme '{theme['name']}' geschrieben & aktiviert (in Discord Strg+R drücken).")
     return True
 
 
 # =========================================================================== Lock screen
 def lockscreen(theme: dict, log=None):
-    src = util.ASSETS / "lockscreen" / "vaporwave-sapphire.png"
+    asset = "sakura-glass.png" if theme["key"] == "sakura_glass" else "vaporwave-sapphire.png"
+    src = util.ASSETS / "lockscreen" / asset
     dst_dir = util.ensure_dir(Path.home() / "Pictures" / "Lockscreen")
-    dst = dst_dir / "vaporwave-sapphire.png"
+    dst = dst_dir / asset
     if src.is_file():
         shutil.copy2(src, dst)
     key = r"Software\Microsoft\Windows\CurrentVersion\PersonalizationCSP"

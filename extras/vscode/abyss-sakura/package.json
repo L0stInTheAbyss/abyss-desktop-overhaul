@@ -1,0 +1,18 @@
+{
+  "name": "abyss-sakura",
+  "displayName": "Abyss Sakura",
+  "description": "Sakura Glass light colour theme for Abyss's Desktop Overhaul (blush glass, sky blue, sakura pink).",
+  "version": "1.0.0",
+  "publisher": "abyss-overhaul",
+  "engines": { "vscode": "^1.70.0" },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Abyss Sakura",
+        "uiTheme": "vs",
+        "path": "./themes/abyss-sakura-color-theme.json"
+      }
+    ]
+  }
+}

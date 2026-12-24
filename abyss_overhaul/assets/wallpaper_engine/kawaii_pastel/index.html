@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Abyss 05 - Kawaii Pastel</title>
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#888495}canvas{display:block;width:100vw;height:100vh}</style>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#e5d6ff}canvas{display:block;width:100vw;height:100vh}</style>
 </head><body><canvas id="c"></canvas><script>
 (() => {
   const cv = document.getElementById('c'), ctx = cv.getContext('2d');
@@ -24,7 +24,7 @@
         pts.push([x, baseY - amp * (0.35 + 0.65 * rand()) * (0.45 + 0.55 * frac)]); }
       pts.push([W, H]); ridges.push({ pts, color });
     };
-    mk(horizon + H * 0.008, H * 0.16, '#e0dbeb', 1234); mk(horizon + H * 0.024, H * 0.105, '#a09da8', 4321);
+    mk(horizon + H * 0.008, H * 0.16, '#e3d1ff', 1234); mk(horizon + H * 0.024, H * 0.105, '#bccdff', 4321);
     petals = []; for (let i = 0; i < 26; i++) petals.push(newPetal(true));
   }
   function newPetal(any) {
@@ -34,21 +34,21 @@
   function draw(t) {
     const time = t / 1000;
     const sky = ctx.createLinearGradient(0, 0, 0, horizon);
-    sky.addColorStop(0, '#888495'); sky.addColorStop(0.55, '#ccd2e6'); sky.addColorStop(0.82, '#ddc9ff'); sky.addColorStop(1, '#b98cff');
+    sky.addColorStop(0, '#e5d6ff'); sky.addColorStop(0.55, '#dff2ff'); sky.addColorStop(0.82, '#b7e2ff'); sky.addColorStop(1, '#6fc4ff');
     ctx.fillStyle = sky; ctx.fillRect(0, 0, W, horizon + 1);
     for (const s of stars) { const tw = 0.55 + 0.45 * Math.sin(time * s.s + s.p); ctx.fillStyle = `rgba(${s.c},${tw})`; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.2832); ctx.fill(); }
     const cx = W / 2, cy = horizon - H * 0.16, R = Math.min(W, H) * 0.23;
     const glow = ctx.createRadialGradient(cx, cy, R * 0.3, cx, cy, R * 2.2);
-    glow.addColorStop(0, 'rgba(${ARGB},0.38)'); glow.addColorStop(1, 'rgba(${ARGB},0)');
+    glow.addColorStop(0, 'rgba(111,196,255,0.38)'); glow.addColorStop(1, 'rgba(111,196,255,0)');
     ctx.fillStyle = glow; ctx.fillRect(cx - R * 2.3, cy - R * 2.3, R * 4.6, R * 4.6);
     ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.clip();
-    const sg = ctx.createLinearGradient(0, cy - R, 0, cy + R); sg.addColorStop(0, '#b98cff'); sg.addColorStop(0.5, '#d497cc'); sg.addColorStop(1, '#e4babe');
+    const sg = ctx.createLinearGradient(0, cy - R, 0, cy + R); sg.addColorStop(0, '#d7eeff'); sg.addColorStop(0.5, '#83ccff'); sg.addColorStop(1, '#ffe6b8');
     ctx.fillStyle = sg; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
     const off = (time * 14) % (R * 0.34);
-    for (let i = 0; i < 9; i++) { const y = cy + R * 0.18 + i * R * 0.13 + off * 0.35; ctx.fillStyle = '#7a7780'; ctx.fillRect(cx - R, y, R * 2, 4 + i * 1.6); }
+    for (let i = 0; i < 9; i++) { const y = cy + R * 0.18 + i * R * 0.13 + off * 0.35; ctx.fillStyle = '#abddff'; ctx.fillRect(cx - R, y, R * 2, 4 + i * 1.6); }
     ctx.restore();
     for (const r of ridges) { ctx.fillStyle = r.color; ctx.beginPath(); ctx.moveTo(r.pts[0][0], r.pts[0][1]); for (const p of r.pts) ctx.lineTo(p[0], p[1]); ctx.closePath(); ctx.fill(); }
-    const gg = ctx.createLinearGradient(0, horizon, 0, H); gg.addColorStop(0, '#c2becc'); gg.addColorStop(1, '#66646b');
+    const gg = ctx.createLinearGradient(0, horizon, 0, H); gg.addColorStop(0, '#b4e0ff'); gg.addColorStop(1, '#b6cbff');
     ctx.fillStyle = gg; ctx.fillRect(0, horizon, W, H - horizon);
     const vx = W / 2, vy = horizon + 4;
     ctx.save(); ctx.beginPath(); ctx.rect(0, horizon, W, H - horizon); ctx.clip();
@@ -57,15 +57,15 @@
     ctx.strokeStyle = `rgba(${ARGB},0.7)`; ctx.shadowColor = A;
     for (let k = 0; k < 26; k++) { const z = (k + (time * 1.15) % 1) / 26, p = Math.pow(z, 2.25), y = vy + (H - vy) * p; ctx.globalAlpha = Math.min(1, 0.25 + p * 1.4); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
     ctx.restore();
-    ctx.save(); ctx.shadowColor = A; ctx.shadowBlur = 22; ctx.strokeStyle = 'rgba(196, 157, 255, 0.9)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, horizon); ctx.lineTo(W, horizon); ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.shadowColor = A; ctx.shadowBlur = 22; ctx.strokeStyle = 'rgba(128, 203, 255, 0.95)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, horizon); ctx.lineTo(W, horizon); ctx.stroke(); ctx.restore();
     for (const p of petals) {
       p.ph += 0.02; p.x += p.vx * 0.016 + Math.sin(p.ph) * 0.6; p.y += p.vy * 0.016 + Math.cos(p.ph * 0.7) * 0.3; p.rot += p.vr * 0.016;
       if (p.x > W + 30 || p.y > H + 30) Object.assign(p, newPetal(false));
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(p.s, p.s); ctx.fillStyle = `rgba(${'202,169,255'},${p.a})`;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(p.s, p.s); ctx.fillStyle = `rgba(${'123,201,255'},${p.a})`;
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(9, -7, 18, 0, 0, 7); ctx.bezierCurveTo(-9, 3, -6, -3, 0, 0); ctx.fill(); ctx.restore();
     }
     const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
-    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(4,3,16,0.55)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(92, 52, 110, 0.20)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
     requestAnimationFrame(draw);
   }
   window.addEventListener('resize', resize); resize(); requestAnimationFrame(draw);

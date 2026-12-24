@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Neon desktop icon pack (per-user, reversible via backup/icons.json).
+"""Sakura Glass desktop icon pack (per-user, reversible via backup/icons.json).
 
 Generates .ico files in %LOCALAPPDATA%\\AbyssDesktopOverhaul\\Icons and registers them for
 This PC, Recycle Bin (empty/full), Documents, Downloads, Music, Pictures, Videos, Network and
@@ -19,13 +19,13 @@ from PIL import Image, ImageDraw
 OUT = Path(os.environ["LOCALAPPDATA"]) / "AbyssDesktopOverhaul" / "Icons"
 BK = Path(os.environ["LOCALAPPDATA"]) / "AbyssDesktopOverhaul" / "backup" / "icons.json"
 S = 256
-PINK = (255, 91, 208, 255)
-CYAN = (53, 224, 255, 255)
-INDIGO = (27, 21, 80, 255)
-PALE = (240, 236, 255, 255)
+PINK = (255, 159, 196, 255)
+CYAN = (79, 163, 255, 255)
+INDIGO = (58, 38, 92, 255)
+PALE = (255, 244, 250, 255)
 WHITE = (255, 255, 255, 255)
-WARM = (255, 215, 150, 255)
-MINT = (120, 240, 200, 255)
+WARM = (255, 224, 170, 255)
+MINT = (140, 235, 210, 255)
 
 FOLDERS = {
     "documents": "{450D8FBA-AD25-11D0-98A8-0800361B1103}",

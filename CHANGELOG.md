@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.7.0 - 2026-12-24
+
+Full **Sakura Glass (01)** conversion of the showcase machine and repo assets:
+
+- **Wallpaper Engine web wallpapers fixed + pastel palette**: fixed a JS colour-template bug that stopped the
+  sun/grid/petals from rendering in all 12 generated wallpapers; light themes now get a pastel daylight palette
+  (blue -> blush -> pink sky, pink sun, lilac ridges, blush grid, subtle vignette). Regenerated all 12 variants.
+- **Sakura screensaver** (`assets/screensaver/AbyssVaporwave.cs`): pastel sky, pink sun, blue/lilac mountains,
+  dark-indigo clock, pink-blue grid, sakura petals; guards against accidental instant close by synthetic mouse moves.
+- **Sakura icon pack**: `scripts/make_icons.py` now uses sakura pink / sky blue / plum, regenerated all 10 icons.
+- **Theme-aware Vencord + lock screen**: `discord()` picks a blush-white glass palette with dark ink text and writes
+  `<theme>.theme.css` (old vaporwave theme disabled); `lockscreen()` selects `sakura-glass.png` for theme 01.
+- **Steam skin** (`assets/steam/quick.css`): dusk-plum library, sakura pink accents, sky-blue highlights,
+  pink-to-blue gradient scrollbars.
+- **Core theme switch** via `switcher.pyw --theme 01`: accent, YASB bar, Files, Terminal, cursors, Wallpaper Engine.
+- Rainmeter Mond recoloured (dark-indigo text, pink buttons), YASB logo now reads SAKURA / SAKURA GLASS.
+- **VS Code / Cursor theme "Abyss Sakura"** added (`extras/vscode/abyss-sakura/`, light blush glass UI).
+- Auto-Theme scheduled tasks removed so the desktop stays Sakura (Theme Switcher shortcut still switches manually).
+- Docs: README EN/DE showcase now Sakura Glass.
+
 ## 1.6.1 - 2026-12-24
 
 - **Removed the custom sound scheme** (`sounds` component): Windows default sounds restored

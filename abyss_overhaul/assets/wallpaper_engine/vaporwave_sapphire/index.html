@@ -39,7 +39,7 @@
     for (const s of stars) { const tw = 0.55 + 0.45 * Math.sin(time * s.s + s.p); ctx.fillStyle = `rgba(${s.c},${tw})`; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.2832); ctx.fill(); }
     const cx = W / 2, cy = horizon - H * 0.16, R = Math.min(W, H) * 0.23;
     const glow = ctx.createRadialGradient(cx, cy, R * 0.3, cx, cy, R * 2.2);
-    glow.addColorStop(0, 'rgba(${ARGB},0.38)'); glow.addColorStop(1, 'rgba(${ARGB},0)');
+    glow.addColorStop(0, 'rgba(255,91,208,0.38)'); glow.addColorStop(1, 'rgba(255,91,208,0)');
     ctx.fillStyle = glow; ctx.fillRect(cx - R * 2.3, cy - R * 2.3, R * 4.6, R * 4.6);
     ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.clip();
     const sg = ctx.createLinearGradient(0, cy - R, 0, cy + R); sg.addColorStop(0, '#ff5bd0'); sg.addColorStop(0.5, '#ff79af'); sg.addColorStop(1, '#ffa8ac');
@@ -65,7 +65,7 @@
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(9, -7, 18, 0, 0, 7); ctx.bezierCurveTo(-9, 3, -6, -3, 0, 0); ctx.fill(); ctx.restore();
     }
     const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
-    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(4,3,16,0.55)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(4, 3, 16, 0.55)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
     requestAnimationFrame(draw);
   }
   window.addEventListener('resize', resize); resize(); requestAnimationFrame(draw);

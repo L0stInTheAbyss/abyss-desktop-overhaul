@@ -50,7 +50,7 @@ HTML = string.Template(r"""<!doctype html>
     for (const s of stars) { const tw = 0.55 + 0.45 * Math.sin(time * s.s + s.p); ctx.fillStyle = `rgba(${s.c},${tw})`; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.2832); ctx.fill(); }
     const cx = W / 2, cy = horizon - H * 0.16, R = Math.min(W, H) * 0.23;
     const glow = ctx.createRadialGradient(cx, cy, R * 0.3, cx, cy, R * 2.2);
-    glow.addColorStop(0, 'rgba(${ARGB},0.38)'); glow.addColorStop(1, 'rgba(${ARGB},0)');
+    glow.addColorStop(0, 'rgba($glow_rgb,0.38)'); glow.addColorStop(1, 'rgba($glow_rgb,0)');
     ctx.fillStyle = glow; ctx.fillRect(cx - R * 2.3, cy - R * 2.3, R * 4.6, R * 4.6);
     ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.clip();
     const sg = ctx.createLinearGradient(0, cy - R, 0, cy + R); sg.addColorStop(0, '$sun1'); sg.addColorStop(0.5, '$sun2'); sg.addColorStop(1, '$sun3');
@@ -76,7 +76,7 @@ HTML = string.Template(r"""<!doctype html>
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(9, -7, 18, 0, 0, 7); ctx.bezierCurveTo(-9, 3, -6, -3, 0, 0); ctx.fill(); ctx.restore();
     }
     const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
-    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(4,3,16,0.55)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, '$vig'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
     requestAnimationFrame(draw);
   }
   window.addEventListener('resize', resize); resize(); requestAnimationFrame(draw);
@@ -89,8 +89,31 @@ def palette(theme: dict) -> dict:
     g = themes.glass_rgb(theme)
     a, a2 = themes.hex_to_rgb(theme["accent"]), themes.hex_to_rgb(theme["accent2"])
     rgb = lambda t: ",".join(str(int(x)) for x in t)
+    white = (255, 255, 255)
+    common = dict(accent=theme["accent"], accent2=theme["accent2"], a_rgb=rgb(a), a2_rgb=rgb(a2))
+    if theme["mode"] == "light":
+        # Pastel daylight variant (e.g. Sakura Glass): soft blue -> blush -> pastel pink, lilac ridges, blush grid
+        return dict(
+            **common,
+            sky0=themes.rgb_to_hex(themes.mix(g, a, 0.24)),
+            sky1=themes.rgb_to_hex(themes.mix(white, a2, 0.22)),
+            sky2=themes.rgb_to_hex(themes.mix(white, a2, 0.50)),
+            sky3=theme["accent2"],
+            sun1=themes.rgb_to_hex(themes.mix(white, a2, 0.28)),
+            sun2=themes.rgb_to_hex(themes.mix(a2, white, 0.14)),
+            sun3=themes.rgb_to_hex(themes.mix(white, (255, 214, 140), 0.62)),
+            cut=themes.rgb_to_hex(themes.mix(a2, white, 0.42)),
+            mount1=themes.rgb_to_hex(themes.mix(a, white, 0.60)),
+            mount2=themes.rgb_to_hex(themes.mix(themes.mix(a, a2, 0.55), white, 0.40)),
+            ground1=themes.rgb_to_hex(themes.mix(a2, white, 0.48)),
+            ground2=themes.rgb_to_hex(themes.mix(themes.mix(a, a2, 0.60), white, 0.36)),
+            horizon=themes.rgba(themes.mix(a2, white, 0.12), 0.95),
+            petal_rgb=rgb(themes.mix(a2, white, 0.08)),
+            glow_rgb=rgb(a2),
+            vig="rgba(92, 52, 110, 0.20)",
+        )
     return dict(
-        accent=theme["accent"], accent2=theme["accent2"], a_rgb=rgb(a), a2_rgb=rgb(a2),
+        **common,
         sky0=themes.rgb_to_hex(themes.mix(g, (5, 3, 20), 0.45)),
         sky1=themes.rgb_to_hex(themes.scale(themes.mix(g, a2, 0.12), 0.9)),
         sky2=themes.rgb_to_hex(themes.mix(g, a, 0.38)),
@@ -102,6 +125,8 @@ def palette(theme: dict) -> dict:
         ground1=themes.rgb_to_hex(themes.scale(g, 0.8)), ground2=themes.rgb_to_hex(themes.scale(g, 0.42)),
         horizon=themes.rgba(themes.mix(a, (255, 255, 255), 0.15), 0.9),
         petal_rgb=rgb(themes.mix(a, (255, 255, 255), 0.25)),
+        glow_rgb=rgb(a),
+        vig="rgba(4, 3, 16, 0.55)",
     )
 
 
